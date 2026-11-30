@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software or replication package, please cite it using the metadata below."
+title: "scs-model: Replication Package for Mapping the Automation Frontier in Bangladesh's RMG Industry"
+type: software
+version: 0.1.0
+date-released: "2026-11-30"
+license: MIT
+authors:
+  - family-names: Prince
+    given-names: Golam Kuadir Khan
+  - family-names: Tabassum
+    given-names: Sadia
+  - family-names: Jahan
+    given-names: Mirza Khursed
+keywords:
+  - automation frontier
+  - static cost substitution
+  - Bangladesh RMG
+  - econometrics
+  - replication package
+preferred-citation:
+  type: article
+  title: "Mapping the Automation Frontier: A Task-Level Cost-Substitution Framework for Bangladesh's Ready-Made Garment Industry"
+  year: 2026
+  authors:
+    - family-names: Prince
+      given-names: Golam Kuadir Khan
+    - family-names: Tabassum
+      given-names: Sadia
+    - family-names: Jahan
+      given-names: Mirza Khursed

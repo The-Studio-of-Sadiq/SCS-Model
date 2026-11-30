@@ -1,0 +1,193 @@
+{
+  "workforce": {
+    "total_millions": 4.20,
+    "female_millions": 2.253,
+    "female_share": 0.5364,
+    "source": "MiB/BRAC CED; ETI/GIZ 2023; BLF 2025"
+  },
+  "factor_prices": {
+    "bdt_per_usd": 122.81,
+    "hours_per_month": 208.0,
+    "manual_station_workers": 10.5,
+    "supervision_facilitation_multiplier": 1.40,
+    "large_firm_wage_premium": 0.06,
+    "operating_hours_T_bar": 18200.0,
+    "operating_years": 7.0,
+    "grid_tariff_bdt_per_kwh": 12.73,
+    "diesel_tariff_bdt_per_kwh": 36.00,
+    "outage_backup_share": 0.20,
+    "outages_per_month": 26.0,
+    "firms_with_outages_share": 0.7135,
+    "minimum_wages_bdt_per_month": {
+      "2013": 5300,
+      "2018": 8000,
+      "2023": 12500,
+      "2026_grade4": 17000,
+      "2026_grade3": 19200,
+      "2026_grade2": 20000,
+      "2026_grade1": 21500
+    }
+  },
+  "strata": {
+    "small": {
+      "label": "<500 workers",
+      "automation_cost_multiplier": 1.18,
+      "female_share": 0.6123,
+      "wage_multiplier": 1.00
+    },
+    "medium": {
+      "label": "500-1000 workers",
+      "automation_cost_multiplier": 1.00,
+      "female_share": 0.5607,
+      "wage_multiplier": 1.00
+    },
+    "large": {
+      "label": ">1000 workers",
+      "automation_cost_multiplier": 0.86,
+      "female_share": 0.5205,
+      "wage_multiplier": 1.06
+    }
+  },
+  "reference_costs": {
+    "c_a_bd_medium_usd_per_h": 9.81,
+    "c_a_dc_usd_per_h": 7.50,
+    "c_mp_amortized_usd_per_h": 5.99,
+    "premium_components_usd_per_h": {
+      "c_MP_duty": 0.78,
+      "c_MI_infra": 0.42,
+      "c_HT_lit": 0.35,
+      "c_T_bd": 0.30,
+      "c_EC_gen": 0.24,
+      "c_RM_duty": 0.22
+    },
+    "premium_total_usd_per_h": 2.31,
+    "premium_pct_over_dc": 30.8,
+    "premium_pct_of_bd_cost": 23.5
+  },
+  "drift": {
+    "psi_drift_per_year": 0.074,
+    "real_wage_growth_per_year": 0.045,
+    "hardware_cost_decline_per_year": 0.030,
+    "base_year": 2026,
+    "projection_year": 2031
+  },
+  "published_table5_ols": {
+    "ln_c_a": {
+      "const": 1.7170,
+      "phi": -0.0767,
+      "delta1": 0.2073,
+      "delta2": 0.1788,
+      "medium": -0.1566,
+      "large": -0.3140,
+      "r2": 0.9978
+    },
+    "ln_c_l_2026": {
+      "const": 1.3860,
+      "eta0": 0.0628,
+      "eta1": 0.0305,
+      "eta2": 0.0612,
+      "medium": 0.0776,
+      "large": 0.1256,
+      "r2": 0.9713
+    },
+    "implied_normal": [-0.1395, 0.1768, 0.1176],
+    "implied_psi": {
+      "small_2026": -0.3311,
+      "medium_2026": -0.0969,
+      "large_2026": 0.1085,
+      "medium_2023": -0.4044,
+      "dc_2026": 0.1716,
+      "medium_2031": 0.273
+    }
+  },
+  "published_table6_probit": {
+    "threshold": 0.35,
+    "base": {
+      "beta0": -0.5588,
+      "beta1": 0.1348,
+      "beta2": -0.4545,
+      "beta3": 0.2580,
+      "auc": 0.9406,
+      "accuracy": 0.833
+    },
+    "stratum": {
+      "beta0": -0.9944,
+      "beta1": 0.1419,
+      "beta2": -0.4854,
+      "beta3": 0.2742,
+      "medium": 0.4036,
+      "large": 0.8523,
+      "auc": 0.9906,
+      "accuracy": 0.944
+    },
+    "cell_adoption_summary": {
+      "n_cells": 36,
+      "mean": 0.401,
+      "sd": 0.268,
+      "min": 0.02,
+      "max": 0.92
+    }
+  },
+  "validation_targets": {
+    "spearman_historical_rank": {"rho": 0.8531, "p_value": 0.0004},
+    "spearman_inverse_adoption": {"rho": 0.7762, "p_value": 0.0030}
+  },
+  "coupling_kappa_appendix_a": {
+    "Cutting->Sewing": -0.08,
+    "Sewing->QC": 0.10,
+    "Sewing/QC->Finishing": 0.12,
+    "Finishing->Packing": 0.15
+  },
+  "sources": [
+    {
+      "id": "MiB/BRAC CED",
+      "description": "Mapped in Bangladesh (MiB) RMG factory census, workforce, and gender share by stratum",
+      "url": "https://mappedinbangladesh.org/"
+    },
+    {
+      "id": "BLF 2025",
+      "description": "Bangladesh Labour Foundation RMG workforce and labour conditions assessments",
+      "url": "https://www.blfbd.com/"
+    },
+    {
+      "id": "iFactory 2026",
+      "description": "Bangladesh RMG smart-factory / task-level machinery and automation benchmarks",
+      "url": "https://ifactory.com.bd/"
+    },
+    {
+      "id": "Minimum Wage Board",
+      "description": "Minimum Wages Board of Bangladesh statutory RMG wage gazettes (2013, 2018, 2023, 2026)",
+      "url": "https://mwb.mole.gov.bd/"
+    },
+    {
+      "id": "BERC",
+      "description": "Bangladesh Energy Regulatory Commission retail industrial electricity tariff schedules (12.73 BDT/kWh)",
+      "url": "https://berc.gov.bd/"
+    },
+    {
+      "id": "GWTime",
+      "description": "Diesel backup generation & BESS substitution cost benchmarks (36.00 BDT/kWh)",
+      "url": "https://www.globalpetrolprices.com/Bangladesh/diesel_prices/"
+    },
+    {
+      "id": "World Bank ES 2022",
+      "description": "World Bank Enterprise Surveys Bangladesh 2022 (power outages: ~26/month, 71.35% incidence)",
+      "url": "https://www.enterprisesurveys.org/en/data/exploreeconomies/2022/bangladesh"
+    },
+    {
+      "id": "NBR/Bizmend",
+      "description": "National Board of Revenue (NBR) customs tariff & Total Tax Incidence (TTI) on capital machinery and spare parts",
+      "url": "https://nbr.gov.bd/"
+    },
+    {
+      "id": "TBS/EIB 2024",
+      "description": "The Business Standard & Economic Intelligence Bangladesh 2024 RMG automation and competitiveness data",
+      "url": "https://www.tbsnews.net/"
+    },
+    {
+      "id": "ETI/GIZ 2023",
+      "description": "Ethical Trading Initiative & GIZ STITCH Bangladesh RMG female workforce participation study",
+      "url": "https://www.ethicaltrade.org/"
+    }
+  ]
+}
