@@ -8,3 +8,6 @@ build/
 .pytest_cache/
 .ruff_cache/
 .DS_Store
+
+# TTE paper build artefact
+tte_paper/reference.docx
