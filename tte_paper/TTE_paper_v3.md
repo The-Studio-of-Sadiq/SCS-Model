@@ -8,7 +8,7 @@ Department of Electrical and Electronic Engineering, Hajee Mohammad Danesh Scien
 
 Corresponding author: golamkuadirkhanprince@gmail.com
 
-Working paper, version 3, December 2026
+Working paper, version 3.1, December 2026
 
 # Abstract
 
@@ -16,20 +16,20 @@ Task-based theories of automation explain *which* tasks machines take over, but 
 
 TTE treats the automation share of each task as a single primary field over task space, with labour, capital and an economic-health index as derived fields. Its dynamics follow from a Principle of Least Economic Action with dissipation. The potential is the bounded-rationality free energy of the cost comparison. The inertia and friction terms use the natural (Fisher–Shahshahani) metric on shares. Spillovers between neighbouring tasks add a gradient term.
 
-We show that the resulting free-energy dynamics reduce *exactly* to a linear relaxation of the log-odds of automation when inertia is negligible. This yields the logistic diffusion law, with a target set by costs. With inertia, the dynamics equal a damped linear Klein–Gordon equation plus a quadratic velocity correction, which is negligible numerically (at most 0.005 in adoption share).
+We show that the resulting free-energy dynamics reduce *exactly* to a linear relaxation of the log-odds of automation when inertia is negligible. This yields the logistic diffusion law, with a target set by costs. With inertia, the dynamics equal a damped linear Klein–Gordon equation plus a quadratic velocity correction. Along the calibrated paths that correction changes adoption shares by at most 0.005; this is a numerical check for the calibrated scenarios, not a general error bound.
 
-We prove six results:
+We prove six results, each stated with its scope (exact for the free-energy model, local, or a property of its linear-quadratic approximation):
 
 1. The stationary state is the logit form of the SCS rule, and it collapses to the SCS hyperplane as noise vanishes.
 2. The dynamics dissipate energy, converge globally in the overdamped case, and are locally exponentially stable with inertia.
-3. Under trending costs, the realised adoption front is the SCS hyperplane shifted in time by a closed-form lead or lag.
+3. Under trending costs, the attracting adoption front is the SCS hyperplane shifted in time by a closed-form lead or lag.
 4. Automation timing rises with complexity and skill and falls with intensity.
-5. Adjustment overshoots locally if and only if $\mu^2<4ms$.
-6. Localised shocks propagate at the finite speed $c=(D/m)^{1/2}$, with screening length $(D/s)^{1/2}$.
+5. Near equilibrium, adjustment overshoots if and only if $\mu^2<4ms$, that is, damping ratio $\zeta<1$.
+6. In the linear-quadratic approximation, localised shocks propagate at the finite speed $c=(D/m)^{1/2}$, with screening length $(D/s)^{1/2}$.
 
-As a first calibration, we fit TTE to the 12-task SCS dataset for Bangladesh's ready-made garment (RMG) industry. In mid-2026, adoption sits ahead of the myopic cost frontier in 96% of bootstrap draws. This is consistent with, but does not prove, firms anticipating the December 2026 minimum-wage revision. In the cross-section, TTE fits as well as a static logit and slightly worse than a conventional diffusion benchmark. Its added value lies in theory-consistent structure and in dynamic projection.
+As a first calibration, we fit TTE to the 12-task SCS dataset for Bangladesh's ready-made garment (RMG) industry. In mid-2026, adoption sits ahead of the myopic cost frontier in 96% of bootstrap draws. The data identify this effective forward shift, not a behavioural planning horizon. The shift is consistent with, but does not prove, firms anticipating the December 2026 minimum-wage revision. In the cross-section, TTE fits as well as a static logit and slightly worse than a conventional diffusion benchmark. Its added value lies in theory-consistent structure and in dynamic projection.
 
-Under the baseline path and at constant output, the gross manual task volume automated after mid-2026 is 1.16 million worker-equivalents by 2031 (95% bootstrap interval 0.97–1.32) and 2.70 million by 2041 (2.32–2.96). These are not forecasts of job losses: they ignore output growth and new-task creation. We state falsifiable predictions and identify the parameters that current data cannot pin down.
+Conditional on the SCS cost path and at constant output, the gross manual task volume automated after mid-2026 is 1.16 million worker-equivalents by 2031 (95% bootstrap interval 0.97–1.32) and 2.70 million by 2041 (2.32–2.96). These are conditional scenario projections, not validated forecasts, and not job losses: they ignore output growth and new-task creation. The dynamic parameters that govern overshooting and spillovers are not identified by current data, so those results are illustrative. We state falsifiable predictions that longitudinal task-level data can test.
 
 **Keywords:** task-based automation; automation frontier; field theory; least action; Rayleigh dissipation; Fisher metric; technology diffusion; adjustment costs; bounded rationality; labour displacement; ready-made garments; Bangladesh
 
@@ -67,7 +67,17 @@ TTE integrates six elements:
 
 **Results.** Using the Fisher–Shahshahani metric for inertia and friction makes the free-energy dynamics reduce exactly to a linear log-odds relaxation in the overdamped limit (Proposition 1). The calibrated model is therefore the exact free-energy model, not an approximation of it. With inertia, the dynamics are the linear-quadratic model plus a velocity-squared correction. We bound that correction both analytically and numerically. Six theorems follow, covering static limit, stability, frontier timing, heterogeneity, overshooting and propagation.
 
-The calibration delivers one empirical regularity and one negative result. The regularity is that, in mid-2026, adoption across tasks sits ahead of the myopic SCS frontier. The effective frontier offset is $-0.17$ rather than $-0.40$, and it lies above the myopic value in 96% of bootstrap draws. A planning horizon in the potential captures this, which is consistent with forward-looking investors anticipating the December 2026 wage revision. Other explanations remain possible, among them financing, procurement cycles and buyer mandates. The negative result is that a single cross-section cannot show TTE to be superior to simpler models: it fits exactly as well as a static logit and slightly worse than a conventional diffusion benchmark. We report both results.
+**What is established, demonstrated and untested.** Table 0 sorts the paper's claims by the kind of support they have. We ask readers to hold each claim to the standard of its row.
+
+**Table 0. Status of the paper's claims.**
+
+| Level | Claim | Support |
+|---|---|---|
+| 1. Established theoretically | Free-energy equilibrium equals the logit SCS rule (Theorem 1); exact logistic diffusion when overdamped (Proposition 1); dissipation and local stability (Theorem 2); closed-form front timing (Theorem 3); timing gradient (Theorem 4); local overshooting criterion (Theorem 5); finite speed and screening length in the LQ approximation (Theorem 6) | Proofs, with stated scope and assumptions |
+| 2. Demonstrated computationally | Conditional adoption paths, crossing years, gross automated task volume, gender exposure and policy scenarios for Bangladesh RMG; free-energy vs LQ agreement in calibrated scenarios | Calibration to 12 tasks, one cross-section; bootstrap and leave-one-out checks |
+| 3. Awaiting empirical validation | Anticipation as the cause of the forward shift; actual adoption lags; overshooting; spillover propagation speed; superiority over static logit or diffusion models | None yet; requires longitudinal task-level adoption data (Section 7) |
+
+The calibration delivers one empirical regularity and one negative result. The regularity is that, in mid-2026, adoption across tasks sits ahead of the myopic SCS frontier. The effective frontier offset is $-0.17$ rather than $-0.40$, and it lies above the myopic value in 96% of bootstrap draws. What the cross-section identifies is this effective forward shift; the planning horizon and the adjustment lag are not separately identified. A planning horizon in the potential captures the shift, which is consistent with forward-looking investors anticipating the December 2026 wage revision. Other explanations remain possible, among them financing, procurement cycles and buyer mandates. The negative result is that a single cross-section cannot show TTE to be superior to simpler models: it fits exactly as well as a static logit and slightly worse than a conventional diffusion benchmark. We report both results.
 
 **Outline.** Section 2 positions TTE in the literature. Section 3 develops the model in general form. Section 4 states and proves the main results. Section 5 presents calibration, identification and robustness. Section 6 reports dynamic results for the Bangladesh RMG sector, Section 7 lists falsifiable predictions, Section 8 discusses policy, limitations and extensions, and Section 9 concludes. Appendix A collects proofs, Appendix B describes the numerical methods, and Appendix C explains why an earlier conservative four-field formulation was abandoned.
 
@@ -144,7 +154,19 @@ Firms observe costs with noise and do not switch whole tasks at cost parity. Fol
 
 $$V(A;x,t)=-A\,\Delta(x,t)+s\,\big[A\ln A+(1-A)\ln(1-A)\big],\qquad s>0.\qquad (3)$$
 
-The first term is the expected log unit cost relative to all-manual execution, $A\ln c_A+(1-A)\ln c_L-\ln c_L=-A\Delta$, where $A$ is read as a probability or population share. The second term is $-s$ times the binary entropy, and $s$ measures bounded rationality in units of log cost. Then
+The first term is the expected log unit cost relative to all-manual execution, $A\ln c_A+(1-A)\ln c_L-\ln c_L=-A\Delta$, where $A$ is read as a probability or population share. The second term is $-s$ times the binary entropy, and $s$ measures bounded rationality in units of log cost.
+
+**Why log costs and an entropy term.** Read $A$ as the share of a task's production lines (or unit operations) that are automated, each line making a discrete technology choice. Line $j$'s log unit cost under technology $k\in\{A,L\}$ is $\ln c_k+\varepsilon_{jk}$, where the $\varepsilon_{jk}$ are independent type-I extreme-value shocks with scale $s$. They stand for line-specific factors the analyst does not observe, such as machine fit, buyer specifications and supervisor skill. Such factors scale costs multiplicatively, so they enter additively in logs.
+
+Under this assumption:
+
+- The share of lines that automate is exactly $\Lambda(\Delta/s)$.
+- $V$ is the dual ("free-energy") representation of this population choice: minimising $V$ over $A$ gives that share. The minimum value $-s\ln(1+e^{\Delta/s})$ is minus the expected log cost saving of the best technology, the logit inclusive value (Anderson, de Palma and Thisse, 1992).
+- Hence $-A\Delta$ is the population-average log cost saving. The entropy term is not an ad hoc penalty: it is the expected contribution of the unobserved shocks of the lines that choose each technology.
+
+An arithmetic mixture $Ac_A+(1-A)c_L$ would describe the average *level* of unit cost. It gives the same frontier as $s\to0$, because both switch at $c_A=c_L$. With additive shocks in levels, however, the adoption response would depend on the cost gap in currency units rather than on the cost *ratio*. That would break the hyperplane structure that SCS estimates from log-linear cost schedules. The logarithmic form is therefore the one consistent with the SCS cost model. It is also invariant to the units of account and to common cost inflation.
+
+Then
 
 $$V'(A)=-\Delta+s\ln\frac{A}{1-A}=s\,(\theta-\theta^*),\qquad \theta^*=\frac{\psi(t)-R(x)}{s},\qquad V''(A)=\frac{s}{A(1-A)}\ge4s.\qquad (4)$$
 
@@ -160,7 +182,18 @@ $$S[\theta]=\int_0^T\!\!\int_\Omega\Big[\tfrac{m}{2}\,w(\theta)\,\theta_t^2-\tfr
 
 with $\dfrac{\delta S}{\delta\theta}=\dfrac{\partial\mathcal R}{\partial\theta_t}$. Here $\varphi=\theta-\theta^*$ is the deviation from cost-justified adoption, and $w^*=w(\theta^*)$ is the weight evaluated at the cost-justified share.
 
-**Why this metric.** Since $w\,\theta_t^2=A_t^2/[A(1-A)]$, the inertia and friction terms measure changes in the automation share with the Fisher–Shahshahani metric on shares (Shahshahani, 1979; Hofbauer and Sigmund, 1998). Economically, moving a given share of output from manual to automated execution costs relatively more when that move is a large *proportion* of what remains to be converted. Converting the first or last few lines of a task is relatively more disruptive than converting lines in the middle of the transition. Each term has a clear role:
+**Why this metric: an economic derivation.** Since $w\,\theta_t^2=A_t^2/[A(1-A)]$, the inertia and friction terms measure changes in the automation share with the Fisher–Shahshahani metric on shares (Shahshahani, 1979; Hofbauer and Sigmund, 1998). The metric follows from the line-level reading of Section 3.3.
+
+1. Lines differ in their switching thresholds, which are logistically distributed with scale $s$. At the cut-off $\theta$, the density of marginal lines is $A(1-A)$ per unit of $\theta$.
+2. Raising the share at rate $A_t$ therefore means moving the cut-off at speed $\theta_t=A_t/[A(1-A)]$, converting a mass $w\theta_t$ of lines per unit time.
+3. Suppose each converting line incurs a reorganisation cost that rises linearly with the speed at which the industry moves through the threshold distribution, $\mu\theta_t$. The cost rises because installation crews, technicians, suppliers and training cohorts become congested.
+4. Total adjustment cost per unit time is then (mass converting) × (cost per line) $=\mu w\theta_t^2=\mu A_t^2/[A(1-A)]$. This is twice the Rayleigh function in (5). Applying the same argument to the persistence of investment pipelines gives the inertia term.
+
+On this reading, the metric says that adjustment cost scales with how far through the distribution of heterogeneous lines the industry moves, not with the raw change in share. Equivalently, it is the second-order expansion of the Kullback–Leibler divergence between successive allocations. It can therefore also be read as a reorganisation or information cost of changing the allocation, in the spirit of rational-inattention costs (Sims, 2003; Matějka and McKay, 2015).
+
+The obvious alternative is a Euclidean cost $(\mu/2)A_t^2$. Its overdamped dynamics, $A_t=-V'(A)/\mu$, are not logistic. Current data cannot discriminate between the two, so we flag the metric as a modelling assumption, chosen because it makes the overdamped model exactly the classic logistic diffusion law.
+
+Each term in (5) has a clear role:
 
 - **Inertia, $\tfrac m2 w\theta_t^2$.** Investment pipelines (letters of credit, shipping, commissioning) make a rate of change persist.
 - **Spillovers, $\tfrac D2 w^*\lvert\nabla\varphi\rvert^2$.** Technical knowledge, suppliers and technicians are shared between neighbouring tasks. Because the term acts on deviations from cost-justified adoption, it does not distort the cost-justified profile itself.
@@ -181,15 +214,15 @@ $$\theta_t=-\frac{\theta-\theta^*}{\tau},\qquad \tau=\frac{\mu}{s},\qquad\text{e
 
 This is a logistic diffusion law (Griliches, 1957; Mansfield, 1961) whose target is set by the free-energy cost comparison.
 
-**(b) Linear-quadratic (LQ) form.** Drop the velocity-squared term, which is second order. Where $w^*$ varies slowly, so that $w\approx w^*$ and $\nabla\ln w^*$ is small, (6) reduces to the forced damped Klein–Gordon (telegraph) equation
+**(b) Linear-quadratic (LQ) form.** Linearise (6) around the cost-justified state. The velocity-squared term drops because it is second order, and $w$ is replaced by $w^*$. The result is the forced damped Klein–Gordon (telegraph) equation
 
-$$m\,\varphi_{tt}+\mu\,\varphi_t-D\,\nabla^2\varphi+s\,\varphi=-m\,\theta^*_{tt}-\mu\,\theta^*_t-D\,(\nabla\ln w^*)\cdot\nabla\varphi.\qquad (8)$$
+$$m\,\varphi_{tt}+\mu\,\varphi_t-\frac{D}{w^*}\nabla\!\cdot\!\big(w^*\nabla\varphi\big)+s\,\varphi=-m\,\theta^*_{tt}-\mu\,\theta^*_t.\qquad (8)$$
 
-With linear $\psi(t)=\psi_0+gt$, the right-hand side is the constant $-\mu g/s$, plus a drift term that vanishes where $w^*$ is constant.
+Its spatial operator equals $-D\nabla^2\varphi-D(\nabla\ln w^*)\cdot\nabla\varphi$. The drift part vanishes where $w^*$ is constant and acts on spatially uniform deviations not at all. With linear $\psi(t)=\psi_0+gt$, the right-hand side is the constant $-\mu g/s$.
 
 *Proof.* See Appendix A.1. ∎
 
-Proposition 1 resolves the relation between the free energy and the dynamics. The calibration in Section 5 uses the overdamped, spatially uniform case, which is the *exact* free-energy model (7). The LQ equation (8) is the linearisation used for inertia and spillovers. Along the moving solution, the omitted term has magnitude at most $\tfrac m2(g/s)^2$. With the calibrated values ($g/s=0.138$), this is below $0.01\,m$. Numerically, the free-energy and LQ adoption paths differ by at most 0.005 in adoption share, even with damping as low as $\zeta=0.5$ (Section 5.3).
+Proposition 1 resolves the relation between the free energy and the dynamics. The calibration in Section 5 uses the overdamped, spatially uniform case, which is the *exact* free-energy model (7). The LQ equation (8) is the linearisation used for inertia and spillovers. Along the moving solution, the omitted term has magnitude at most $\tfrac m2(g/s)^2$. With the calibrated values ($g/s=0.138$), this is below $0.01\,m$. Numerically, the free-energy and LQ adoption paths differ by at most 0.005 in adoption share, even with damping as low as $\zeta=0.5$ (Section 5.3). This is evidence for the calibrated scenarios only, not a general error bound. For faster cost changes (larger $g/s$), stronger inertia (larger $m$) or large shocks, the difference can be larger, and the free-energy equation (6) should then be used directly.
 
 **Derived quantities.** The dynamics depend on four derived quantities:
 
@@ -205,6 +238,8 @@ Automation is an investment with a multi-year life. SCS amortises machines over 
 $$\theta^*_h(x,t)=\frac{\psi_h(t)-R(x)}{s},\qquad \psi_h(t)=\frac1h\int_t^{t+h}\psi(u)\,du\ (h>0),\qquad \psi_0\equiv\psi.\qquad (9)$$
 
 With perfect foresight, $\psi_h$ incorporates announced wage revisions before they take effect. For linear $\psi$, $\psi_h(t)=\psi(t+h/2)$. The myopic SCS comparison is $h=0$. The horizon enters only through $\theta^*$, so all results below hold with $\psi$ replaced by $\psi_h$.
+
+**What the data can identify.** In the drift regime, the horizon and the adjustment lag act only through the net lead $\ell=h/2-\tau$ (Theorem 3). A cross-section therefore identifies $\ell$, or equivalently the effective frontier offset, but not $h$ and $\tau$ separately. Any value of $h$ reported below is conditional on the assumed $\tau$. It is not an independently identified behavioural planning horizon.
 
 ## 3.7 Parameters
 
@@ -235,7 +270,7 @@ $$A_\infty(x)=\Lambda\!\Big(\frac{\psi-R(x)}{s}\Big).\qquad (10)$$
 
 As $s\to0^+$, $A_\infty\to\mathbf 1[R(x)<\psi]$ away from the hyperplane, and $A_\infty=\tfrac12$ on $R(x)=\psi$. This is the SCS decision rule and frontier. For finite $s$, (10) is the logit counterpart of the SCS probit rule, with $s\approx\sigma/1.7$ under the usual scaling (Amemiya, 1981).
 
-*Proof.* At an equilibrium, $\theta_t=0$. Multiply the stationary form of (6) by $w^*\varphi$ and integrate. With $\partial_\nu\varphi=0$ this gives $D\int w^*\lvert\nabla\varphi\rvert^2+s\int w^*\varphi^2\cdot(w/w^*)=0$, hence $\varphi\equiv0$. The limit follows from $\Lambda(z/s)\to\mathbf 1[z>0]$ for $z\ne0$. ∎
+*Proof.* An equilibrium is a time-independent solution, so $\theta_t=\theta_{tt}=0$ and (6) becomes $s\varphi-(D/w)\nabla\cdot(w^*\nabla\varphi)=0$. Multiply by $w\varphi$ and integrate over $\Omega$. Integration by parts with $\partial_\nu\varphi=0$ gives $s\int w\varphi^2\,dx+D\int w^*\lvert\nabla\varphi\rvert^2\,dx=0$. Since $w,w^*>0$, $\varphi\equiv0$. The limit follows from $\Lambda(z/s)\to\mathbf 1[z>0]$ for $z\ne0$. ∎
 
 **Theorem 2 (dissipation and stability).** Let costs be frozen and $m,\mu,s>0$, $D\ge0$.
 
@@ -243,15 +278,23 @@ As $s\to0^+$, $A_\infty\to\mathbf 1[R(x)<\psi]$ away from the hyperplane, and $A
 
 (b) *Exact, inertial: energy identity.* For smooth solutions of (6) that remain in $(0,1)$, the energy $E=\int[\tfrac m2w\theta_t^2+\tfrac D2w^*\lvert\nabla\varphi\rvert^2+V]\,dx$ satisfies $dE/dt=-\mu\int w\theta_t^2\,dx\le0$. The equilibrium is locally exponentially stable. Global convergence in the inertial case requires the trajectory to stay in the interior. This is not automatic: with enough kinetic energy the share can reach 0 or 1 in finite time. We therefore do not claim it.
 
-(c) *LQ model.* For initial data in $H^1(\Omega)\times L^2(\Omega)$, the homogeneous LQ equation (8) with constant $w^*$ and Neumann conditions has a unique global solution. Its energy $\int[\tfrac m2\varphi_t^2+\tfrac D2\lvert\nabla\varphi\rvert^2+\tfrac s2\varphi^2]$ decays exponentially. Each Neumann eigenmode, with eigenvalue $\kappa\ge0$, solves $m\lambda^2+\mu\lambda+s+D\kappa=0$, whose roots have negative real parts.
+(c) *LQ model, time-independent weight.* Let $w^*=w^*(x)$ be independent of time, with $0<w_{\min}\le w^*\le\tfrac14$; a constant weight is a special case. For initial data in $H^1(\Omega)\times L^2(\Omega)$, the homogeneous LQ equation (8) with Neumann conditions has a unique global solution. Its weighted energy $\int w^*[\tfrac m2\varphi_t^2+\tfrac D2\lvert\nabla\varphi\rvert^2+\tfrac s2\varphi^2]\,dx$ decays exponentially. The operator $-(1/w^*)\nabla\cdot(w^*\nabla)$ is self-adjoint and nonnegative in $L^2(w^*dx)$. Each of its Neumann eigenmodes, with eigenvalue $\kappa\ge0$, solves $m\lambda^2+\mu\lambda+s+D\kappa=0$, whose roots have negative real parts.
 
 *Remark (time-varying costs).* When $\theta^*$ moves, the forcing does work on the system, and energy need not decrease monotonically. The relevant attractor is the moving solution of Theorem 3.
 
-**Theorem 3 (moving frontier and closed-form lead or lag).** Let $\psi(t)=\psi_0+gt$ with $g>0$ and horizon $h\ge0$. For the overdamped free-energy model (exactly) and for the LQ model (exactly), the attracting solution is
+**Theorem 3 (moving frontier and closed-form lead or lag).** Let $\psi(t)=\psi_0+gt$ with $g>0$ and horizon $h\ge0$.
+
+(a) *Exact moving solution.* The function
 
 $$\theta_p(x,t)=\frac{\psi(t+\ell)-R(x)}{s},\qquad \ell=\frac h2-\tau,\qquad (11)$$
 
-and all solutions converge to it exponentially. Its adoption front $\{A=\tfrac12\}$ is the hyperplane $R(x)=\psi(t+\ell)$. The front moves along $n/\lVert n\rVert$ at speed $v=g/\lVert n\rVert$, and task $x$ crosses majority automation at
+solves both the overdamped free-energy model (7) and the LQ model (8) exactly. Its deviation $\varphi_p=-\mu g/s^2$ is spatially uniform, so the spatial operator vanishes for any weight.
+
+(b) *Convergence, uniform data (exact).* For the overdamped free-energy model, and for the LQ model with spatially uniform initial deviation, every solution converges to $\theta_p$ exponentially. This covers the calibration, where $\theta^*$ is affine in $x$ and the deviation starts uniform.
+
+(c) *Convergence, non-uniform data (LQ).* If the weight is frozen at a reference time ($w^*=w^*(x)$, Theorem 2(c)), every solution converges to $\theta_p$ exponentially in $H^1\times L^2$. With the actual time-varying weight, the weighted energy of $e=\varphi-\varphi_p$ satisfies $dE/dt\le-\mu\int w^*e_t^2\,dx+(g/s)E$. This inequality does not by itself give decay, and we do not claim infinite-horizon convergence in this case.
+
+In each case where convergence holds, Its adoption front $\{A=\tfrac12\}$ is the hyperplane $R(x)=\psi(t+\ell)$. The front moves along $n/\lVert n\rVert$ at speed $v=g/\lVert n\rVert$, and task $x$ crosses majority automation at
 
 $$t^*(x)=t_0+\frac{R(x)-\psi_0}{g}-\ell.\qquad (12)$$
 
@@ -261,7 +304,7 @@ For the inertial free-energy model, (11) holds up to a correction of order $m(g/
 
 *Remark.* Strictly rising labour costs and falling automation costs do not by themselves guarantee a crossing, because the cost gap may shrink towards a positive limit. A crossing requires the cost ratio to exceed $e^{R(x)}$ at some finite time, as in Assumption (A) of SCS. Because intensity enters with a negative sign, displacement in this task space follows a gradient rather than strict polarisation.
 
-**Theorem 5 (local oscillation criterion).** Linearising (6) around equilibrium ($\theta=\theta^*$, $\theta_t=0$) gives exactly the LQ equation, because the velocity-squared term is second order. Hence mode $\kappa$ is locally underdamped if and only if $\mu^2<4m(s+D\kappa)$. For a small uniform step in the cost ratio, $\theta$ overshoots if and only if $\zeta<1$, by the fraction $\exp(-\pi\zeta/\sqrt{1-\zeta^2})$. This criterion is local. For finite steps, the nonlinear free-energy response differs slightly: 16.1% overshoot in $A$, against 15.2% in the LQ model, for $\zeta=0.5$ and the December 2026 step (Section 5.3).
+**Theorem 5 (local oscillation criterion).** Linearising (6) around equilibrium ($\theta=\theta^*$, $\theta_t=0$) gives exactly the LQ equation, because the velocity-squared term is second order. Hence the spatially uniform mode is locally underdamped if and only if $\mu^2<4ms$, that is, $\zeta<1$. A spatial mode with eigenvalue $\kappa$ is underdamped if and only if $\mu^2<4m(s+D\kappa)$. For a small uniform step in the cost ratio, $\theta$ overshoots if and only if $\zeta<1$, by the fraction $\exp(-\pi\zeta/\sqrt{1-\zeta^2})$. This criterion is local. For finite steps, the nonlinear free-energy response differs slightly: 16.1% overshoot in $A$, against 15.2% in the LQ model, for $\zeta=0.5$ and the December 2026 step (Section 5.3).
 
 **Theorem 6 (finite-speed propagation; LQ).** For $m,D>0$, the principal part of (8) is $m\partial_t^2-D\nabla^2$, so disturbances propagate with finite speed
 
@@ -270,6 +313,8 @@ $$c=(D/m)^{1/2}.\qquad (13)$$
 A localised change in $\theta^*$ supported in $B_r(x_0)$ cannot affect tasks outside $B_{r+ct}(x_0)$ at time $t$ (Courant and Hilbert, 1962; Evans, 2010). Damping and the $s\varphi$ term attenuate disturbances without changing $c$. In steady state, the response of $-D\nabla^2\varphi+s\varphi=$ (source) to a localised source decays over the screening length
 
 $$\lambda=(D/s)^{1/2}.\qquad (14)$$
+
+*Scope.* Theorem 6 is a property of the LQ approximation. We do not prove finite propagation speed for the nonlinear free-energy equation (6). Its principal part, $m\partial_t^2-D(w^*/w)\nabla^2$, suggests a local speed $(Dw^*/(mw))^{1/2}$, which equals $c$ at the cost-justified state, but this is not established here.
 
 As $m\to0$, propagation becomes instantaneous but exponentially weak at distance. The second-order (telegraph) structure, inherited from investment-pipeline inertia, is what makes spillover delays proportional to task-space distance a testable prediction.
 
@@ -302,20 +347,20 @@ We use the public SCS calibration dataset distributed with the replication packa
 
 For each task, we solve the uniform-mode equation from an equilibrium start in 2014 along the offset path of Table 3. We then fit mid-2026 adoption ($t_{\text{obs}}=2026.45$) by nonlinear least squares on the logit scale. Because $\theta^*$ is affine in $x$, the deviation is spatially uniform along this path. Spillovers therefore play no role in the task-level calibration. By Proposition 1(a), the overdamped specification *is* the free-energy model.
 
-A single cross-section identifies $s$, from the dispersion of adoption across $R_i$, and an *effective* frontier offset, from its level. It cannot separate the lag $\tau$ from the horizon $h$. We therefore fix $\tau=1$ year, a typical import-and-commissioning lead time, and estimate $(s,h)$. The damping ratio $\zeta$ and the speed $c$ are not identified.
+A single cross-section identifies $s$, from the dispersion of adoption across $R_i$, and an *effective* frontier offset, from its level. It cannot separate the lag $\tau$ from the horizon $h$. We therefore fix $\tau=1$ year, a typical import-and-commissioning lead time, and estimate $(s,h)$. The identified quantity is the net lead $\ell=h/2-\tau$, together with the effective offset it implies. The reported $\hat h$ is only the horizon that delivers this lead *given* $\tau=1$. We do not interpret it as a measured behavioural planning horizon. The damping ratio $\zeta$ and the speed $c$ are not identified at all.
 
 **Table 5. Calibration results (12 tasks, mid-2026).**
 
-| Specification | $\tau$ | $\hat s$ [95% bootstrap CI] | $\hat h$, yr [95% CI] | Logit $R^2$ | RMSE$_A$ | AIC |
-|---|---|---|---|---|---|---|
-| **Forward-looking TTE (main)** | 1.0 | 0.535 [0.453, 0.716] | 3.65 [0.24, 7.00†] | 0.804 | 0.142 | −7.57 |
-| Myopic TTE ($h=0$) | 1.0 | 0.670 (SE 0.108) | 0 | 0.732 | 0.165 | −5.81 |
-| Sensitivity | 0.5 | 0.535 | 2.61 | 0.804 | 0.142 | −7.57 |
-| Sensitivity | 2.0 | 0.535 | 5.85 | 0.804 | 0.142 | −7.57 |
+| Specification | $\tau$ (assumed) | $\hat s$ [95% bootstrap CI] | Net lead $\hat\ell=\hat h/2-\tau$, yr [95% CI] (identified) | Implied $\hat h$, yr [95% CI] (conditional on $\tau$) | Logit $R^2$ | RMSE$_A$ | AIC |
+|---|---|---|---|---|---|---|---|
+| **Forward-looking TTE (main)** | 1.0 | 0.535 [0.453, 0.716] | 0.83 [−0.88, 2.50†] | 3.65 [0.24, 7.00†] | 0.804 | 0.142 | −7.57 |
+| Myopic TTE ($h=0$) | 1.0 | 0.670 (SE 0.108) | −1.00 (imposed) | 0 | 0.732 | 0.165 | −5.81 |
+| Sensitivity | 0.5 | 0.535 | 0.81 | 2.61 | 0.804 | 0.142 | −7.57 |
+| Sensitivity | 2.0 | 0.535 | 0.93 | 5.85 | 0.804 | 0.142 | −7.57 |
 
-*Notes:* Pairs bootstrap over tasks, 1,000 draws, all converged. † The upper bound of $h$ (7 years, the machine life) binds in 6.4% of draws, and the lower bound (0) in 2.4%. AIC $=n\ln(\text{SSE}/n)+2k$, $n=12$. The fit is invariant to $\tau$ because $h$ adjusts to hold the net lead constant.
+*Notes:* Pairs bootstrap over tasks, 1,000 draws, all converged. † The upper bound of $h$ (7 years, the machine life) binds in 6.4% of draws, and the lower bound (0) in 2.4%. AIC $=n\ln(\text{SSE}/n)+2k$, $n=12$. The fit is invariant to $\tau$ because $h$ adjusts to hold the effective offset constant. The small differences in $\hat\ell$ across $\tau$ come from the wage-step path not being linear. The upper end of the $\ell$ interval inherits the imposed bound on $h$.
 
-**The forward shift and its interpretation.** In mid-2026, the fitted model places the effective frontier offset at $-0.169$ (95% CI $[-0.436,\,0.000]$), against the myopic $-0.404$. The offset lies above the myopic value in 96.0% of bootstrap draws, so the forward shift is robust to which tasks enter the sample. Its size is imprecise: the horizon interval spans almost the whole admissible range. We interpret the shift as an *effective forward displacement* of the frontier. Rational anticipation of the December 2026 wage revision is one hypothesis consistent with it. Others are equally consistent with a single cross-section:
+**The forward shift and its interpretation.** In mid-2026, the fitted model places the effective frontier offset at $-0.169$ (95% CI $[-0.436,\,0.000]$), against the myopic $-0.404$. The offset lies above the myopic value in 96.0% of bootstrap draws, so the forward shift is robust to which tasks enter the sample. Its size is imprecise. The net-lead interval runs from about one year behind to 2.5 years ahead, and the implied horizon interval spans almost the whole admissible range, partly because of the imposed seven-year bound. We interpret the shift as an *effective forward displacement* of the frontier. Rational anticipation of the December 2026 wage revision is one hypothesis consistent with it. Others are equally consistent with a single cross-section:
 
 - investment cycles of factories that upgraded for reasons unrelated to wages;
 - technology-specific incentives, such as buyer traceability mandates for RFID;
@@ -364,7 +409,7 @@ Structured digital tasks are adopted faster than predicted, and low-wage (Grade 
 
 **Workforce weights.** With the 12 workforce shares perturbed randomly (Dirichlet, coefficient of variation about 20%, 2,000 draws), the 5–95% range of 2041 displacement is 2.61–2.78 million, and the female share of displacement ranges from 49.2% to 54.0%.
 
-**Free-energy vs LQ dynamics.** Simulating the exact inertial free-energy equation (6) alongside its LQ form (8) along the full 2014–2041 path, the largest difference in any task's adoption share is 0.005 for $\zeta=0.5$ and 0.001 for $\zeta=1$.
+**Free-energy vs LQ dynamics.** Simulating the exact inertial free-energy equation (6) alongside its LQ form (8) along the full 2014–2041 path, the largest difference in any task's adoption share is 0.005 for $\zeta=0.5$ and 0.001 for $\zeta=1$. These figures hold for the calibrated cost path and parameters; they are not a general error bound.
 
 ![Figure 1. Observed versus TTE-fitted automation adoption for the 12 SCS tasks (mid-2026), main specification.](out/fig_tte1_fit.png){width=6.3in}
 
@@ -374,7 +419,14 @@ Structured digital tasks are adopted faster than predicted, and low-wage (Grade 
 
 # 6. Dynamic Results for the Bangladesh RMG Sector
 
-All projections below use the main specification. They are conditional on the SCS cost path, constant output and no new-task creation.
+All projections below use the main specification. They are **conditional scenario projections, not validated forecasts**. Each one assumes:
+
+- the SCS cost path, including linear drift of $+0.074$ per year after 2026;
+- constant output and no new-task creation;
+- that the 12 canonical tasks represent the sector's task mix;
+- that the forward shift observed in 2026 persists.
+
+The numerical precision in the tables reflects the arithmetic of the model, not the precision of the forecast. The bootstrap intervals capture parameter uncertainty only. They do not capture uncertainty about the cost path or about the model itself.
 
 ## 6.1 Adoption paths and crossing years
 
@@ -491,17 +543,32 @@ The leading edge advances at 0.84 task units per year, within the bound $c=1$.
 
 Read with its caveats, TTE adds three things to the SCS policy analysis.
 
-1. **It dates the risk.** In the main specification, the near-frontier female-dominated finishing and sewing tasks cross majority automation in 2027. This argues for starting reskilling now rather than in the medium term.
+1. **It dates the risk, conditionally.** In the main specification and on the SCS cost path, the near-frontier female-dominated finishing and sewing tasks cross majority automation in 2027. If that path holds, reskilling should start now rather than in the medium term.
 2. **It shows that announcements may matter.** If the forward shift reflects anticipation, effects begin when a policy becomes credible, not when it takes effect, and reskilling budgets should be released at announcement.
 3. **It converts cost levers into time.** Each 0.074 log points of frontier shift equals one year of adoption timing. An annual frontier monitor built from public data (EPB, BERC, NBR, Minimum Wage Board) can therefore report years of lead time.
 
+The policy reading rests only on Level 1 and Level 2 claims in Table 0. Spillover speeds and overshooting (Theorems 5 and 6, LQ approximation) are not yet estimated and should not guide policy until they are measured.
+
 ## 8.2 Limitations
 
-1. **Identification.** A single 12-task cross-section identifies $s$ and an effective offset. It does not identify $\tau$, $h$, $\zeta$ or $D$ separately. The forward shift is robust in sign, but its size and interpretation are uncertain. The overshooting and spillover results are illustrative.
+1. **Identification.** A single 12-task cross-section identifies $s$ and an effective offset, equivalently the net lead $\ell$. It does not identify $\tau$, $h$, $\zeta$ or $D$ separately. The forward shift is robust in sign, but its size and interpretation are uncertain. The overshooting and spillover results use assumed values of $\zeta$ and $c$, so they are illustrative.
 2. **No cross-sectional advantage.** In the cross-section, TTE does not fit better than a static logit or a diffusion benchmark (Table 6). Its claims rest on structure and on dynamic predictions that remain to be tested with panel data.
-3. **Inherited data.** The calibration relies on SCS secondary-data task coordinates, a reconstructed 36-cell panel, and linear cost drift after 2026.
-4. **Constant output, no new tasks, exogenous costs.** Automated task volume is gross, and wages and machine prices do not respond to automation.
-5. **Inertial global behaviour.** Global convergence of the inertial free-energy model is not established, because shares can reach the boundary in finite time. Our inertial results are local.
+3. **Small sample and representativeness.** The calibration uses 12 canonical tasks. They are chosen to span the production process, not sampled from it. Bootstrap and leave-one-out checks measure sensitivity within this set. They cannot substitute for a larger independent dataset.
+4. **Inherited and reconstructed inputs.** Several inputs are inherited or reconstructed:
+   - task coordinates scored by SCS from secondary sources;
+   - adoption rates from industry reports;
+   - a pre-2023 cost path reconstructed from statutory wage steps rather than observed costs;
+   - linear cost drift after 2026.
+
+   SCS's 36-cell panel is synthetic-from-moments and is not used here.
+5. **Constant output, no new tasks, exogenous costs.** Automated task volume is gross, and wages and machine prices do not respond to automation. The 2041 figures are therefore an upper envelope under fixed output, not a projection of employment.
+6. **Mathematical scope.** Three results remain open:
+   - global convergence of the inertial free-energy model, since shares can reach the boundary in finite time;
+   - infinite-horizon convergence of the LQ model with a time-varying weight and non-uniform data;
+   - finite propagation speed for the nonlinear equation.
+
+   The paper's results on these points are local or stated for the LQ approximation.
+7. **No longitudinal validation.** The decisive test of the dynamic machinery is whether it predicts the timing of adoption better than a static logit or conventional diffusion model. That requires longitudinal, task-level factory adoption data, which do not yet exist for this sector. Collecting them is the priority for the next stage, ahead of any extension of the model.
 
 ## 8.3 Extensions
 
@@ -516,17 +583,23 @@ Several extensions are natural:
 
 # 9. Conclusion
 
-This paper developed the Task-Technology Equilibrium model as a dynamic, sector-general generalisation of the Static Cost Substitution model. TTE treats automation as a field over task space, with dynamics derived from a dissipative least-action principle in the natural metric for shares. The resulting free-energy dynamics are exactly a cost-driven logistic diffusion law in the overdamped limit. With inertia, they are a damped Klein–Gordon equation plus a negligible velocity correction. We prove which results are exact and which are local: the SCS static limit, dissipation and stability, closed-form frontier timing, the heterogeneity gradient, the overshooting criterion, and finite-speed spillovers at $(D/m)^{1/2}$.
+This paper developed the Task-Technology Equilibrium model as a dynamic, sector-general generalisation of the Static Cost Substitution model. TTE treats automation as a field over task space, with dynamics derived from a dissipative least-action principle in the natural metric for shares. The resulting free-energy dynamics are exactly a cost-driven logistic diffusion law in the overdamped limit. With inertia, they are a damped Klein–Gordon equation plus a negligible velocity correction. We prove the SCS static limit, dissipation and stability, closed-form frontier timing, the heterogeneity gradient and the local overshooting criterion, with their scope stated. Finite-speed spillovers at $(D/m)^{1/2}$ are established for the linear-quadratic approximation.
 
-The first calibration, to Bangladesh's garment industry, finds adoption running ahead of the myopic cost frontier, consistent with anticipation of wage revisions but not proof of it. TTE dates the crossing of near-frontier female-dominated tasks to around 2027, laser washing to around 2031 and AI vision QC to around 2038, at constant output and conditional on the SCS cost path. It projects gross automated manual task volume of 1.16 million worker-equivalents by 2031 and 2.70 million by 2041, which is not a forecast of job losses. The framework does not yet beat simpler models on cross-sectional fit. Its contribution is a coherent, testable structure linking costs, policies, timing and spillovers, together with a clear list of the panel data needed to test it.
+The first calibration, to Bangladesh's garment industry, finds adoption running ahead of the myopic cost frontier, consistent with anticipation of wage revisions but not proof of it. TTE dates the crossing of near-frontier female-dominated tasks to around 2027, laser washing to around 2031 and AI vision QC to around 2038, at constant output and conditional on the SCS cost path. It projects gross automated manual task volume of 1.16 million worker-equivalents by 2031 and 2.70 million by 2041. These are conditional scenario projections, not forecasts of job losses. The framework does not yet beat simpler models on cross-sectional fit. Its contribution is a coherent, testable structure linking costs, policies, timing and spillovers, together with a clear list of the panel data needed to test it. The next step is validation with longitudinal task-level adoption data, not further extension of the model.
 
 # Acknowledgements
 
-The author thanks the co-authors of the SCS study, Sadia Tabassum and Mirza Khursed Jahan, and the HSTU Research Society for discussion and encouragement, and an anonymous pre-submission reviewer for comments on version 2.
+The author thanks the co-authors of the SCS study, Sadia Tabassum and Mirza Khursed Jahan, and the HSTU Research Society for discussion and encouragement, and an anonymous pre-submission reviewer for comments on versions 2 and 3.
 
 # Data and Code Availability
 
-All inputs come from the public SCS replication package `scs-model` v0.1.0 and the sources it documents. The TTE code reproduces every number, table and figure in this paper: `tte_sim.py` (calibration, projections, scenarios, spillover simulation), `tte_robustness.py` (bootstrap, model comparison, leave-one-out, weight sensitivity, free-energy vs LQ comparison) and machine-readable outputs. It is distributed in the `tte_paper/` folder of the SCS-Model replication repository (https://github.com/The-Studio-of-Sadiq/SCS-Model). An archived, versioned release with a DOI will accompany submission.
+All inputs come from the public SCS replication package `scs-model` v0.1.0 and the sources it documents. The TTE code reproduces every number, table and figure in this paper: `tte_sim.py` (calibration, projections, scenarios, spillover simulation), `tte_robustness.py` (bootstrap, model comparison, leave-one-out, weight sensitivity, free-energy vs LQ comparison) and machine-readable outputs. It is distributed in the `tte_paper/` folder of the SCS-Model replication repository (https://github.com/The-Studio-of-Sadiq/SCS-Model, MIT licence).
+
+- **One command:** `python tte_paper/reproduce.py` regenerates all tables, figures and JSON outputs.
+- **Environment:** exact package versions are pinned in `tte_paper/requirements.txt`.
+- **Data provenance:** the task coordinates, adoption rates and workforce shares are the published SCS calibration values (`src/scs/data/tasks.csv`, `calibration.json`). Those values are compiled from public industry and institutional reports (iFactory, 2026; BLF, BRAC University and Solidaridad, 2025; BRAC University, ETI Bangladesh and GIZ, 2023), which are cited, not redistributed. No firm-level microdata are used.
+
+A tagged release of the version used for this paper, archived with a DOI, will be created before journal submission.
 
 # Conflicts of Interest
 
@@ -610,6 +683,8 @@ Mantegna, R. N., & Stanley, H. E. (1995). Scaling behaviour in the dynamics of a
 
 Mantegna, R. N., & Stanley, H. E. (2000). *An Introduction to Econophysics: Correlations and Complexity in Finance*. Cambridge University Press.
 
+Matějka, F., & McKay, A. (2015). Rational inattention to discrete choices: A new foundation for the multinomial logit model. *American Economic Review, 105*(1), 272–298. https://doi.org/10.1257/aer.20130047
+
 Mattsson, L.-G., & Weibull, J. W. (2002). Probabilistic choice and procedurally bounded rationality. *Games and Economic Behavior, 41*(1), 61–78. https://doi.org/10.1016/S0899-8256(02)00014-3
 
 McFadden, D. (1974). Conditional logit analysis of qualitative choice behavior. In P. Zarembka (Ed.), *Frontiers in Econometrics* (pp. 105–142). Academic Press.
@@ -621,6 +696,8 @@ Prince, G. K. K., Tabassum, S., & Jahan, M. K. (2026). *Mapping the Automation F
 Prince, G. K. K., Tabassum, S., & Jahan, M. K. (2026). *scs-model: Replication Package for Mapping the Automation Frontier in Bangladesh's RMG Industry* (Version 0.1.0) [Computer software]. https://github.com/The-Studio-of-Sadiq/SCS-Model
 
 Shahshahani, S. (1979). *A New Mathematical Framework for the Study of Linkage and Selection*. Memoirs of the American Mathematical Society, 17(211).
+
+Sims, C. A. (2003). Implications of rational inattention. *Journal of Monetary Economics, 50*(3), 665–690. https://doi.org/10.1016/S0304-3932(03)00029-1
 
 # Appendix A. Proofs and Derivations
 
@@ -636,7 +713,7 @@ $$mw\theta_{tt}+\tfrac m2w'\theta_t^2+\mu w\theta_t+s(\theta-\theta^*)w-\nabla\c
 Dividing by $w$ and using $w'/w=1-2A$ yields (6).
 
 - *Overdamped case.* Setting $m=0$ with uniform $\varphi$ gives (7). Then $A_t=w\theta_t=-wV'(A)/\mu$, because $V'(A)=s(\theta-\theta^*)$.
-- *LQ form.* Expanding (6) to first order in $\varphi$ and $\theta_t$, the velocity-squared term drops. With $w\approx w^*$, the spatial term is $D\nabla^2\varphi+D\nabla\ln w^*\cdot\nabla\varphi$, which gives (8).
+- *LQ form.* Expanding (6) to first order in $\varphi$ and $\theta_t$, the velocity-squared term drops and $w$ is replaced by $w^*$. The spatial term becomes $(D/w^*)\nabla\cdot(w^*\nabla\varphi)=D\nabla^2\varphi+D\nabla\ln w^*\cdot\nabla\varphi$, which gives (8).
 - *Forcing.* Since dissipation acts on the absolute rate $\theta_t=\varphi_t+\theta^*_t$, a moving target generates the forcing $-\mu\theta^*_t$. ∎
 
 **A.2 Theorem 2.** (a) Equation (7) is linear with solution $\theta(t)=\theta^*+[\theta(0)-\theta^*]e^{-t/\tau}$, which stays finite, so $A\in(0,1)$.
@@ -645,14 +722,18 @@ Dividing by $w$ and using $w'/w=1-2A$ yields (6).
 
 The inertial free-energy dynamics can reach the boundary in finite time. In $A$-coordinates, the uniform equation is $mA_{tt}+\mu A_t+V'(A)+\tfrac m2\tfrac{2A-1}{A(1-A)}A_t^2=0$. Near $A=0$ this admits asymptotic solutions $A\sim C(T-t)^2$. Global convergence therefore needs an additional interior hypothesis.
 
-(c) The LQ system is a linear damped wave equation with a positive zeroth-order term. Well-posedness follows from semigroup theory (Pazy, 1983; Evans, 2010). Each modal polynomial $m\lambda^2+\mu\lambda+q$ with $q\ge s>0$ has roots with real part at most $\max\{-\mu/(2m),\,(-\mu+\sqrt{\max(\mu^2-4ms,0)})/(2m)\}<0$, uniformly in the mode. ∎
+(c) With a time-independent weight $w^*(x)\in[w_{\min},\tfrac14]$, the LQ system is a linear damped wave equation with a positive zeroth-order term, posed in the weighted space $L^2(w^*dx)$, whose norm is equivalent to the unweighted one. Well-posedness follows from semigroup theory (Pazy, 1983; Evans, 2010). Multiplying the homogeneous equation by $w^*\varphi_t$ and integrating by parts with Neumann conditions gives $\tfrac{d}{dt}\int w^*[\tfrac m2\varphi_t^2+\tfrac D2\lvert\nabla\varphi\rvert^2+\tfrac s2\varphi^2]=-\mu\int w^*\varphi_t^2$. Adding a small multiple $\varepsilon\int w^*\varphi\varphi_t$ gives a strict Lyapunov function and hence exponential decay. Each modal polynomial $m\lambda^2+\mu\lambda+q$ with $q\ge s>0$ has roots with real part at most $\max\{-\mu/(2m),\,(-\mu+\sqrt{\max(\mu^2-4ms,0)})/(2m)\}<0$, uniformly in the mode. ∎
 
 **A.3 Theorem 3.** For linear $\psi$, $\theta^*_h=(\psi(t+h/2)-R)/s$ and $\theta^*_{h,t}=g/s$.
 
 - In (7), a constant offset solves $0=g/s+(\varphi_p)/\tau$, so $\varphi_p=-g\tau/s$.
 - In (8), $s\varphi_p=-\mu g/s$ gives the same offset.
 
-Hence $\theta_p=(\psi(t+h/2)-g\tau-R)/s=(\psi(t+\ell)-R)/s$, and deviations decay by Theorem 2. For the inertial free-energy model, the constant-velocity solution has $\theta_t=g/s$, and the omitted term contributes the implicit offset $-(m/2s)(1-2A)(g/s)^2$, of order $m(g/s)^2/s$. ∎
+Because $\varphi_p$ is spatially uniform, the spatial operator vanishes for any weight. Hence $\theta_p=(\psi(t+h/2)-g\tau-R)/s=(\psi(t+\ell)-R)/s$ is an exact solution.
+
+- *Uniform deviations, part (b).* The deviation $e=\varphi-\varphi_p$ solves $\tau e_t+e=0$ (overdamped) or $me_{tt}+\mu e_t+se=0$ (LQ), and decays exponentially.
+- *Non-uniform deviations with frozen weight, part (c).* Decay follows from Theorem 2(c).
+- *Time-varying weight.* Differentiating the weighted energy gives an additional term $\int w^*_t[\tfrac m2e_t^2+\tfrac D2\lvert\nabla e\rvert^2+\tfrac s2e^2]$. Since $|w^*_t|=|1-2A^*|\,w^*\,g/s\le(g/s)w^*$, this gives $E'\le-\mu\int w^*e_t^2+(g/s)E$. Turning this into decay would need a uniform-in-time strict Lyapunov estimate. Moreover $w^*\to0$ as $t\to\infty$ at fixed $x$. We therefore leave this case open. For the inertial free-energy model, the constant-velocity solution has $\theta_t=g/s$, and the omitted term contributes the implicit offset $-(m/2s)(1-2A)(g/s)^2$, of order $m(g/s)^2/s$. ∎
 
 **A.4 Crossing times.** With $\psi(t)=-0.0969+0.074(t-2026.92)$, $\hat h=3.65$ and $\tau=1$, (12) gives $t_i^*=2026.92+(R_i+0.0969)/0.074-0.83$. For laser washing this is 2031.2, and for AI vision QC 2038.1. Both match the numerical solution.
 

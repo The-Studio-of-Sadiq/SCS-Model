@@ -1,0 +1,9 @@
+# Exact versions used to produce the results in the TTE paper (Python 3.14.7, Windows 11).
+# Newer compatible versions should reproduce the results to numerical tolerance.
+numpy==2.4.6
+scipy==1.18.1
+pandas==2.3.3
+matplotlib==3.11.2
+# Only needed to rebuild the Word manuscript (build_docx_v3.py):
+# pypandoc_binary
+# python-docx
