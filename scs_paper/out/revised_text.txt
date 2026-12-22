@@ -1,0 +1,1214 @@
+Mapping the Automation Frontier: A Task-Level Cost-Substitution Framework for Bangladesh's Ready-Made Garment Industry
+
+Golam Kuadir Khan Prince 1*(a), Sadia Tabassum 2(b) and Mirza Khursed Jahan 3(b)
+
+ᵃ Department of Electrical and Electronic Engineering, Hajee Mohammad Danesh Science and Technology University, Dinajpur-5200
+
+ᵇ Department of Economics, Hajee Mohammad Danesh Science and Technology University, Dinajpur-5200
+
+* Corresponding author email: golamkuadirkhanprince@gmail.com
+
+Abstract
+
+Research on which production tasks firms automate rests mostly on developed-country evidence and on occupational task scores, and rarely on the operating costs that factories in developing countries face. This paper sets out the Static Cost Substitution (SCS) model, a task-level framework in which a firm automates a task when the automated station costs less per unit of standard output than the manual crew it replaces. Automation cost includes import duty and tax incidence, floor and electrical works, backup power and training. The tasks at parity at a given date form a half-space bounded by an automation frontier. Automating only where it is cheaper never raises cost, but noisy decisions can, and we derive the bound on noise beyond which they do. We apply the framework to 12 tasks in Bangladesh's ready-made garment industry. The model gives a break-even crew for each task: the number of manual workers a station must replace to pay for itself. We compare it with crew sizes, adoption rates, section workforces and female shares taken from published sources. At the wage of BDT 17,000 proposed in the December 2026 draft gazette and with no charge for finance, break-even crews range from 6.8 workers for fabric spreading to 62.5 for custom draping. Published crews exist for six of the 12 tasks. Counted as changes in headcount, they fall short of break-even for knitting, cutting, pocket welting and laser washing, and lie on both sides of it for spreading and marker making. Counted at equal output, pocket welting passes it on a vendor's claim, and cutting passes only when a whole cutting room is treated as one station. A 4% real cost of capital raises every break-even crew by 11%. Published data do not support a single figure for the number of jobs exposed. Task scores and cost slopes remain calibration assumptions, and we list the factory data needed to test them.
+
+Keywords: Task-based automation; Ready-made garments; Bangladesh; Cost substitution; Automation frontier; Break-even crew size; Calibration; Secondary data
+
+1. Introduction
+
+Bangladesh's ready-made garment (RMG) sector holds an unusual position in the world economy. Bangladesh exported USD 38.70 billion of garments in FY2025–26, which was 80.62% of its merchandise exports, and it supplied 6.76% of world clothing exports in 2025, second only to China (Clothing Manufacturer Bangladesh, 2026, compiling EPB, BGMEA and WTO data). Mapped in Bangladesh lists 3,315 export-oriented factories as of June 2025 (MiB, 2025). Two workforce totals are in use, and they measure different things: about 3.0 million workers in the mapped export factories (BRAC CED, 2024b), and about 4.2 million in the wider sector (IFC & ILO, 2025). Women make up roughly 53–54% of the workforce (ETI & GIZ, 2023; The Daily Star, 2024).
+
+The sector is also automating. Computerised knitting, automatic cutting and spreading, automated buttonholing and pocket welting, laser finishing and AI-assisted inspection are all in use in export factories. In a survey of 429 workers in Dhaka, Gazipur and Narayanganj, supported by 26 key-informant interviews and four focus groups, workers per line fell by 30.58% overall after new machines arrived, by 48.35% in cutting and by 26.57% in sewing (BRAC University & BLF, 2025). The Centre for Policy Dialogue warns that automation threatens up to 1.22 million RMG jobs and could displace as much as 60% of female RMG employment by 2041 (CPD, 2026).
+
+Two bodies of theory frame these changes: the routine-biased technological change (RBTC) hypothesis of Autor, Levy, and Murnane (2003) and the task-based model of Acemoglu and Restrepo (2018, 2019). Applied to Bangladesh, they leave three gaps. First, most applications work at the level of industries or occupations, not factory-floor tasks. Second, they are calibrated to economies with reliable power, low trade barriers on equipment and high digital literacy. In Bangladesh about 71% of firms report outages, at about 26 a month (World Bank, 2025), and a vendor estimate puts diesel power at BDT 36.00/kWh (GWTime, 2026) against a small-industry grid tariff of BDT 12.73/kWh (eBill Bangladesh, 2026). Parts that do not qualify for duty concessions carry a total tax incidence of 15–50% or more (Bizmend, 2026). Third, the automation frontier is usually drawn as a concept. Its slope and position are seldom derived from cost parameters.
+
+This paper offers a task-level cost-substitution framework that includes these operating frictions, and demonstrates it with secondary data on Bangladesh's RMG industry. It is an applied framework with a worked calibration. It is not a new general theory of automation or an econometric test of RBTC. It makes three contributions:
+
+1. A task-level cost framework with developing-country frictions. Automation cost separates purchase, installation and transition outlays from running costs, and charges for the cost of capital, machine utilisation and residual value. Import duty and tax incidence, electrical works, backup power and training enter as explicit terms.
+
+2. A frontier derived from cost parameters, with its limits stated. The set of tasks at cost parity is a half-space in task space whose orientation and position follow from the cost schedules. We give the conditions under which noisy adoption decisions still lower expected cost, and the conditions under which they do not.
+
+3. A comparison with published data for Bangladesh. We convert the frontier into a break-even crew size for each of 12 tasks and set it against crew sizes, adoption rates and workforce data from published sources. Where no source reports a figure for a task, we leave it blank. We label each input as published, derived or assumed, and report where the published evidence disagrees with the model or with itself.
+
+Section 2 reviews the literature. Section 3 presents the model. Section 4 sets out the calibration strategy, and Section 5 the data and their provenance. Section 6 reports the results, Section 7 discusses them and their limits, Section 8 draws out policy implications, and Section 9 concludes.
+
+2. Literature Review
+
+2.1 Task-Based Frameworks and Routine-Biased Technological Change
+
+The modern economics of automation builds on the task-based framework of Autor, Levy, and Murnane (2003), who classify production tasks by routine content and show that computerisation preferentially substitutes for codifiable, repetitive tasks, generating labour-market polarisation. Subsequent extensions by Autor and Dorn (2013) and Acemoglu and Restrepo (2018, 2019) formalise task allocation between labour and capital based on comparative advantage, distinguishing displacement effects from reinstatement effects (creation of new labour-intensive tasks). Complementary empirical studies in developed economies include Brynjolfsson and McAfee (2014), Autor (2015), and Frey and Osborne (2017).
+
+The SCS model belongs to this lineage and differs from it in three respects. It models discrete tasks within one manufacturing chain, not economy-wide aggregates. It specifies how costs scale over a three-dimensional task space. And it derives the automation frontier from operating-cost components that can be set for a developing country, where earlier work uses U.S. occupational proxies.
+
+2.2 Automation in Developing-Country Manufacturing
+
+Empirical research on automation in developing-country manufacturing remains thinner than developed-country work. Existing studies frequently apply U.S. O*NET occupational automatability ratings to developing-country labour force surveys, introducing measurement bias where factory-floor tasks and factor prices differ markedly from U.S. norms. Studies by the World Bank (2021) and Islam et al. (2023) descriptively highlight electricity unreliability, capital financing constraints, import costs, and digital skill gaps as binding barriers to technology upgrading, while World Bank Enterprise Survey analyses document that South Asian firms average 13–16+ power outages per month versus 0.3 in high-income OECD economies (World Bank Development Talk, 2026). However, these structural frictions have rarely been formalised inside a task-level cost-substitution model.
+
+2.3 Bangladesh's RMG Sector: Existing Empirical Literature
+
+Literature on Bangladesh's RMG sector has grown quickly. Gu et al. (2021) assess the readiness of manufacturing for automation, Sharmin (2023) examines barriers to Fourth Industrial Revolution technologies, and Sarker (2024) studies technology adoption and supply-chain performance. Other work covers supply-chain sustainability (Islam, 2025), recruitment (Hasan, 2025), Industry 4.0 integration (Emon & Khan, 2025), ethical governance (Meshram et al., 2025), sustainable technology finance (Hossain, 2025) and the benefits of AI (Jewel, Hossain, & Chowdhury, 2026). Institutional reports document falling crew sizes and declining female participation (BRAC University & BLF, 2025; ETI & GIZ, 2023; ILO, 2020; CPD, 2026). None of them sets out a task-level cost comparison between automated and manual execution.
+
+2.4 Positioning Summary
+
+Table 1 positions this study relative to closely related prior literature across four methodological dimensions.
+
+Table 1: Positioning of this Study Relative to Prior Literature
+
+Study
+Level of Analysis
+Empirical Approach
+Task Cost Modeled
+Developing Context
+Autor et al. (2003)
+Occupation
+U.S. O*NET task content proxies
+No
+No
+Acemoglu & Restrepo (2018)
+Industry / Economy
+Robot stock aggregates
+No
+No
+Frey & Osborne (2017)
+Occupation
+Expert probability ratings
+No
+No
+Gu et al. (2021)
+Macro (Bangladesh)
+Policy readiness analysis
+No
+Yes
+Sharmin (2023)
+Sector (Bangladesh)
+Qualitative assessment
+No
+Yes
+Sarker (2024)
+Firm (Bangladesh)
+Supply-chain survey
+No
+Yes
+BRAC University & BLF (2025)
+Stage / Subsector
+Descriptive workforce impact
+No
+Yes
+Jewel et al. (2026)
+Firm (Bangladesh)
+Mixed methods (AI adoption)
+No
+Yes
+This paper
+Task
+Secondary-data calibration
+Yes
+Yes
+
+3. The Static Cost Substitution Model
+
+3.1 Theoretical Foundations and Scope
+
+The Static Cost Substitution (SCS) model is a firm-level cost-minimisation framework. For each discrete production task within a sequential manufacturing process, a firm chooses between labour-based and automated execution on the basis of relative operational costs at time t. Dynamic evolution of the automation frontier across time is analysed via comparative statics in Section 3.7 (Propositions 2 and 3). For analytical tractability, the base model treats per-task costs as independent across tasks (relaxed in Section 3.8 via sequential coupling), abstracts from product-level demand elasticity, and takes the set of production tasks as fixed within a given period.
+
+3.2 Task Space
+
+Define a bounded three-dimensional task space Ω = [0, 10]³ ⊂ ℝ³, where each production task τᵢ (i = 1, ..., N) is characterised by a vector τᵢ = (xᵢ, yᵢ, zᵢ) ∈ Ω:
+
+xᵢ ∈ [0, 10] (Task intensity): physical or cognitive demand per unit execution, capturing repetition rate, throughput pace, and workload concentration.
+
+yᵢ ∈ [0, 10] (Task complexity): number of sequential decision steps, sensitivity to fabric/style variation, machine precision requirements, and frequency of non-routine exceptions.
+
+zᵢ ∈ [0, 10] (Task skill requirement): minimum education, technical training, and tactile or software proficiency required for competent execution.
+
+Tasks are ordered along the garment production chain (cutting, knitting, sewing, washing and finishing, quality control, packing). The scores are ordinal judgements placed on a 0–10 scale. The cost functions below treat them as cardinal, which is a modelling assumption, and Section 6.6 tests the effect of errors in the scores, though not of a different scale.
+
+3.3 Operational Cost Functions
+
+3.3.1 Reference Costs and the Common Production Unit
+
+Costs are compared per hour of standard output. The unit is the good output that one automated station produces in an operating hour, and m is the number of manual workers needed to produce the same good output in the same hour. Differences in machine speed and in defect rates therefore enter through m. If the automated station still needs operators, m is the net number of workers it replaces. cA0(t) and cL0(t) denote the automated and manual costs of this unit for a benchmark task.
+
+Automation reference cost (Equation 1a):
+
+cA0(t)=[K-S(1+r)-T]·CRF(r,T)uH+cRM+cHT+cEC+cMW,   CRF(r,T)=r1-(1+r)-T(1a)
+where K=KMP+KMI+KT is the outlay on machine purchase, installation and transition, S is residual value, r is the real cost of capital, T is machine life in years, H is standard operating hours per year, and u is utilisation relative to H. Idle time and downtime lower u. For r = 0 we use the limit CRF(0, T) = 1/T. With r = 0, S = 0 and u = 1, the capital term reduces to straight-line depreciation, K/(TH), which is the only capital charge an earlier version of this paper included.
+
+Table 1b: Automation Cost Components and Bangladesh-Specific Mechanisms
+
+Symbol
+Component
+Mechanism in Bangladesh
+KMP
+Machine purchase
+Mostly imported. Qualifying machinery pays 1% customs duty plus port and clearing costs; non-exempt sensors, controllers and parts carry a total tax incidence (TTI) of 15–50% or more (Bizmend, 2026; Tasneem Knitting Industry, 2026)
+KMI
+Installation
+Floor reinforcement, three-phase supply, voltage stabilisation
+KT
+Transition
+Line reorganisation, ramp-up losses, systems integration
+r, T, u, H
+Capital recovery
+Real cost of capital; life of 7 years; utilisation; 2,600 hours a year (18,200 hours over the machine's life)
+cRM
+Repair and maintenance
+Spare parts subject to TTI; visiting technicians
+cHT
+Training
+Operator and digital training; 44% of trained workers had only one day (TBS/EIB, 2024)
+cEC
+Electricity
+Grid supply plus captive diesel generation during outages
+cMW
+Waste
+Material lost during set-up and calibration
+
+
+Labour reference cost (Equation 1b):
+
+cL0(t)=cHS(t)+cHL(t)+cHF(t)(1b)
+
+where cHL is the wage cost of the m workers, cHS is line supervision and cHF covers coordination, welfare, allowances and overtime. The comparison assumes that both methods produce output of saleable quality at the same price. Any quality premium from automation would add to its advantage and is not modelled.
+
+3.3.2 Task-Space Cost Scaling
+
+Per-task operational costs scale exponentially with the task vector τᵢ = (xᵢ, yᵢ, zᵢ) (Equations 1 and 2):
+
+cA(τi,t)=cA(t)·expφxi+δ1yi+δ2zi(1)
+
+cL(τi,t)=cL(t)·expη0xi+η1yi+η2zi(2)
+
+The exponential form keeps costs positive and makes the log-cost gap linear in the scores. We expect δ₁ &gt; 0 (complex tasks need more sensing and control), δ₂ &gt; 0 (dexterity and judgement are costly to automate), η₀ &gt; 0 (intense work raises fatigue and turnover costs) and η₁, η₂ ≥ 0 (wage premia across grades). The sign of φ is open: negative if intensive use spreads capital cost, positive if wear dominates.
+Normalisation. In Equations (1) and (2), cA(t) and cL(t) are the values of the schedules at the origin of the task space. The component costs in Equations (1a) and (1b) describe a benchmark task inside the space. With the calibrated slopes of Section 6.1, the schedules reproduce the component totals of USD 9.81 and USD 9.78 (for a crew of 10.5; see Section 4.4) at τ⁰ = (7.908, 3.329, 3.576). Because the benchmark task has a small non-zero index, ln(cL0/cA0) = −0.003 differs from ψ = −0.097; the difference is R(τ0) = −0.094. A proportional change in a component total shifts the schedule by the same proportion at every task, which is the assumption used in every counterfactual below.
+
+The RBTC condition (Equation 3) is:
+
+δ1&gt;η1  and  δ2&gt;η2(3)
+
+Condition (3) says that complexity and skill raise the cost of automating a task faster than they raise the cost of doing it by hand. In this paper it is a maintained assumption of the calibration. Section 6.4 compares it with the available evidence.
+
+3.4 Stochastic Firm Decision Rule
+
+Because task-level cost accounting is rare across Bangladesh RMG factories and vendor quotations carry operational uncertainty, firms observe noisy log-cost signals. Defining the latent net cost advantage of automation as vᵢ = ln[cL(τᵢ, t)] − ln[cA(τᵢ, t)] + εᵢ with perception noise εᵢ ~ N(0, σ²), a firm automates task i (Dᵢ = 1) when vᵢ &gt; 0, yielding (Equations 4–6):
+
+P(Di=1)=ΦlncL(τi,t)−lncA(τi,t)σ(4)
+
+P(Di=1)=Φβ0+β1xi+β2yi+β3zi(5)
+
+β0=lncL(t)/cA(t)σ,   β1=η0−φσ,   β2=η1−δ1σ,   β3=η2−δ2σ(6)
+
+where Φ(·) is the standard normal distribution function. As σ → 0 the rule converges to deterministic cost minimisation, Di=1[cA&lt;cL]. Equation (6) carries sign restrictions that can be checked: under Condition (3), both β₂ and β₃ must be negative. A positive β₃ in a regression of adoption on the scores contradicts the cost structure, conditional on the scores and on the assumption that nothing else drives adoption.
+
+3.5 Aggregate Production Cost
+
+For a factory with N sequential tasks, realised production cost (Equation 7) and expected production cost (Equation 8) are:
+
+CT(t)=i=1NDi·cA(τi,t)+(1−Di)·cL(τi,t)(7)
+
+ECT(t)=i=1NP(Di=1)·cA(τi,t)+1−P(Di=1)·cL(τi,t)(8)
+
+3.6 Automation Intensity and Labour Demand
+
+Firm-level automation intensity (Equation 9) and labour demand (Equation 10) are defined as:
+
+Af=1Ni=1NDi,   Af∈[0,1](9)
+
+Lf=i=1N(1−Di)·li(10)
+
+where lᵢ &gt; 0 is manual worker-hours required per production unit for task i.
+
+3.7 Formal Propositions
+
+Proposition 1 (Cost under exact and noisy decisions). Write di=ln cL(τi,t)-ln cA(τi,t), and let S(σ) be the expected saving relative to all-manual production:
+S(σ)=i=1NΦdiσ·[cL(τi,t)-cA(τi,t)](8a)
+
+(1a) Exact decisions. If each task is automated only when cA&lt;cL, total cost is imin(cA,cL), which never exceeds the all-manual cost and is strictly lower when at least one task has cA&lt;cL.
+
+(1b) Noisy decisions. Suppose some di≠0. Then S(σ) is continuous and strictly decreasing in σ. It tends to the full saving in (1a) as σ → 0, and to 12i(cL-cA) as σ → ∞. Hence: (i) if automating every task would cost no more than all-manual production, S(σ) &gt; 0 for every σ; (ii) if it would cost more, and at least one task has cA&lt;cL, there is a unique bound σ &gt; 0 such that S(σ) &gt; 0 if and only if σ &lt; σ; (iii) if no task has cA&lt;cL, S(σ) &lt; 0 for every σ.
+
+Proof. (1a) is immediate, since each task contributes min(cA, cL) ≤ cL. For (1b), cL-cA has the sign of di. Using Φ(−a) = 1 − Φ(a), task i contributes max(cL-cA,0)-Φ(-|di|/σ)·|cL-cA| to S(σ). The second term is zero when di=0 and otherwise strictly increasing in σ, from 0 towards |cL-cA|/2. This gives continuity, monotonicity and both limits. In case (i) the limit at infinity is non-negative and S is strictly decreasing, so S &gt; 0 throughout. In case (ii) the limits have opposite signs, so S crosses zero exactly once. In case (iii) every contribution is non-positive and at least one is negative. ∎
+Bounded rationality therefore does not guarantee a saving. A firm that misjudges costs badly enough can lose more on tasks it should not automate than it gains on those it should.
+
+Proposition 2 (Task-specific parity date).
+
+Assumption (A): ψ(t) = ln[cL(t)/cA(t)] is continuous, strictly increasing and unbounded on [0, ∞).
+
+Let Ri be the index defined in Equation (11). If Ri &gt; ψ(0), there is a unique finite ti* &gt; 0 at which cA(τi,ti*)=cL(τi,ti*). If Ri ≤ ψ(0), the task is already at or past parity at t = 0.
+
+Proof. From Equations (1) and (2), ln[cL(τi,t)/cA(τi,t)] = ψ(t) − Ri. This is continuous and strictly increasing in t and tends to infinity. If it is negative at t = 0 it has exactly one zero, by the intermediate value theorem and monotonicity. If it is non-negative at t = 0 it stays non-negative. ∎
+
+Remark. Assumption (A) is a scenario, not an established trend. It is consistent with the direction of statutory entry wages, which rose from BDT 5,300 in 2013 to BDT 12,500 in 2023, with BDT 17,000 now proposed. Those are nominal figures, and no source used here documents a steady fall in the price of garment machinery. If the relative cost of labour stopped rising, tasks above the frontier would stay there.
+
+Proposition 3 (Order of automation and the frontier).
+
+Define the task automation index (Equation 11) and cost-ratio offset function (Equation 12):
+
+Ri≡(φ−η0)xi+(δ1−η1)yi+(δ2−η2)zi(11)
+
+ψ(t)≡lncL(t)cA(t)(12)
+
+For tasks with Ri &gt; ψ(0), parity occurs at the date ti* &gt; 0 defined by Ri = ψ(ti*). Because ψ is strictly increasing, for any two such tasks:
+
+ti*&lt;tj*  ⇔   Ri&lt;Rj(13)
+
+Under Condition (3), ∂Ri/∂yi = δ₁ − η₁ &gt; 0 and ∂Ri/∂zi = δ₂ − η₂ &gt; 0. With the other scores held fixed, less complex and less skilled tasks reach parity earlier. This is an implication of Condition (3), not evidence for it.
+
+Corollary (The Automation Frontier Hyperplane   Equation 14):
+
+At any time t, the automation frontier is the hyperplane in Ω defined by R(τ) = ψ(t):
+
+(φ−η0)x+(δ1−η1)y+(δ2−η2)z=lncL(t)cA(t)(14)
+
+with normal vector n = (φ − η₀, δ₁ − η₁, δ₂ − η₂) and time-varying offset ψ(t). Tasks satisfying Rᵢ &lt; ψ(t) lie below the frontier (cost-parity automatable); tasks satisfying Rᵢ &gt; ψ(t) lie above it (labour-intensive).
+
+3.8 Sequential Task Coupling Extension
+
+To relax task independence, introduce a coupling friction coefficient κᵢ at the interface between upstream task i and downstream task i + 1 (Equation 15):
+
+cL(τi+1,t∣Di,Di+1=0)=cL(τi+1,t)·1+κiDi(15)
+
+When κᵢ &gt; 0, upstream automation creates throughput bottlenecks that raise downstream manual labour costs (potentially triggering an automation cascade). When κᵢ &lt; 0, upstream precision (e.g., CAD/CNC cutting) reduces downstream rework and lowers manual sewing cost (complementarity). The globally optimal automation sequence satisfies the backward-induction Bellman equation (Equation 16):
+
+Vi(Di−1)=minDi∈{0,1}Di·cA(τi,t)+(1−Di)·cL(τi,t∣Di−1)+Vi+1(Di),    with   VN+1(·)=0(16)
+
+Appendix A gives the full programme. We found no published values for the coupling coefficients, so the application below treats tasks as independent.
+
+4. Calibration Strategy
+
+4.1 Research Design
+
+We combine a calibrated cost model with published secondary data, and we do not estimate the model's cost parameters. No public source reports what it costs to run a given garment task by machine and by hand in the same factory, and we did not conduct a survey. The task scores and cost slopes are therefore assumptions of the model. Crew sizes, adoption rates, section workforces and female shares are taken only from published sources and are not filled in where none exists. An earlier version used our own estimates for these four quantities; they have been removed, together with every result that depended on them.
+
+4.2 Sectoral Universe and Factory-Size Stratification
+
+The setting is Bangladesh's export-oriented RMG sector as listed by Mapped in Bangladesh (MiB, 2025): 3,315 factories, of which 2,053 belong to BGMEA and 739 to BKMEA (284 belong to both and are counted in each figure) and 807 belong to neither.
+
+The published female share falls with factory size: 61.23% in small factories (under 500 workers), 56.07% in medium ones (500–1,000) and 52.05% in large ones (over 1,000) (ETI & GIZ, 2023). We found no published figure for how automation cost differs with size, so the model is calibrated for one reference factory.
+
+An earlier version crossed the 12 tasks with three assumed size multipliers and fitted regressions to the resulting 36 cells. We have withdrawn them. The cells were not independent observations, and the fit largely recovered the multipliers.
+
+4.3 Sources and What They Support
+
+Inputs come from six groups of sources. For each we state what the source supports; Appendix B records the status of every input.
+
+1. Factories, workforce and gender. MiB (2025), BRAC CED (2024), Matsuura and Teng (2022), ETI and GIZ (2023) and ILO (2020) give factory counts and female shares by factory type, size, district and broad process. BRAC University and BLF (2025) report the section in which their 429 respondents worked. No source gives employment for the 12 tasks.
+
+2. Wages. The 2023 schedule is the gazetted one, with an entry grade of BDT 12,500 (Bangladesh Minimum Wage Board, 2023). For 2026 we use the board's proposal of 25 November (BDT 17,000 to 21,500; Dhaka Tribune, 2026). On 12 December 2026 it was published as a draft recommendation open to objections for 14 days (The Financial Express, 2026a). We found no final notification as of 23 December 2026, so every 2026 result is conditional on this proposal.
+
+3. Technology adoption. Gu et al. (2021) report the World Bank's Firm-level Adoption of Technology survey of 2019–20, the only official source we found, by broad production stage. iFactory (2026), a vendor page, gives rates for seven technologies and attributes them to a BGMEA survey of 650 factories in 2025–26. We could not confirm that attribution. The same page gives USD 80,000–250,000 per automated line; Tasneem Knitting Industry (2026), also a vendor, gives USD 12,000–48,000 for industrial knitting machines.
+
+4. Crew sizes and labour displacement. Crew sizes before and after automation come from BRAC University and BLF (2025), Behtarin et al. (2020), a Bangladesh Institute of Development Studies (BIDS) study as reported by Apparel Resources (2025), and press interviews (Islam, 2018; Mirdha, 2022). BRAC University and BLF (2025) also report the fall in workers per line for four stages.
+
+5. Energy. The small-industry tariff of BDT 12.73/kWh (eBill Bangladesh, 2026; Amrark, 2026), outage frequency (World Bank, 2025), and a vendor's estimate of diesel generation at BDT 36.00/kWh, which assumes diesel at BDT 120 a litre (GWTime, 2026).
+
+6. Duties, training and finance. Bizmend (2026) and Tasneem Knitting Industry (2026) for duties; TBS/EIB (2024) for training; and, for the cost of capital, an average lending rate of 11.86% in June 2026 (The Financial Express, 2026b) against twelve-month average inflation of 8.63% to November 2026 (BSS, 2026).
+
+4.4 Calibration, Break-Even Crew and Sensitivity
+
+Cost schedules. The slopes of Equations (1) and (2) are set as calibration parameters (Table 5). A manual worker costs BDT 17,000 a month × 1.40 for supervision and overheads ÷ 208 hours ÷ BDT 122.81 per USD = USD 0.93 an hour. The labour schedule is normalised at 10.5 workers, or USD 9.78 an hour. This number is a scaling constant. It sets the level of ψ and of the labour intercept in Table 5, but for a given benchmark task it cancels out of Equation (18), so no break-even crew depends on it. The level of the break-even crews does depend on the benchmark task τ⁰ to which the cost totals are attached, which is an assumption.
+
+Finance and utilisation. With reference values r = 0 and u = 1, no residual value (S = 0), and capitalised components of USD 6.71 of the 9.81 per hour (purchase 5.99, installation 0.42, transition 0.30), the frontier offset becomes:
+
+ψ(r,u)=ψ2026-ln3.10+6.71·7·CRF(r,7)/u9.81(17)
+
+Break-even crew. Manual cost is proportional to the crew m, so a larger crew raises ψ by ln(m/10.5). Setting the result equal to Ri gives the crew at which task i is at parity:
+
+mi*=10.5·exp[Ri-ψ(r,u)](18)
+Here ψ is the offset for a crew of 10.5. Because actual crews differ by task, Propositions 2 and 3 apply to a task with ψ evaluated at its own crew. A task is past parity when one automated station replaces more than mi* workers. The model defines m at equal output. Most published figures give only the change in headcount. If the machine also raises output, headcount understates m. We therefore report headcount for every case and an output-adjusted crew where the source gives output.
+
+Joint sensitivity. We draw 20,000 sets of inputs: r uniform on 0–10% and u on 0.8–1.4; each slope multiplied by an independent normal factor with mean 1 and standard deviation 0.15; and each score shifted by normal noise with standard deviation 0.5. We report 5th and 95th percentiles as sensitivity ranges. They reflect the spreads we chose and are not confidence intervals.
+
+4.5 Policy Changes Used as Scenarios
+
+Three published changes motivate the scenarios: statutory wages (BDT 5,300 in 2013, 8,000 in 2018, 12,500 in 2023, and 17,000 proposed in 2026), the June 2026 electricity tariff revision (a 16.68% rise in the average retail rate), and the gap between concessional duty on machinery and full duty on parts. They shift the labour and automation costs in the model. We do not use them to identify causal effects, since we have no factory-level outcomes before and after each change.
+
+5. Data
+
+5.1 Secondary Sectoral Profile and Factory Distribution
+
+Table 2 summarises the structure of the export-oriented sector. All of its entries are published figures.
+
+Table 2: Structural Composition of Bangladesh's Export-Oriented RMG Sector (Secondary Census Data)
+
+Dimension
+Category
+Factory Count / Share
+Female Share
+Primary Source
+Total Export Universe
+All 20 districts
+3,315 factories (~3.0M export / 4.2M wider)
+~53.0%–54.0%
+MiB (2025); BRAC CED (2024b); IFC & ILO (2025); ETI & GIZ (2023); The Daily Star (2024)
+By Subsector
+Knitwear
+1,308 (39.5%)
+51.84%
+ETI & GIZ (2023)
+
+Woven
+1,008 (30.4%)
+60.64% / 64.63%
+BRAC CED (2024)
+
+Sweater
+560 (16.9%)
+39.48%
+BRAC CED (2024)
+
+Mixed
+439 (13.2%)
+68.00%
+BRAC CED (2024)
+By Association
+BGMEA / BKMEA / Both / Neither
+2,053 / 739 / 284 / 807
+60% (BGMEA) / 55% (BKMEA)
+MiB (2025)
+By Industrial Cluster
+Gazipur
+1,160 factories
+55.00%
+Matsuura & Teng (2022)
+
+Narayanganj
+613 factories
+53.16%
+BRAC CED (2024)
+
+Dhaka
+Major woven/knit hub
+61.00% / 57.06%
+Matsuura & Teng (2022)
+
+Chattogram
+Major woven hub
+73.24% / 71.47%
+BRAC CED (2024)
+By Factory Size
+Small / Medium / Large
+&lt;500 / 500–1000 / &gt;1000
+61.23% / 56.07% / 52.05%
+ETI & GIZ (2023)
+
+Gazipur has the most factories (1,160), and Narayanganj has 613, most of them knitwear units. Chattogram has the highest female share (71.5–73.2%). The female share falls with factory size, from 61.23% in small factories to 52.05% in large ones.
+
+5.2 Task Inventory
+
+Table 3 lists the 12 tasks. The scores (x, y, z) are the authors' calibration inputs. The other columns are published figures. A dash means that we found no published figure. Adoption figures differ in what they measure and are discussed in Section 6.4.
+
+Table 3: The 12 RMG Production Tasks
+
+#
+Task
+Stage
+x
+y
+z
+Wage grade
+Published crew replaced
+Published adoption (%)
+Female, process (%)
+1
+CAD marker making
+Cutting
+7.2
+2.2
+4.4
+G2
+8–11
+—
+26.0
+2
+Auto fabric spreading
+Cutting
+8.9
+2.3
+2.6
+G3
+6; 7–10
+—
+26.0
+3
+Computerised knitting
+Knitting
+8.6
+3.0
+4.1
+G2
+4–8
+—
+15.9
+4
+Buttonholing/bartacking
+Sewing
+9.1
+2.5
+2.8
+G3
+—
+—
+64.6
+5
+CNC fabric cutting
+Cutting
+8.4
+3.2
+4.3
+G2
+7–10
+32
+26.0
+6
+RFID tagging & packing
+Packing
+8.3
+2.8
+2.3
+G4
+—
+26
+52.2
+7
+Pocket welting/hemming
+Sewing
+8.5
+3.9
+4.0
+G2
+4
+—
+64.6
+8
+Trimming & pressing
+Finishing
+8.0
+4.2
+2.5
+G4
+—
+—
+52.2
+9
+Laser denim washing
+Washing
+7.6
+4.4
+4.8
+G2
+12–15
+—
+16.9
+10
+AI vision quality check
+QC
+7.0
+6.4
+5.4
+G2
+—
+12
+—
+11
+Multi-panel 3D sewing
+Sewing
+7.5
+8.1
+6.8
+G1
+—
+—
+64.6
+12
+Custom draping & repair
+Finish/QC
+5.8
+8.4
+8.6
+G1
+—
+—
+—
+
+Note: Crew is the net change in headcount per automated station; sources and output-adjusted figures are in Table 7. Adoption is the average in iFactory (2026), a vendor page; its RFID row also covers barcode tracking. Female shares are for the broad process (ETI & GIZ, 2023); packing is reported together with finishing. Proposed 2026 monthly wages: G1 BDT 21,500; G2 20,000; G3 19,200; G4 17,000.
+
+5.3 Descriptive Statistics and Task-Space Mapping
+
+Table 4 summarises the scores and the automation cost that the calibrated schedule implies. Implied automation cost ranges from USD 6.17 to USD 81.01 per output-hour. The top of that range, for the two most complex tasks, is an extrapolation of the exponential form and should be read only as “far from parity”.
+
+Table 4: Descriptive Statistics (12 Tasks, Unweighted)
+
+Variable
+Mean
+Std. dev.
+Min
+Max
+Status
+Intensity (x)
+7.91
+0.94
+5.80
+9.10
+Assumed
+Complexity (y)
+4.28
+2.19
+2.20
+8.40
+Assumed
+Skill (z)
+4.38
+1.87
+2.30
+8.60
+Assumed
+Implied automation cost, 2026 (USD/h)
+20.22
+22.65
+6.17
+81.01
+Model output
+
+
+
+
+Figure 1: The 12 tasks in complexity–skill space. Numbers refer to Table 3 and colours to production stages. Scores are calibration inputs.
+
+6. Results
+
+6.1 Calibrated Parameters and the Developing-Country Cost Premium
+
+Table 5 lists the calibrated slopes. An earlier version reported them as OLS estimates with standard errors, p-values and R² of 0.998 and 0.971. We no longer report those statistics, because the regressions were run on costs constructed from the same task scores and size multipliers.
+
+Table 5: Calibrated Cost Parameters (Reference Factory, 2026)
+
+Parameter
+ln cA
+ln cL
+Gap (automation − labour)
+Fall in the automation slope that would close the gap
+Intercept (at τ = 0)
+1.5604
+1.4636
+—
+—
+Intensity: φ, η₀
+−0.0767
++0.0628
+−0.1395
+—
+Complexity: δ₁, η₁
++0.2073
++0.0305
++0.1768
+85%
+Skill: δ₂, η₂
++0.1788
++0.0612
++0.1176
+66%
+
+Note: Calibration values, not estimates. Confidence intervals and tests for δ₁ − η₁ and δ₂ − η₂ would have no sampling basis. The last column shows instead how far each automation slope would have to fall for Condition (3) to fail.
+
+Three points about these values matter for what follows.
+
+1. Labour slopes can be partly checked. Regressing the log of the proposed 2026 grade wage on the scores of the 12 tasks gives slopes of 0.053 on intensity (s.e. 0.015) and 0.073 on skill (0.010), close to the calibrated 0.063 and 0.061. The slope on complexity is −0.018 (0.007), not +0.031. Wage grades informed the skill scores, so the agreement on skill is partly built in. A negative η₁ would widen the complexity gap.
+
+2. Automation slopes cannot be checked. We found no source that prices automated stations across tasks of different complexity and skill. δ₁, δ₂ and φ are assumptions.
+
+3. Condition (3) holds by construction. The calibration assumes it, so it cannot confirm it. Section 6.4 sets the resulting order of tasks against published evidence.
+
+The developing-country cost premium
+
+The benchmark automation cost of USD 9.81 per hour exceeds a counterfactual of USD 7.50 without Bangladesh-specific frictions by USD 2.31, or 30.8% (Figure 3, top panel). The sources support the existence and direction of each component; the amounts are our allocations:
+
+• Import duty, TTI and clearing on equipment: USD 0.78 (8.0% of the total).
+
+• Floor works and three-phase supply: USD 0.42 (4.3%).
+
+• Digital and technical training: USD 0.35 (3.6%).
+
+• Transition and line reorganisation: USD 0.30 (3.1%).
+
+• Diesel backup: USD 0.24 (2.4%). With 20% of hours on backup and a gap of BDT 23.27/kWh between diesel and grid power, this corresponds to a load of about 6.3 kW.
+
+• Duty on spare parts and visiting technicians: USD 0.22 (2.2%).
+The capitalised components imply an outlay of about USD 122,000 per station (6.71 × 18,200 hours), which lies within the USD 80,000–250,000 per production line quoted by iFactory (2026). A line may contain several stations, so this is a check on the order of magnitude only.
+
+6.2 The Frontier as a Break-Even Crew
+
+The slopes in Table 5 give the normal vector of the frontier, n̂ = (−0.1395, +0.1768, +0.1176), so Ri = −0.1395xi + 0.1768yi + 0.1176zi. Complexity carries the largest weight per unit of score. Equation (18) turns each index into a break-even crew (Table 6).
+
+Table 6: Break-Even Crew by Task (Workers Replaced per Automated Station)
+
+Task
+Ri
+2026 wage, r = 0
+2026 wage, r = 4%
+2023 wage, r = 0
+No Bangladesh premium
+5–95% range
+Auto fabric spreading
+−0.529
+6.8
+7.6
+9.3
+5.2
+4.9–11.2
+Buttonholing/bartacking
+−0.498
+7.0
+7.8
+9.6
+5.4
+5.0–11.6
+RFID tagging & packing
+−0.392
+7.8
+8.7
+10.6
+6.0
+5.7–12.8
+Computerised knitting
+−0.187
+9.6
+10.7
+13.0
+7.3
+6.7–16.4
+CNC fabric cutting
+−0.100
+10.5
+11.7
+14.2
+8.0
+7.3–17.9
+CAD marker making
+−0.098
+10.5
+11.7
+14.3
+8.0
+7.5–17.5
+Trimming & pressing
+−0.079
+10.7
+11.9
+14.5
+8.2
+7.5–18.1
+Pocket welting/hemming
+−0.026
+11.3
+12.6
+15.3
+8.6
+7.7–19.5
+Laser denim washing
++0.282
+15.3
+17.1
+20.9
+11.7
+10.3–27.1
+AI vision quality check
++0.790
+25.5
+28.4
+34.7
+19.5
+16.1–47.8
+Multi-panel 3D sewing
++1.186
+37.9
+42.2
+51.5
+28.9
+21.9–77.8
+Custom draping & repair
++1.687
+62.5
+69.6
+85.0
+47.8
+34.5–134.4
+
+Note: Utilisation is 2,600 hours a year except in the last column. The last column varies finance, utilisation, slopes and scores together at the 2026 wage. All values depend on the assumed scores and slopes.
+
+At the proposed 2026 wage, a spreading machine pays for itself if it replaces about seven workers. An inspection system would have to replace about 25, and a machine for multi-panel sewing about 38. The rise in the entry wage from BDT 12,500 to 17,000 lowers every break-even crew by 26%. The order of tasks does not depend on wages, finance or the premium; it follows from the scores and slopes.
+
+6.3 Published Crew Sizes and Parity
+
+Table 7 sets the break-even crews against every published figure we found for the number of workers replaced. Six of the 12 tasks have at least one. There is none for buttonholing, RFID packing, trimming and pressing, AI inspection, multi-panel sewing or custom draping, so we draw no conclusion about whether those tasks have reached parity.
+Table 7: Published Crews Against the Break-Even Crew at the 2026 Wage
+Task
+Workers replaced
+Basis
+Source and evidence
+Break-even, r = 0 / 4%
+Result, r = 0
+Result, r = 4%
+Fabric spreading
+6
+Headcount
+BRAC University & BLF (2025); one factory: 7 to 1
+6.8 / 7.6
+Short
+Short
+Fabric spreading
+7–10
+Headcount
+Behtarin et al. (2020); about 200 respondents: 10–12 to 2–3
+6.8 / 7.6
+Past parity
+Both sides
+CAD marker making
+8–11
+Headcount
+Behtarin et al. (2020); 10–12 to 1–2
+10.5 / 11.7
+Both sides
+Short
+Knitting
+4–8
+Headcount
+Islam (2018); two interviews
+9.6 / 10.7
+Short
+Short
+CNC cutting
+7–10
+Headcount
+BIDS, in Apparel Resources (2025); 51 firms: 10–12 to 2–3
+10.5 / 11.7
+Short
+Short
+CNC cutting
+13–28
+Equal output
+Same; 4,000–5,000 to 8,000–10,000 pieces a day
+10.5 / 11.7
+Past parity
+Past parity
+Pocket welting
+4
+Headcount
+BRAC University & BLF (2025); one factory: 7 to 3
+11.3 / 12.6
+Short
+Short
+Pocket welting
+over 16.5
+Equal output
+Mirdha (2022); vendor claim: 350 pockets against under 100 by five workers
+11.3 / 12.6
+Past parity
+Past parity
+Laser washing
+12–15
+Headcount
+Mirdha (2022); vendor claim
+15.3 / 17.1
+Short
+Short
+
+Note: “Both sides” means that the published range contains the break-even crew. The output-adjusted cutting range combines the ends of the published ranges (10 × 8,000 ÷ 5,000 − 3 and 12 × 10,000 ÷ 4,000 − 2). The BIDS comparison is with the 1980s and 1990s, and today's cutting room uses several machines, so it overstates what one station replaces. The pocket figure assumes one operator per machine.
+
+Three results follow. First, on headcount alone, most published cases fall short of break-even. With no finance charge only spreading, in one of its two sources, has its whole range above break-even, and at 4% it no longer does. Second, the answer turns on output. Pocket welting falls short on headcount and passes at equal output, though on one vendor's claim. Cutting also passes at equal output, but that figure covers a cutting room with several machines. If the room counts as two stations, the lower half of the range falls short. Third, sources disagree about the same task: spreading replaces six workers in one factory and seven to ten in a survey, on either side of the break-even crew. Published evidence is therefore compatible with cost parity in the cutting room and does not establish it. The two interviews on knitting point away from parity.
+
+
+
+Figure 2: Break-even and published crews. Black and red marks show the break-even crew without and with a 4% real cost of capital; grey bars show the 5–95% sensitivity range. Circles show published figures. A task is past parity when the published crew lies to the right of the break-even mark. Tasks without circles have no published crew.
+Finance and utilisation. The reference case charges nothing for finance, which is generous to automation. Average lending rates of nearly 12% and inflation between 8% and 9% imply a real rate of roughly 3–4% before any risk premium. Table 8 gives the factor by which each combination multiplies every break-even crew in the r = 0 column of Table 6. Running machines 25% longer more than offsets a 4% rate. A machine that stands idle a quarter of the time needs a crew 23% larger even with free finance.
+Table 8: Multiplier on the Break-Even Crew by Cost of Capital and Utilisation
+Real cost of capital
+u = 0.75
+u = 1.00
+u = 1.25
+u = 1.50
+0%
+1.23
+1.00
+0.86
+0.77
+4%
+1.38
+1.11
+0.95
+0.85
+8%
+1.54
+1.24
+1.05
+0.93
+12%
+1.71
+1.37
+1.16
+1.02
+
+Note: Bold marks the reference case. u = 1 is 2,600 hours a year.
+
+
+
+Figure 3: The cost premium and changes in the break-even crew. Top: assumed components of the USD 2.31 premium. Bottom: effect of each change on the break-even crew of every task, taken one at a time from the 2026 reference case.
+
+6.4 How the Model Compares with Published Evidence
+
+Adoption. Proposition 3 implies that tasks with a lower index are automated first. Table 9 lists the published adoption figures we found. They cover broad stages or three of the 12 tasks, and they do not measure the same thing.
+
+Table 9: Published Adoption Figures
+
+Stage or technology
+Index
+Published figure
+What it measures
+Source
+Design (marker making)
+−0.098
+27%
+Firms beyond basic technology
+Gu et al. (2021), survey 2019–20
+Cutting (spreading, cutting)
+−0.315
+15%
+Firms beyond basic technology
+Gu et al. (2021)
+Finishing and ironing (trimming, washing)
++0.101
+7%
+Firms beyond basic technology
+Gu et al. (2021)
+Sewing (three tasks)
++0.221
+89%; 9%
+Firms beyond basic technology; firms using automated sewing
+Gu et al. (2021)
+RFID or barcode tracking
+−0.392
+26% (woven 35%)
+Factories using it
+iFactory (2026), vendor
+Automated cutting
+−0.100
+32% (woven 45%)
+Factories using it
+iFactory (2026), vendor
+AI quality inspection
++0.790
+12% (woven 15%)
+Factories using it
+iFactory (2026), vendor
+
+Note: Index is the mean Ri of the tasks named. Figures for design, cutting and finishing are 100% less the share using basic technology, read from the bars of Figure 2-5 in Gu et al. (2021), and are accurate to about one percentage point. Most sewing beyond basic technology is semi-automated.
+The World Bank figures do not follow the model's order. The index puts cutting ahead of design, but fewer firms had moved beyond basic technology in cutting (15%) than in design (27%). Finishing comes after both, as predicted. Sewing has the highest index of the four stages and by far the highest share beyond basic technology, mainly because semi-automated machines count. Automated sewing alone was used by 9% of firms, still above the 7% for finishing. In the vendor's figures AI inspection comes last, as predicted, but cutting is ahead of RFID, which is not. With so few figures no statistical test is meaningful. We also found two much higher claims on secondary news pages. We could not trace them to the original studies, so we do not use them.
+The sign of skill. Condition (3) requires adoption to fall with skill once intensity and complexity are held fixed. An earlier version fitted this relation to our own estimates of adoption for the 12 tasks and found a positive coefficient on skill (+0.274; +0.217 when refitted), which contradicts Equation (6). Those estimates have been withdrawn, and the published figures are too few to repeat the test. That result is not evidence either way, because the outcome was our own estimate. The role of skill is untested here.
+
+Fall in workers per line. BRAC University and BLF (2025) report the fall in workers per line in four stages. Figure 4 plots it against the unweighted mean index of the tasks in each stage. The ordering agrees exactly with workers' reports: cutting (48.35%), knitting (44.24%), finishing (34.85%), sewing (26.57%). With four stages, a perfect ordering has a one-sided exact p of 0.042 and a two-sided p of 0.083. Two cautions apply. Managers in the same study put knitting (36%) above cutting (33%), and against their figures the rank correlation falls to −0.80. If finishing is taken as trimming and packing without washing, the correlations are −0.80 and −0.40. The published figures were also available when we set the scores. We read this as weak support for the order of stages.
+
+Figure 4: Stage index and published fall in workers per line. Source for the vertical axis: BRAC University and BLF (2025). Finishing is the mean of trimming and pressing and laser washing.
+
+6.5 Potential Employment Exposure by Section and Gender
+
+We define potential employment exposure as employment in tasks whose modelled automation cost is below the modelled manual cost. It is not a forecast of displacement. No source reports employment by task, so exposure can be placed only within sections. Table 10 combines the section mix of the 429 workers surveyed by BRAC University and BLF (2025), published female shares by process, and the evidence of Table 7.
+
+Table 10: Section Workforce and Evidence on Parity (3.0 Million Workers in Export Factories)
+
+Section
+Share of surveyed workers
+Workers (M)
+Female share
+Women (M)
+Evidence on parity in 2026
+Sewing
+77.39%
+2.32
+64.57%
+1.50
+Pocket welting: sources conflict. Buttonholing: low break-even crew (7.0), no published crew. Multi-panel sewing: break-even crew of 38
+Cutting
+11.66%
+0.35
+26.02%
+0.09
+Spreading and marker making near parity; cutting past parity only when a whole cutting room counts as one station
+Knitting
+6.06%
+0.18
+15.88%
+0.03
+Short of parity in both interviews
+Finishing
+4.90%
+0.15
+52.19%
+0.08
+Laser washing short of parity; trimming and packing have no published crew
+
+
+Note: Section shares describe a sample that was not designed to measure them. The worker numbers are therefore indicative. Female shares are from ETI & GIZ (2023). The base is the mapped export factories (BRAC CED, 2024b).
+
+We do not report a total. An earlier version gave 1.55 million exposed workers, 0.62 million of them women. That figure rested on our own estimates of crew size and task employment, and published data do not support it. What they support is narrower. The section with the most evidence of near-parity is cutting, with about 0.35 million workers, roughly a quarter of them women. Most women work in sewing, where one task (pocket welting) has conflicting evidence and another (buttonholing) has a low break-even crew and no evidence at all. How far women are exposed therefore depends on facts that nobody has published: how many people do these sewing operations and how many each machine replaces.
+
+
+
+Figure 5: Workers and women by section. Section mix of the workers surveyed by BRAC University and BLF (2025), applied to 3.0 million workers, with female shares from ETI and GIZ (2023).
+
+6.6 Robustness
+
+Which inputs matter. Varying finance, utilisation, slopes and scores together changes a typical break-even crew by a factor of more than two between the 5th and 95th percentiles (Table 6). Published crews span a similar or wider range for the same task: 7 to 28 for cutting and 4 to over 16.5 for pocket welting. Output-adjusted crews are past parity in most draws: 70% for the lowest cutting figure and 86% for pocket welting. The headcount figure for pocket welting is past parity in none, and the higher knitting figure in 17%.
+Noisy decisions. Proposition 1 has practical force. Take the six tasks with published crews. At the lowest published crews no task is at parity, so case (iii) applies and any noise raises expected cost. At the highest headcounts, spreading and marker making are past parity and case (ii) applies, with a bound of σ = 0.97. With output-adjusted crews for cutting and pocket welting, the lower values still give case (ii), with a bound of 1.69. Only the upper values give case (i), in which noise never removes the saving, and they include the cutting-room figure that overstates a single station. A factory that also considered inspection, multi-panel sewing and draping, which are far from parity, would be less likely to face case (i).
+
+7. Discussion
+
+7.1 Location and Orientation of the Automation Frontier
+
+In the calibrated model, complexity is the main barrier to automation: handling limp fabric, aligning seams in three dimensions and coping with frequent style changes. Multi-panel sewing and custom draping need break-even crews several times larger than any published figure. Intense, simple tasks need the smallest crews. Workers' reports of the fall in workers per line fit this order of stages, managers' reports fit it less well, and World Bank adoption figures do not fit it. We regard the order of tasks as a hypothesis, and the role of skill as untested.
+
+7.2 The Developing-Country Cost Premium
+
+On the assumed components, leaving out Bangladesh-specific costs would lower every break-even crew by 24%. At that level every headcount figure for spreading would be past parity, that for marker making would be past it except at its lowest value, and those for cutting and knitting would lie on both sides. Duties on machinery and parts make up USD 1.00 of the USD 2.31. These costs may slow the replacement of workers, and may also hold back productivity. A 4% real cost of capital works in the same direction and raises every break-even crew by 11%.
+
+7.3 Gender Implications
+
+ETI and GIZ (2023) report that about 86% of women enter factories as helpers and that only 1% leave as supervisors. BRAC University and BLF (2025) find that most of the workers no longer needed after new machines arrive are helpers. Cutting and knitting, the sections with the largest published falls in workers per line, employ few women. Sewing has the smallest fall and employs most of them. Because it is so large, even a small change there would affect more women than a large change in cutting.
+
+7.4 Limitations
+
+The paper has seven main limitations.
+1. Assumed scores and slopes. The task scores, cost slopes, benchmark task and the amounts of the cost components are calibration assumptions. No source reports them. No second rater scored the tasks, so we cannot report inter-rater agreement.
+2. Thin crew data. Published crews exist for six tasks. They come from single factories, interviews, a survey cut short by the pandemic, press reports of studies and vendors' claims. Most do not state output.
+3. No task-level employment. Section shares come from a sample of 429 workers and cannot be broken down by task, so no total exposure is given.
+4. Few adoption figures. The official figures date from 2019–20 and cover broad stages. The more recent ones come from a vendor whose source we could not confirm.
+5. Provisional wage. The 2026 results depend on a draft wage recommendation that may change.
+6. Vendor sources. Capital cost, diesel cost and some crew sizes rest on vendors' statements, which have a commercial interest in the comparison.
+7. Scope. The model covers cost only. It leaves out buyers' requirements, product quality, changes in demand, redeployment of workers and general-equilibrium effects.
+A direct test would need, for each task in a sample of factories: machine price, life and hours run; crew size and output before and after installation; defect rates; finance terms; employment; and whether and when the task was automated. Scores should come from at least two independent raters who do not know the adoption outcomes. With those data, the cost slopes could be estimated separately from adoption, and Equation (6) could be tested as a set of restrictions.
+
+8. Policy Implications
+
+The results support cautious uses. They indicate where to look and which quantities to measure; they do not give targets.
+
+1. Watch the cutting room now and sewing operations next. Published evidence of near-parity is strongest in cutting. In sewing, pocket welting and buttonholing deserve attention because many more women work there, though the evidence is weaker. Training for machine operation, quality control and supervision is a reasonable precaution in both. Between 2016 and 2022 the average share of female supervisors in factories taking part in the IFC–ILO GEAR programme rose from 10% to 18% (IFC & ILO, 2025), and ETI and GIZ (2023) report that women who receive training for automation are 12% less likely to leave.
+
+2. Collect the missing data. A yearly survey by the wage board, BGMEA, BKMEA or MiB covering employment, crew size and output before and after automation, machine hours and finance terms by task would settle more than further modelling can. A factory can already use Table 6 as a rule of thumb: count the workers a machine would replace at the same output and compare.
+
+3. Consider wage, duty and finance policy together. Table 11 shows the modelled effect of single changes from the 2026 reference case.
+
+Table 11: Modelled Effect of Single Changes on the Break-Even Crew
+
+Change
+Change in cost
+Change in every break-even crew
+Example: fabric spreading
+Entry wage from BDT 12,500 to 17,000 (to reach the reference case)
++36.0% in cL
+−26%
+9.3 → 6.8
+Full exemption from duty and TTI
+−USD 1.00/h
+−10%
+6.8 → 6.1
+Grid or battery supply replaces diesel
+−USD 0.24/h
+−2%
+6.8 → 6.6
+10% surcharge on machine purchase
++USD 0.60/h
++6%
+6.8 → 7.2
+Real cost of capital of 4%
++USD 1.12/h
++11%
+6.8 → 7.6
+Utilisation 25% higher
+−USD 1.34/h
+−14%
+6.8 → 5.9
+
+Note: Cost components are assumed amounts. The battery row assumes that the replacement adds no cost of its own, which overstates its effect.
+
+The wage change outweighs any other single change in the table. A duty exemption granted at the same time would add to it. This is a reason to pair such measures with support for retraining. The table does not show that a surcharge would be good policy: it would also raise costs for exporters, and the model does not measure lost output or competitiveness.
+
+9. Conclusion
+
+This paper has set out the Static Cost Substitution model, a framework for comparing the cost of automated and manual execution task by task when capital is imported, power is unreliable and training is scarce. The framework yields an automation frontier in task space, an order in which tasks reach parity, and a condition under which imperfect decisions still lower cost. It can be read as a break-even crew: the number of workers a machine must replace to pay for itself.
+
+Applied to 12 garment tasks in Bangladesh, the model puts that number at about seven for spreading and buttonholing, ten to eleven for cutting, marker making, trimming and pocket welting, and 25 or more for inspection, multi-panel sewing and draping, at the proposed 2026 wage and with no finance charge. Published crews exist for six tasks. On headcount most fall short. At equal output pocket welting passes on a vendor's claim, and cutting passes if a whole cutting room counts as one station. The published record is thus consistent with cost parity in the cutting room, does not settle it, and gives no basis for a single number of exposed jobs. The scores and slopes behind these figures are assumptions. What would settle the question is simple to state: for each task, how many people do it, how many a machine replaces, and at what output. Collecting those three facts is the next step.
+
+References
+
+Acemoglu, D., & Restrepo, P. (2018). The race between man and machine: Implications of technology for growth, factor shares, and employment. American Economic Review, 108(6), 1488–1542. https://doi.org/10.1257/aer.20160696
+Acemoglu, D., & Restrepo, P. (2019). Automation and new tasks: How technology displaces and reinstates labor. Journal of Economic Perspectives, 33(2), 3–30. https://doi.org/10.1257/jep.33.2.3
+Amrark. (2026). Electricity Tariffs in Bangladesh 2026 (BERC June 2026 Revision). https://amrark.com/electricity-tariff-bangladesh/
+Apparel Resources. (2025, December 26). Automation drives productivity gains in Bangladesh's garment sector, BIDS study finds. https://apparelresources.com/business-news/manufacturing/automation-drives-productivity-gains-bangladeshs-garment-sector-bids-study-finds/
+Autor, D. H. (2015). Why are there still so many jobs? The history and future of workplace automation. Journal of Economic Perspectives, 29(3), 3–30. https://doi.org/10.1257/jep.29.3.3
+Autor, D. H., & Dorn, D. (2013). The growth of low-skill service jobs and the polarization of the US labor market. American Economic Review, 103(5), 1553–1597. https://doi.org/10.1257/aer.103.5.1553
+Autor, D. H., Levy, F., & Murnane, R. J. (2003). The skill content of recent technological change: An empirical exploration. Quarterly Journal of Economics, 118(4), 1279–1333. https://doi.org/10.1162/003355303322552801
+Bangladesh Minimum Wage Board. (2023). Bangladesh Gazette: RMG Minimum Wage Structure 2023. Department of Printing and Publications. https://www.dpp.gov.bd/upload_file/gazettes/51593_44441.pdf
+Bangladesh Sangbad Sangstha (BSS). (2026, December 7). Report on November 2026 consumer price inflation (Bangladesh Bureau of Statistics data). https://www.bssnews.net/business/454277
+Behtarin, J., Rashid, S., & Basher, S. (2020, June 24). Automation is not hurting RMG employment… yet. The Daily Star. https://www.thedailystar.net/opinion/news/automation-not-hurting-rmg-employment-yet-1919897
+Bizmend. (2026). How to Calculate Import Duty in Bangladesh: NBR Customs Tariff and TTI Guide. https://bizmend.com/blog/calculate-import-duty-in-bangladesh/
+BRAC University & Bangladesh Labour Foundation (BLF). (2025). Assessment of Technological Transition in the Apparel Sector of Bangladesh and Its Impact on Workers. https://blfbd.com/wp-content/uploads/2025/06/Study-Report_RMG_Automation_Impact_2025.pdf
+BRAC University Centre for Entrepreneurship Development (CED). (2024). Research Brief on Worker Ratio: Mapped in Bangladesh (MiB). https://ced.bracu.ac.bd/wp-content/uploads/2024/05/Working-Paper_Worker-Ratio.pdf
+BRAC University Centre for Entrepreneurship Development (CED). (2024b). MiB Impact Report 2022–24. https://ced.bracu.ac.bd/wp-content/uploads/2024/11/MiB-Impact-Report-2022_24_Final.pdf
+Brynjolfsson, E., & McAfee, A. (2014). The Second Machine Age: Work, Progress, and Prosperity in a Time of Brilliant Technologies. W.W. Norton & Company. https://doi.org/10.1080/15228053.2014.943094
+Centre for Policy Dialogue (CPD). (2026, September 6). Is Bangladesh Ready for the Future of Work? Preparing the Labour Market for Automation, AI, and Structural Transition. https://cpd.org.bd/publication/is-bangladesh-ready-for-the-future-of-work-preparing-the-labour-market-for-automation-ai-and-structural-transition-2/
+Clothing Manufacturer Bangladesh. (2026). Bangladesh Garment Industry Statistics 2026, With Sources (EPB, BGMEA, WTO, MiB, IFC/ILO). https://clothingmanufacturerbangladesh.com/journal/bangladesh-garment-industry-statistics/
+Dhaka Tribune. (2026, November 25). New pay structure for RMG workers: Who gets how much. https://www.dhakatribune.com/business/425745/new-pay-structure-for-rmg-workers-who-gets-how
+eBill Bangladesh. (2026). Electricity Unit Price in Bangladesh 2026   Per Unit Rate List (BERC Approved). https://ebill.info.bd/tariff
+Economic Intelligence Bangladesh / The Business Standard (TBS). (2024). Labour vs. Automation in the RMG Sector. https://intel.tbsnews.net/wp-content/uploads/2024/07/Labour-vs-Automation-in-RMG-sector_-Item-3.pdf
+Emon, M. M. H., & Khan, T. (2025). The transformative role of Industry 4.0 in supply chains: Exploring digital integration and innovation in manufacturing enterprises. Journal of Open Innovation: Technology, Market, and Complexity, 11(2), 100516. https://doi.org/10.1016/j.joitmc.2025.100516
+Ethical Trading Initiative (ETI) & GIZ. (2023). Where Are the Women? A Study on the Declining Number of Female Workers in the Bangladesh RMG Industry (BRAC University Survey). https://www.ethicaltrade.org/sites/default/files/shared_resources/ETI_GIZ%20Study%20on%20Women%20Workers.pdf
+Frey, C. B., & Osborne, M. A. (2017). The future of employment: How susceptible are jobs to computerisation? Technological Forecasting and Social Change, 114, 254–280. https://doi.org/10.1016/j.techfore.2016.08.019
+Gu, Y., Nayyar, G., & Sharma, S. (2021). Gearing Up for the Future of Manufacturing in Bangladesh. World Bank. https://documents1.worldbank.org/curated/en/702731624306432211/pdf/Gearing-Up-for-the-Future-of-Manufacturing-in-Bangladesh.pdf
+GWTime. (2026, September 30). Solar vs Diesel Generator for Bangladesh Textile Factories: Operating Cost Comparison. https://szgwtime.com/blog/solar-vs-diesel-generator-bangladesh-textile-factory/
+Hasan, M. (2025). Recruitment and selection practices in Bangladesh RMG sector organizations. Journal of Management Development. https://doi.org/10.1108/JMD-06-2024-0197
+Hossain, M. (2025). Financial efficiency improvements from sustainable technological solutions in textile operations. Discover Sustainability. https://doi.org/10.1007/s43621-025-02131-7
+iFactory. (2026, June 13). Bangladesh RMG Industry Digital Transformation Roadmap: Adoption Rates & Capex Benchmarks. https://ifactoryapp.com/industries/textile-manufacturing/bangladesh-rmg-industry-digital-transformation
+International Finance Corporation (IFC) & International Labour Organization (ILO). (2025). Creating Better Jobs for Women and Boosting Productivity in Bangladesh's Garment Factories: An Assessment of the Gender Equality and Returns Program. https://betterwork.org/wp-content/uploads/Final_GEAR-Report_July-16-2025.pdf
+International Labour Organization (ILO). (2020). Understanding the Gender Composition and Experience of Ready-Made Garment (RMG) Workers in Bangladesh. ILO Country Office for Bangladesh. https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@asia/@ro-bangkok/@ilo-dhaka/documents/publication/wcms_754669.pdf
+Islam, M., et al. (2023). AI tools, productivity, and quality control in RMG factories: An empirical assessment. International Journal of Industrial Engineering and Operations Management. https://doi.org/10.1108/IJIEOM-04-2023-0034
+Islam, S. (2025). Supply chain sustainability integration: The case of textile and ready-made garment (RMG) industry of Bangladesh (Doctoral thesis, University of Southampton). https://eprints.soton.ac.uk/498674/
+Islam, Z. (2018, May 17). Are machines taking over the jobs of female garment workers? The Daily Star. https://www.thedailystar.net/star-weekend/labour-rights/are-machines-taking-over-the-jobs-female-garment-workers-1577764
+Jewel, M. M. H., Hossain, M. N., & Chowdhury, A. I. (2026). Exploring the benefits of artificial intelligence adoption in ready-made garment industry of Bangladesh. Jahangirnagar University Journal of Business Research, 25(02), 25–44. https://doi.org/10.53461/jujbr.v25i02.69
+Mapped in Bangladesh (MiB). (2025). MiB Booklet 2025. BRAC University. https://info.mappedinbangladesh.org/wp-content/uploads/MiB-Booklet_2025_V11.pdf
+Matsuura, A., & Teng, C. / MiB Research Team. (2022). The Ready Made Garments (RMG) Workers' Gender Ratio in Bangladesh: The Case of Mapped in Bangladesh (MiB). ResearchGate / SSBFNET. https://www.researchgate.net/publication/355981150_The_Ready_Made_Garments_RMG_Workers'_Gender_Ratio_in_Bangladesh_The_case_of_Mapped_in_Bangladesh_MiB
+Meshram, A., et al. (2025). Anti-slavery business models within global fashion supply chains. Journal of Management Inquiry. https://doi.org/10.1177/1056492621994904
+Mirdha, R. U. (2022, November 29). Bangladesh a hotspot for int'l tech providers. The Daily Star. https://www.thedailystar.net/business/economy/news/bangladesh-hotspot-intl-tech-providers-3182231
+Sarker, M. (2024). Technology adoption effects on garment supply-chain management performance. https://urn.fi/URN:NBN:fi:amk-2024121335541
+Sharmin, T. (2023). Opportunities and challenges of Fourth Industrial Revolution technologies in the Bangladesh apparel industry. Dhaka University Journal of Management, 14(1). https://doi.org/10.57240/DUJM140103
+Tasneem Knitting Industry. (2026, March 20). Knitting Machine Price in Bangladesh 2026: Circular & Flat Rates and NBR 1% Customs Duty Guide. https://tasneemknitindustry.com/en/blog/what-is-the-price-of-a-knitting-machine-in-bangladesh
+Textile Focus. (2026, November 5). Proposed Minimum Wage Structure and Productivity Improvement for Bangladesh's RMG Industry. https://textilefocus.com/proposed-minimum-wage-structure-and-productivity-improvement-for-bangladeshs-rmg-industry/
+The Daily Star. (2024, December 8). Female workforce in garment industry slips to 53%. https://www.thedailystar.net/business/news/female-workforce-garment-industry-slips-53-3771696
+The Financial Express. (2026a, December 12). Draft recommendations propose Tk 17,000 minimum wage for RMG workers. https://thefinancialexpress.com.bd/trade/draft-recommendations-propose-tk-17000-minimum-wage-for-rmg-workers
+The Financial Express. (2026b, August 26). June spread remains unchanged at 5.7pc. https://thefinancialexpress.com.bd/bangladesh/june-spread-remains-unchanged-at-57pc
+World Bank Development Talk. (2026, November 21). Power Outages, Generators, and Firm Performance (2005–2025 Enterprise Surveys). https://blogs.worldbank.org/en/developmenttalk/power-outages--generators--and-firm-performance
+World Bank. (2021). Toward New Sources of Competitiveness in Bangladesh. World Bank Group. https://www.worldbank.org/en/topic/competitiveness/publication/toward-new-sources-of-competitiveness-in-bangladesh
+World Bank. (2025). Bangladesh - World Bank Enterprise Survey 2022 (Ref. BGD_2022_WBES_v01_M). Microdata Library. https://microdata.worldbank.org/index.php/catalog/6497/data-dictionary/F1
+
+Appendix A: Sequential Task Coupling Extension
+
+A.1 Setup and Backward Induction Programme
+
+When upstream automation at task i alters throughput into downstream manual task i + 1, adjusted manual labour cost is cL(τi+1, t | Dᵢ, Di+1 = 0) = cL(τi+1, t) · [1 + κᵢ Dᵢ], where κᵢ &gt; 0 denotes bottleneck friction, κᵢ &lt; 0 denotes precision complementarity, and κᵢ = 0 recovers the base model. The dynamic programme solves Vᵢ(Di−1) = minDᵢ ∈ {0, 1} { Dᵢ · cA(τᵢ, t) + (1 − Dᵢ) · cL(τᵢ, t | Di−1) + Vi+1(Dᵢ) } by backward induction from i = N to i = 1 with VN+1(·) = 0 and D₀ = 0.
+
+A.2 Coupling Coefficients
+
+The coefficients κ describe how automating one stage changes the manual cost of the next. iFactory (2026) reports that automated cutting improves fabric utilisation and saves handling time, which suggests a negative sign for cutting to sewing. No source gives values, so we do not calibrate the extension.
+
+Appendix B: Provenance of Every Input
+
+Table B.1 classifies each input. Published means that the figure appears in the cited source. Derived means that it is calculated from published figures and stated assumptions. Assumed means that it is a calibration choice of the authors and that no source reports it.
+
+Table B.1: Input Provenance
+Input
+Value
+Status
+Source or calculation
+Factories
+3,315
+Published
+MiB (2025)
+Workforce in export factories; wider sector
+3.0 M; 4.2 M
+Published
+BRAC CED (2024b), reported as about 3 million; IFC & ILO (2025)
+Female share by size, district, type, process
+Tables 2, 3, 10
+Published
+ETI & GIZ (2023); BRAC CED (2024); Matsuura & Teng (2022)
+Section mix
+Table 10
+Published
+BRAC University & BLF (2025), sample of 429 workers
+Workers replaced, headcount
+Table 7
+Published; derived
+Before less after, from the sources in Table 7
+Workers replaced, equal output
+Table 7
+Derived
+Published crews and output; one operator assumed for pocket welting
+Adoption
+Table 9
+Published
+Gu et al. (2021), bars read from a chart; iFactory (2026), vendor
+Fall in workers per line
+Figure 4
+Published
+BRAC University & BLF (2025)
+Entry wage 2023; 2026
+BDT 12,500; 17,000
+Published; draft
+Bangladesh Minimum Wage Board (2023); The Financial Express (2026a)
+Exchange rate
+BDT 122.81/USD
+Published
+Textile Focus (2026)
+Real cost of capital
+0–12% grid
+Derived
+Lending rate 11.86% (The Financial Express, 2026b) less inflation of 8.63% (BSS, 2026) gives about 3%
+Overhead multiplier; hours per month
+1.40; 208
+Assumed
+Supervision, welfare and overtime; 26 days of 8 hours
+Labour cost per worker-hour
+USD 0.93
+Derived
+Wage × 1.40 ÷ 208 ÷ 122.81
+Machine life; hours per year
+7 years; 2,600
+Assumed
+18,200 hours in total
+Machine purchase component
+USD 5.99/h
+Assumed
+Implied outlay within the range in iFactory (2026)
+Cost premium components
+USD 2.31/h
+Assumed
+Direction from Bizmend (2026), World Bank (2025), GWTime (2026), TBS/EIB (2024); amounts allocated by the authors
+Remaining running costs
+USD 2.29/h
+Assumed
+9.81 less capitalised components (6.71) and training, diesel and spare-parts premiums (0.81)
+Task scores x, y, z
+Table 3
+Assumed
+Authors' scoring; skill informed by wage grade
+Cost slopes and intercepts; benchmark task τ⁰
+Table 5; Section 3.3.2
+Assumed
+Calibration values
+Wage grade of each task
+Table 3
+Assumed
+Authors' matching of tasks to the published grades
+Residual value
+0
+Assumed
+Reference case
+
+
+Energy. The diesel premium is (36.00 − 12.73) BDT/kWh × 20% of hours × about 6.3 kW ÷ 122.81 = USD 0.24 an hour. The 20% backup share and the load are assumed.
+
+Computation. The results in Sections 6 to 8 are produced by published_analysis.py. Every published figure it uses is listed with its source in published_data.py. A test file checks the main results against hand calculations.
+
+Acknowledgements
+
+The authors thank the HSTU Research Society for supporting and encouraging this research.
+
+Funding
+
+This research received no external funding or grants.
+
+Data Availability
+
+The task scores are printed in Table 3, and Appendix B gives the status of every input. No factory-level or survey data were collected. The analysis scripts, the published figures used and the output tables are provided in the scs_paper folder of the replication repository, https://github.com/The-Studio-of-Sadiq/SCS-Model. The repository's src/scs/data folder still holds the authors' estimates used in earlier versions. This version uses only the task names, stages, scores and wage grades from it.
+
+Conflicts of Interest
+
+The authors declare no conflicts of interest.

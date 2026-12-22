@@ -1,0 +1,576 @@
+{
+ "breakeven": [
+  {
+   "task_id": 2,
+   "name": "Auto Fabric Spreading",
+   "stage": "Cutting",
+   "x": 8.9,
+   "y": 2.3,
+   "z": 2.6,
+   "R": -0.529,
+   "m_star": 6.815,
+   "m_star_r4": 7.59,
+   "m_star_2023": 9.268,
+   "m_star_no_premium": 5.21,
+   "p5": 4.925,
+   "p50": 7.351,
+   "p95": 11.209
+  },
+  {
+   "task_id": 4,
+   "name": "Buttonholing/Bartacking",
+   "stage": "Sewing",
+   "x": 9.1,
+   "y": 2.5,
+   "z": 2.8,
+   "R": -0.498,
+   "m_star": 7.029,
+   "m_star_r4": 7.829,
+   "m_star_2023": 9.56,
+   "m_star_no_premium": 5.374,
+   "p5": 5.03,
+   "p50": 7.595,
+   "p95": 11.614
+  },
+  {
+   "task_id": 6,
+   "name": "RFID Tagging & Packing",
+   "stage": "Packing",
+   "x": 8.3,
+   "y": 2.8,
+   "z": 2.3,
+   "R": -0.392,
+   "m_star": 7.814,
+   "m_star_r4": 8.703,
+   "m_star_2023": 10.627,
+   "m_star_no_premium": 5.974,
+   "p5": 5.669,
+   "p50": 8.41,
+   "p95": 12.845
+  },
+  {
+   "task_id": 3,
+   "name": "Computerized Knitting",
+   "stage": "Knitting",
+   "x": 8.6,
+   "y": 3.0,
+   "z": 4.1,
+   "R": -0.187,
+   "m_star": 9.594,
+   "m_star_r4": 10.685,
+   "m_star_2023": 13.048,
+   "m_star_no_premium": 7.335,
+   "p5": 6.677,
+   "p50": 10.338,
+   "p95": 16.352
+  },
+  {
+   "task_id": 5,
+   "name": "CNC Fabric Cutting",
+   "stage": "Cutting",
+   "x": 8.4,
+   "y": 3.2,
+   "z": 4.3,
+   "R": -0.1,
+   "m_star": 10.464,
+   "m_star_r4": 11.654,
+   "m_star_2023": 14.231,
+   "m_star_no_premium": 8.0,
+   "p5": 7.261,
+   "p50": 11.269,
+   "p95": 17.91
+  },
+  {
+   "task_id": 1,
+   "name": "CAD Marker Making",
+   "stage": "Cutting",
+   "x": 7.2,
+   "y": 2.2,
+   "z": 4.4,
+   "R": -0.098,
+   "m_star": 10.488,
+   "m_star_r4": 11.681,
+   "m_star_2023": 14.264,
+   "m_star_no_premium": 8.019,
+   "p5": 7.489,
+   "p50": 11.263,
+   "p95": 17.484
+  },
+  {
+   "task_id": 8,
+   "name": "Trimming & Pressing",
+   "stage": "Finishing",
+   "x": 8.0,
+   "y": 4.2,
+   "z": 2.5,
+   "R": -0.079,
+   "m_star": 10.685,
+   "m_star_r4": 11.9,
+   "m_star_2023": 14.532,
+   "m_star_no_premium": 8.169,
+   "p5": 7.516,
+   "p50": 11.508,
+   "p95": 18.064
+  },
+  {
+   "task_id": 7,
+   "name": "Pocket Welting/Hemming",
+   "stage": "Sewing",
+   "x": 8.5,
+   "y": 3.9,
+   "z": 4.0,
+   "R": -0.026,
+   "m_star": 11.273,
+   "m_star_r4": 12.555,
+   "m_star_2023": 15.332,
+   "m_star_no_premium": 8.619,
+   "p5": 7.72,
+   "p50": 12.134,
+   "p95": 19.545
+  },
+  {
+   "task_id": 9,
+   "name": "Laser Denim Washing",
+   "stage": "Washing",
+   "x": 7.6,
+   "y": 4.4,
+   "z": 4.8,
+   "R": 0.282,
+   "m_star": 15.34,
+   "m_star_r4": 17.085,
+   "m_star_2023": 20.863,
+   "m_star_no_premium": 11.728,
+   "p5": 10.35,
+   "p50": 16.522,
+   "p95": 27.15
+  },
+  {
+   "task_id": 10,
+   "name": "AI Vision Quality Check",
+   "stage": "QC",
+   "x": 7.0,
+   "y": 6.4,
+   "z": 5.4,
+   "R": 0.79,
+   "m_star": 25.491,
+   "m_star_r4": 28.39,
+   "m_star_2023": 34.668,
+   "m_star_no_premium": 19.489,
+   "p5": 16.096,
+   "p50": 27.394,
+   "p95": 47.798
+  },
+  {
+   "task_id": 11,
+   "name": "Multi-Panel 3D Sewing",
+   "stage": "Sewing",
+   "x": 7.5,
+   "y": 8.1,
+   "z": 6.8,
+   "R": 1.186,
+   "m_star": 37.856,
+   "m_star_r4": 42.161,
+   "m_star_2023": 51.484,
+   "m_star_no_premium": 28.942,
+   "p5": 21.859,
+   "p50": 40.628,
+   "p95": 77.823
+  },
+  {
+   "task_id": 12,
+   "name": "Custom Draping & Repair",
+   "stage": "Finish/QC",
+   "x": 5.8,
+   "y": 8.4,
+   "z": 8.6,
+   "R": 1.687,
+   "m_star": 62.531,
+   "m_star_r4": 69.642,
+   "m_star_2023": 85.042,
+   "m_star_no_premium": 47.806,
+   "p5": 34.526,
+   "p50": 67.054,
+   "p95": 134.446
+  }
+ ],
+ "crew": [
+  {
+   "task_id": 1,
+   "basis": "headcount",
+   "low": 8.0,
+   "high": 11.0,
+   "source": "Behtarin et al. (2020)",
+   "kind": "Field survey, about 200 respondents",
+   "calculation": "10-12 workers before, 1-2 after",
+   "m_star": 10.488,
+   "m_star_r4": 11.681,
+   "r0": "straddles",
+   "r4": "short of parity",
+   "share_of_draws_low": 0.085,
+   "share_of_draws_high": 0.462
+  },
+  {
+   "task_id": 2,
+   "basis": "headcount",
+   "low": 6.0,
+   "high": 6.0,
+   "source": "BRAC University & BLF (2025)",
+   "kind": "One factory case",
+   "calculation": "7 before, 1 after",
+   "m_star": 6.815,
+   "m_star_r4": 7.59,
+   "r0": "short of parity",
+   "r4": "short of parity",
+   "share_of_draws_low": 0.207,
+   "share_of_draws_high": 0.207
+  },
+  {
+   "task_id": 2,
+   "basis": "headcount",
+   "low": 7.0,
+   "high": 10.0,
+   "source": "Behtarin et al. (2020)",
+   "kind": "Field survey, about 200 respondents",
+   "calculation": "10-12 before, 2-3 after",
+   "m_star": 6.815,
+   "m_star_r4": 7.59,
+   "r0": "at or past parity",
+   "r4": "straddles",
+   "share_of_draws_low": 0.422,
+   "share_of_draws_high": 0.888
+  },
+  {
+   "task_id": 3,
+   "basis": "headcount",
+   "low": 4.0,
+   "high": 8.0,
+   "source": "Islam (2018)",
+   "kind": "Two interviews",
+   "calculation": "4 (factory owner) or 8 (labour organiser) per jacquard machine",
+   "m_star": 9.594,
+   "m_star_r4": 10.685,
+   "r0": "short of parity",
+   "r4": "short of parity",
+   "share_of_draws_low": 0.0,
+   "share_of_draws_high": 0.169
+  },
+  {
+   "task_id": 5,
+   "basis": "headcount",
+   "low": 7.0,
+   "high": 10.0,
+   "source": "BIDS study in Apparel Resources (2025)",
+   "kind": "51 firms",
+   "calculation": "10-12 before, 2-3 now",
+   "m_star": 10.464,
+   "m_star_r4": 11.654,
+   "r0": "short of parity",
+   "r4": "short of parity",
+   "share_of_draws_low": 0.037,
+   "share_of_draws_high": 0.333
+  },
+  {
+   "task_id": 5,
+   "basis": "equal output",
+   "low": 13.0,
+   "high": 28.0,
+   "source": "BIDS study in Apparel Resources (2025)",
+   "kind": "51 firms",
+   "calculation": "4,000-5,000 pieces a day before, 8,000-10,000 now",
+   "m_star": 10.464,
+   "m_star_r4": 11.654,
+   "r0": "at or past parity",
+   "r4": "at or past parity",
+   "share_of_draws_low": 0.697,
+   "share_of_draws_high": 0.999
+  },
+  {
+   "task_id": 7,
+   "basis": "headcount",
+   "low": 4.0,
+   "high": 4.0,
+   "source": "BRAC University & BLF (2025)",
+   "kind": "One factory case",
+   "calculation": "7 before, 3 after",
+   "m_star": 11.273,
+   "m_star_r4": 12.555,
+   "r0": "short of parity",
+   "r4": "short of parity",
+   "share_of_draws_low": 0.0,
+   "share_of_draws_high": 0.0
+  },
+  {
+   "task_id": 7,
+   "basis": "equal output",
+   "low": 16.5,
+   "high": 16.5,
+   "source": "Mirdha (2022)",
+   "kind": "Vendor claim",
+   "calculation": "350 pockets against under 100 by five workers; one operator assumed",
+   "m_star": 11.273,
+   "m_star_r4": 12.555,
+   "r0": "at or past parity",
+   "r4": "at or past parity",
+   "share_of_draws_low": 0.858,
+   "share_of_draws_high": 0.858
+  },
+  {
+   "task_id": 9,
+   "basis": "headcount",
+   "low": 12.0,
+   "high": 15.0,
+   "source": "Mirdha (2022)",
+   "kind": "Vendor claim",
+   "calculation": "One laser machine does the work of 12-15",
+   "m_star": 15.34,
+   "m_star_r4": 17.085,
+   "r0": "short of parity",
+   "r4": "short of parity",
+   "share_of_draws_low": 0.133,
+   "share_of_draws_high": 0.371
+  }
+ ],
+ "grid": [
+  {
+   "r": 0.0,
+   "u": 0.75,
+   "factor": 1.228
+  },
+  {
+   "r": 0.0,
+   "u": 1.0,
+   "factor": 1.0
+  },
+  {
+   "r": 0.0,
+   "u": 1.25,
+   "factor": 0.863
+  },
+  {
+   "r": 0.0,
+   "u": 1.5,
+   "factor": 0.772
+  },
+  {
+   "r": 0.04,
+   "u": 0.75,
+   "factor": 1.38
+  },
+  {
+   "r": 0.04,
+   "u": 1.0,
+   "factor": 1.114
+  },
+  {
+   "r": 0.04,
+   "u": 1.25,
+   "factor": 0.954
+  },
+  {
+   "r": 0.04,
+   "u": 1.5,
+   "factor": 0.848
+  },
+  {
+   "r": 0.08,
+   "u": 0.75,
+   "factor": 1.542
+  },
+  {
+   "r": 0.08,
+   "u": 1.0,
+   "factor": 1.236
+  },
+  {
+   "r": 0.08,
+   "u": 1.25,
+   "factor": 1.052
+  },
+  {
+   "r": 0.08,
+   "u": 1.5,
+   "factor": 0.929
+  },
+  {
+   "r": 0.12,
+   "u": 0.75,
+   "factor": 1.715
+  },
+  {
+   "r": 0.12,
+   "u": 1.0,
+   "factor": 1.365
+  },
+  {
+   "r": 0.12,
+   "u": 1.25,
+   "factor": 1.155
+  },
+  {
+   "r": 0.12,
+   "u": 1.5,
+   "factor": 1.015
+  }
+ ],
+ "policy": {
+  "wage 12,500": {
+   "dpsi": -0.30748469974796033,
+   "crew_change_pct": 35.999999999999964
+  },
+  "duty and TTI exemption": {
+   "dpsi": 0.10751483362918382,
+   "crew_change_pct": -10.193679918450583
+  },
+  "no diesel": {
+   "dpsi": 0.024769068112408976,
+   "crew_change_pct": -2.4464831804281495
+  },
+  "10% purchase surcharge": {
+   "dpsi": -0.059268542956059475,
+   "crew_change_pct": 6.106014271151872
+  },
+  "real cost of capital 4%": {
+   "dpsi": -0.10771128048927457,
+   "crew_change_pct": 11.372614449495488
+  },
+  "utilisation +25%": {
+   "dpsi": 0.14710792030465306,
+   "crew_change_pct": -13.679918450560658
+  },
+  "no premium": {
+   "dpsi": 0.268499253035007,
+   "crew_change_pct": -23.547400611620795
+  }
+ },
+ "sections": [
+  {
+   "section": "Sewing",
+   "share": 77.39,
+   "workers_m": 2.322,
+   "female": 64.57,
+   "women_m": 1.499
+  },
+  {
+   "section": "Cutting",
+   "share": 11.66,
+   "workers_m": 0.35,
+   "female": 26.02,
+   "women_m": 0.091
+  },
+  {
+   "section": "Knitting",
+   "share": 6.06,
+   "workers_m": 0.182,
+   "female": 15.88,
+   "women_m": 0.029
+  },
+  {
+   "section": "Finishing",
+   "share": 4.9,
+   "workers_m": 0.147,
+   "female": 52.19,
+   "women_m": 0.077
+  }
+ ],
+ "decline": {
+  "trimming, washing": {
+   "index": {
+    "Cutting": -0.2425033333333335,
+    "Knitting": -0.18714000000000025,
+    "Sewing": 0.2205033333333332,
+    "Finishing": 0.10137999999999997
+   },
+   "rho_workers": -1.0,
+   "rho_managers": -0.7999999999999999
+  },
+  "trimming, washing, packing": {
+   "index": {
+    "Cutting": -0.2425033333333335,
+    "Knitting": -0.18714000000000025,
+    "Sewing": 0.2205033333333332,
+    "Finishing": -0.06319000000000012
+   },
+   "rho_workers": -1.0,
+   "rho_managers": -0.7999999999999999
+  },
+  "trimming, packing": {
+   "index": {
+    "Cutting": -0.2425033333333335,
+    "Knitting": -0.18714000000000025,
+    "Sewing": 0.2205033333333332,
+    "Finishing": -0.23588500000000018
+   },
+   "rho_workers": -0.7999999999999999,
+   "rho_managers": -0.39999999999999997
+  },
+  "trimming": {
+   "index": {
+    "Cutting": -0.2425033333333335,
+    "Knitting": -0.18714000000000025,
+    "Sewing": 0.2205033333333332,
+    "Finishing": -0.07944000000000007
+   },
+   "rho_workers": -1.0,
+   "rho_managers": -0.7999999999999999
+  }
+ },
+ "design_cutting_finishing_index": {
+  "Design": -0.09799999999999998,
+  "Cutting": -0.31475500000000023,
+  "Finishing": 0.10137999999999997,
+  "Sewing": 0.2205033333333332
+ },
+ "noise": {
+  "lowest": {
+   "below": 0,
+   "auto_all": 62.66744203978362,
+   "manual_all": 39.90871085616317,
+   "saving_exact": 0.0,
+   "case": "iii",
+   "sigma_bound": null
+  },
+  "highest headcount": {
+   "below": 2,
+   "auto_all": 62.66744203978362,
+   "manual_all": 56.27947446143459,
+   "saving_exact": 3.347892186179169,
+   "case": "ii",
+   "sigma_bound": 0.9748075345965734
+  },
+  "lowest with output": {
+   "below": 2,
+   "auto_all": 62.66744203978362,
+   "manual_all": 58.534523473507,
+   "saving_exact": 7.817680185434588,
+   "case": "ii",
+   "sigma_bound": 1.6859492860614285
+  },
+  "highest with output": {
+   "below": 4,
+   "auto_all": 62.66744203978362,
+   "manual_all": 86.91134552166588,
+   "saving_exact": 26.173145425223098,
+   "case": "i",
+   "sigma_bound": null
+  }
+ },
+ "supporting": {
+  "wage_slopes": [
+   0.052798629092700125,
+   -0.018294776558459017,
+   0.07303562337302814
+  ],
+  "wage_se": [
+   0.014807066575551444,
+   0.00702108523684514,
+   0.009630368820875434
+  ],
+  "automation_cost": [
+   20.218817589274373,
+   22.652647297839707,
+   6.168403176718402,
+   81.0073588057839
+  ]
+ },
+ "labour_per_worker_hour": 0.9317081420330341
+}

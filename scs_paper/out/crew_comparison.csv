@@ -1,0 +1,10 @@
+task_id,basis,low,high,source,kind,calculation,m_star,m_star_r4,r0,r4,share_of_draws_low,share_of_draws_high
+1,headcount,8.0,11.0,Behtarin et al. (2020),"Field survey, about 200 respondents","10-12 workers before, 1-2 after",10.4885,11.6813,straddles,short of parity,0.0849,0.4621
+2,headcount,6.0,6.0,BRAC University & BLF (2025),One factory case,"7 before, 1 after",6.815,7.59,short of parity,short of parity,0.2068,0.2068
+2,headcount,7.0,10.0,Behtarin et al. (2020),"Field survey, about 200 respondents","10-12 before, 2-3 after",6.815,7.59,at or past parity,straddles,0.4223,0.8884
+3,headcount,4.0,8.0,Islam (2018),Two interviews,4 (factory owner) or 8 (labour organiser) per jacquard machine,9.594,10.6851,short of parity,short of parity,0.0,0.1688
+5,headcount,7.0,10.0,BIDS study in Apparel Resources (2025),51 firms,"10-12 before, 2-3 now",10.4637,11.6537,short of parity,short of parity,0.0369,0.3334
+5,equal output,13.0,28.0,BIDS study in Apparel Resources (2025),51 firms,"4,000-5,000 pieces a day before, 8,000-10,000 now",10.4637,11.6537,at or past parity,at or past parity,0.697,0.9994
+7,headcount,4.0,4.0,BRAC University & BLF (2025),One factory case,"7 before, 3 after",11.2734,12.5555,short of parity,short of parity,0.0,0.0
+7,equal output,16.5,16.5,Mirdha (2022),Vendor claim,350 pockets against under 100 by five workers; one operator assumed,11.2734,12.5555,at or past parity,at or past parity,0.8578,0.8578
+9,headcount,12.0,15.0,Mirdha (2022),Vendor claim,One laser machine does the work of 12-15,15.3402,17.0848,short of parity,short of parity,0.1328,0.3707
