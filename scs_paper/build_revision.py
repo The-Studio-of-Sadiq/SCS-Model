@@ -17,11 +17,11 @@ blocks = [m.group(0) for m in re.finditer(r'<w:tbl>.*?</w:tbl>|<w:p[ >].*?</w:p>
 assert ''.join(blocks) == x[start:end], 'unparsed content between blocks'
 assert not set(A) & set(B)
 
-FIG = {1: ('fig1_task_space_yz', 'Tasks plotted by complexity and skill with the 2026 frontier'),
-       2: ('fig2_frontier_sensitivity', 'Task index with sensitivity ranges and frontier offsets'),
-       3: ('fig3_premium_and_waterfall', 'Cost premium components and changes in the frontier offset'),
-       4: ('fig4_gender_sensitivity', 'Female share against task index with sensitivity ranges'),
-       6: ('fig6_stage_blf_scatter', 'Stage index against published decline in workers per line')}
+FIG = {1: ('fig1_task_space', 'Tasks plotted by complexity and skill, coloured by stage'),
+       2: ('fig2_breakeven_crew', 'Break-even crew by task with published crew sizes'),
+       3: ('fig3_premium_and_changes', 'Cost premium components and changes in the break-even crew'),
+       4: ('fig4_stage_decline', 'Stage index against published fall in workers per line'),
+       5: ('fig5_sections', 'Workers and women by production section')}
 rels = files['word/_rels/document.xml.rels'].decode('utf8')
 
 
@@ -57,8 +57,14 @@ res[24] = p(txt(res[24]).replace('Survey analyses (2005–2025) document', 'Surv
             .replace('high-income OECD economies.', 'high-income OECD economies (World Bank Development Talk, 2026).'))
 assert 'Talk' in res[24]
 sub(31, 'Secondary calibration + probit', 'Secondary-data calibration')
+sub(31, 'Task / Stratum', 'Task')
+for i, r in enumerate(res):
+    t = txt(r)
+    if t.startswith('Appendix A: Sequential'): res[i] = p('Appendix A: Sequential Task Coupling Extension', 'h1')
+    elif t.startswith('A.2 Secondary'): res[i] = p('A.2 Coupling Coefficients', 'h2')
+    res[i] = res[i].replace('∈[0,1)', '∈[0,1]').replace('BLF &amp; BRAC Univ. (2025)', 'BRAC University &amp; BLF (2025)')
 sub(40, 'minimum human capital education', 'minimum education')
-sub(136, 'IFC/ILO 2025', 'IFC &amp; ILO (2025)')
+sub(136, 'IFC/ILO 2025', 'BRAC CED (2024b); IFC &amp; ILO (2025); ETI &amp; GIZ (2023); The Daily Star (2024)')
 
 for a, c in (('MiB Working Paper', 'BRAC CED (2024)'), ('MiB Gender Paper', 'Matsuura &amp; Teng (2022)'), ('MiB 2025 Booklet', 'MiB (2025)'),
              ('BRAC / ETI / GIZ (2023)', 'ETI &amp; GIZ (2023)'), ('BRAC / ETI / GIZ', 'ETI &amp; GIZ (2023)'), ('MiB 2025<', 'MiB (2025)<')):
@@ -71,6 +77,8 @@ DROP = ('Bangladesh Garment Manufacturers', 'bdnews24', 'Business & Human', 'Cen
         'LightCastle', 'The Business Standard (TBS). (2024, December 22', 'World Bank. (2022)', 'Bangladesh Energy Regulatory')
 kept = [r for r in refs if not txt(r).startswith(DROP)]
 print('dropped', len(refs) - len(kept), 'of', len(DROP))
+GU = 'Gu, Y., Nayyar, G., & Sharma, S. (2021). *Gearing Up for the Future of Manufacturing in Bangladesh*. World Bank. https://documents1.worldbank.org/curated/en/702731624306432211/pdf/Gearing-Up-for-the-Future-of-Manufacturing-in-Bangladesh.pdf'
+kept = [p(GU, 'ref') if txt(r).startswith('Gu, X') else r for r in kept]
 kept += [p(v, 'ref') for v in REFS_ADD.values()]
 kept = [r.replace('<w:ind w:left="0" w:firstLine="0"/>', '<w:ind w:left="720" w:hanging="720"/>') for r in kept if txt(r).strip()]
 kept.sort(key=lambda r: txt(r).lower())

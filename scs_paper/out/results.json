@@ -1,2217 +1,576 @@
 {
-  "metadata": {
-    "seed": 20261223,
-    "n_tasks": 12,
-    "n_permutations_D": 100000,
-    "n_draws_H": 20000,
-    "runtime_seconds": 2.0025,
-    "source_tasks_csv": "src/scs/data/tasks.csv",
-    "figures": {
-      "fig1": "fig1_task_space_yz.png",
-      "fig2": "fig2_frontier_sensitivity.png",
-      "fig3": "fig3_premium_and_waterfall.png",
-      "fig4": "fig4_gender_sensitivity.png",
-      "fig5": "fig5_heatmap_r_u.png",
-      "fig6": "fig6_stage_blf_scatter.png"
-    },
-    "tables": [
-      "table_A_tasks_frontier.csv",
-      "table_B_exposure_regimes.csv",
-      "table_C_ols_models.csv",
-      "table_C_correlation_matrix.csv",
-      "table_D_rank_tests.csv",
-      "table_E_external_blf.csv",
-      "table_F_wage_regression.csv",
-      "table_G_finance_utilisation.csv",
-      "table_G_breakeven_r.csv",
-      "table_H_sensitivity_tasks.csv",
-      "table_H_sensitivity_summary.csv",
-      "table_I_proposition1.csv",
-      "table_J_coupling.csv"
-    ]
+ "breakeven": [
+  {
+   "task_id": 2,
+   "name": "Auto Fabric Spreading",
+   "stage": "Cutting",
+   "x": 8.9,
+   "y": 2.3,
+   "z": 2.6,
+   "R": -0.529,
+   "m_star": 6.815,
+   "m_star_r4": 7.59,
+   "m_star_2023": 9.268,
+   "m_star_no_premium": 5.21,
+   "p5": 4.925,
+   "p50": 7.351,
+   "p95": 11.209
   },
-  "assumptions": {
-    "psi26_rounding": "Published Table 5 regime offsets (psi26=-0.0969, psi23=-0.4044, psiDC=+0.1716, psi31=+0.2730, small=-0.3311, large=+0.1085) are used for Sections B and G; lnL0 - lnA0 = -0.0968 differs by 0.0001 from -0.0969 due to 4-decimal Table 5 rounding. Section A computes tau0 from lnA0=1.5604, lnL0=1.4636 and reports both n@tau0 (-0.094044) and psi26_published - ln(9.783/9.81) (-0.094144).",
-    "section_C_aicc": "Primary aicc uses Burnham & Anderson (2002) small-sample AICc with K = p + 1 (regression coefficients including intercept plus residual variance) and full Gaussian log-likelihood; concentrated and statsmodels (df_modelwc=p) AICc variants are also stored and yield identical model rankings.",
-    "section_C_loo_mean_only": "LOO RMSE for mean-only is computed both from intercept-only OLS on q mapped via Phi(mean_q) ('mean_q') and directly from sample mean adoption ('mean_prob').",
-    "section_D_perm_p": "Two-sided permutation p-value uses (count(|rho_perm| >= |rho_obs|) + 1) / (100000 + 1); raw count / 100000 is also reported.",
-    "section_G_breakeven_r": "Break-even discount rate r at u=1 is restricted to r >= 0; tasks with R_i >= psi26 are already above the frontier at r=0 and recorded as null (not_viable_at_r0).",
-    "section_H_sensitivity_condition": "Slope multipliers N(1, 0.15) are applied around tau0 via R_rel = n_draw.(tau_draw - tau0) < ln(cL/cA), where cA = (9.81-6.71) + 6.71*7*CRF(r,7)/u, cL = 9.783*(m/10.5), and +5*g is added for 2031. R_eff = R(tau0) + R_rel places drawn R on the baseline psi scale for Figure 2 and Spearman correlation. All uncertainty intervals are reported strictly as 'sensitivity range' (5th-95th percentiles).",
-    "section_H_variance_share": "Outputs both bivariate squared Spearman rank-correlation shares (normalised across the 9 scalar drivers and grouped across all 57 stochastic inputs) and one-at-a-time (OAT) variance shares across the 6 parameter blocks.",
-    "section_I_2031_split": "2031 costs apply the scs.costs drift split (+0.045/yr on lnL0, -0.029/yr on lnA0 => psi31_drift = +0.2732) and also report exact published psi31 = +0.2730; sigma_bar is invariant to the cA/cL drift split.",
-    "section_J_chain_definitions": "Evaluates the exact spec 5-stage subset Cutting(1,2,5)->Sewing(4,7,11)->QC(10)->Finishing(8)->Packing(6) under both simple arithmetic mean and workforce-weighted mean stage costs, alongside scs.coupling.solve_rmg_stage_chain and solve_rmg_task_chain."
+  {
+   "task_id": 4,
+   "name": "Buttonholing/Bartacking",
+   "stage": "Sewing",
+   "x": 9.1,
+   "y": 2.5,
+   "z": 2.8,
+   "R": -0.498,
+   "m_star": 7.029,
+   "m_star_r4": 7.829,
+   "m_star_2023": 9.56,
+   "m_star_no_premium": 5.374,
+   "p5": 5.03,
+   "p50": 7.595,
+   "p95": 11.614
   },
-  "A": {
-    "tau0": {
-      "x0": 7.908333333333332,
-      "y0": 3.329260838662375,
-      "z0": 3.5761502706332653
-    },
-    "a_dot_tau0": 0.7230022735772716,
-    "b_dot_tau0": 0.8170461854752915,
-    "cA_at_tau0": 9.809999999999999,
-    "cL_at_tau0": 9.782999999999998,
-    "R_tau0": -0.09404391189802004,
-    "R_tau0_using_published_psi26": -0.09414391189801992,
-    "psi26_model_intercept_diff": -0.0968,
-    "psi26_published": -0.0969,
-    "ln_cL_over_cA_ref": -0.0027560881019800805,
-    "R_min": -0.5291500000000002,
-    "R_max": 1.68738
+  {
+   "task_id": 6,
+   "name": "RFID Tagging & Packing",
+   "stage": "Packing",
+   "x": 8.3,
+   "y": 2.8,
+   "z": 2.3,
+   "R": -0.392,
+   "m_star": 7.814,
+   "m_star_r4": 8.703,
+   "m_star_2023": 10.627,
+   "m_star_no_premium": 5.974,
+   "p5": 5.669,
+   "p50": 8.41,
+   "p95": 12.845
   },
-  "B": {
-    "regimes": {
-      "BD 2023 (Medium)": {
-        "psi": -0.4044,
-        "tasks_below": 2,
-        "task_ids_below": [
-          2,
-          4
-        ],
-        "workforce_share_exposed": 0.1,
-        "workers_420_m": 0.42000000000000004,
-        "women_420_m": 0.19131,
-        "women_etigiz_420_m": 0.21452550000000006,
-        "workers_300_m": 0.30000000000000004,
-        "women_300_m": 0.13665,
-        "women_etigiz_300_m": 0.15323250000000005,
-        "female_share_within_exposed_pct": 45.55,
-        "female_share_within_exposed_etigiz_pct": 51.07750000000001,
-        "pct_of_female_workforce_base": 8.492588794630372,
-        "pct_of_female_workforce_etigiz": 10.484834426754471,
-        "regime": "BD 2023 (Medium)"
-      },
-      "BD 2026 (Small)": {
-        "psi": -0.3311,
-        "tasks_below": 3,
-        "task_ids_below": [
-          2,
-          4,
-          6
-        ],
-        "workforce_share_exposed": 0.20500000000000002,
-        "workers_420_m": 0.8610000000000001,
-        "women_420_m": 0.49119,
-        "women_etigiz_420_m": 0.44468340000000006,
-        "workers_300_m": 0.615,
-        "women_300_m": 0.35085,
-        "women_etigiz_300_m": 0.31763100000000005,
-        "female_share_within_exposed_pct": 57.048780487804876,
-        "female_share_within_exposed_etigiz_pct": 51.64731707317073,
-        "pct_of_female_workforce_base": 21.80479164724527,
-        "pct_of_female_workforce_etigiz": 21.73369516130357,
-        "regime": "BD 2026 (Small)"
-      },
-      "BD 2026 (Medium)": {
-        "psi": -0.0969,
-        "tasks_below": 6,
-        "task_ids_below": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "workforce_share_exposed": 0.37,
-        "workers_420_m": 1.554,
-        "women_420_m": 0.62097,
-        "women_etigiz_420_m": 0.5888022,
-        "workers_300_m": 1.1099999999999999,
-        "women_300_m": 0.44355,
-        "women_etigiz_300_m": 0.42057300000000003,
-        "female_share_within_exposed_pct": 39.95945945945946,
-        "female_share_within_exposed_etigiz_pct": 37.88945945945947,
-        "pct_of_female_workforce_base": 27.565955066654237,
-        "pct_of_female_workforce_etigiz": 28.777434743696066,
-        "regime": "BD 2026 (Medium)"
-      },
-      "BD 2026 (Large)": {
-        "psi": 0.1085,
-        "tasks_below": 8,
-        "task_ids_below": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "workforce_share_exposed": 0.5800000000000001,
-        "workers_420_m": 2.4360000000000004,
-        "women_420_m": 1.2333299999999998,
-        "women_etigiz_420_m": 1.0959144000000003,
-        "workers_300_m": 1.7400000000000002,
-        "women_300_m": 0.8809499999999999,
-        "women_etigiz_300_m": 0.7827960000000002,
-        "female_share_within_exposed_pct": 50.62931034482757,
-        "female_share_within_exposed_etigiz_pct": 44.988275862068974,
-        "pct_of_female_workforce_base": 54.74969702619557,
-        "pct_of_female_workforce_etigiz": 53.56230858287695,
-        "regime": "BD 2026 (Large)"
-      },
-      "DC Counterfactual 2026": {
-        "psi": 0.1716,
-        "tasks_below": 8,
-        "task_ids_below": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "workforce_share_exposed": 0.5800000000000001,
-        "workers_420_m": 2.4360000000000004,
-        "women_420_m": 1.2333299999999998,
-        "women_etigiz_420_m": 1.0959144000000003,
-        "workers_300_m": 1.7400000000000002,
-        "women_300_m": 0.8809499999999999,
-        "women_etigiz_300_m": 0.7827960000000002,
-        "female_share_within_exposed_pct": 50.62931034482757,
-        "female_share_within_exposed_etigiz_pct": 44.988275862068974,
-        "pct_of_female_workforce_base": 54.74969702619557,
-        "pct_of_female_workforce_etigiz": 53.56230858287695,
-        "regime": "DC Counterfactual 2026"
-      },
-      "BD 2031 (Medium)": {
-        "psi": 0.273,
-        "tasks_below": 8,
-        "task_ids_below": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "workforce_share_exposed": 0.5800000000000001,
-        "workers_420_m": 2.4360000000000004,
-        "women_420_m": 1.2333299999999998,
-        "women_etigiz_420_m": 1.0959144000000003,
-        "workers_300_m": 1.7400000000000002,
-        "women_300_m": 0.8809499999999999,
-        "women_etigiz_300_m": 0.7827960000000002,
-        "female_share_within_exposed_pct": 50.62931034482757,
-        "female_share_within_exposed_etigiz_pct": 44.988275862068974,
-        "pct_of_female_workforce_base": 54.74969702619557,
-        "pct_of_female_workforce_etigiz": 53.56230858287695,
-        "regime": "BD 2031 (Medium)"
-      }
-    },
-    "aggregate_female_share_tasks_csv": 0.53635,
-    "aggregate_female_share_etigiz": 0.48715600000000003
+  {
+   "task_id": 3,
+   "name": "Computerized Knitting",
+   "stage": "Knitting",
+   "x": 8.6,
+   "y": 3.0,
+   "z": 4.1,
+   "R": -0.187,
+   "m_star": 9.594,
+   "m_star_r4": 10.685,
+   "m_star_2023": 13.048,
+   "m_star_no_premium": 7.335,
+   "p5": 6.677,
+   "p50": 10.338,
+   "p95": 16.352
   },
-  "C": {
-    "models": {
-      "xyz": {
-        "n_obs": 12,
-        "df_model": 3,
-        "df_resid": 8,
-        "k_reg": 4,
-        "k_total_with_sigma2": 5,
-        "rss": 0.5181810570374592,
-        "r2": 0.9316245352221374,
-        "adj_r2": 0.9059837359304389,
-        "aic_sm": 4.346478197447862,
-        "aicc": 16.346478197447862,
-        "aicc_concentrated": -17.708046599464282,
-        "aicc_sm": 10.060763911733575,
-        "terms": {
-          "const": {
-            "coef": -0.4835315504880988,
-            "se": 1.4540831411011979,
-            "t": -0.33253363361459065,
-            "df": 8,
-            "p": 0.7480323340053031
-          },
-          "x": {
-            "coef": 0.15025381136962068,
-            "se": 0.14825479574372663,
-            "t": 1.013483648983265,
-            "df": 8,
-            "p": 0.3404968841966549
-          },
-          "y": {
-            "coef": -0.4696162090397271,
-            "se": 0.07029816151474863,
-            "t": -6.680348374988458,
-            "df": 8,
-            "p": 0.00015583510241029338
-          },
-          "z": {
-            "coef": 0.21721673068077127,
-            "se": 0.09642344452161943,
-            "t": 2.252737721188423,
-            "df": 8,
-            "p": 0.054334680201250506
-          }
-        }
-      },
-      "R": {
-        "n_obs": 12,
-        "df_model": 1,
-        "df_resid": 10,
-        "k_reg": 2,
-        "k_total_with_sigma2": 3,
-        "rss": 1.7049234839060299,
-        "r2": 0.7750304955390519,
-        "adj_r2": 0.7525335450929571,
-        "aic_sm": 14.637887786503985,
-        "aicc": 19.637887786503985,
-        "aicc_concentrated": -14.41663701040816,
-        "aicc_sm": 15.971221119837317,
-        "terms": {
-          "const": {
-            "coef": -0.17708763177873793,
-            "se": 0.12297568001199967,
-            "t": -1.4400215698051693,
-            "df": 10,
-            "p": 0.1804241031502722
-          },
-          "R": {
-            "coef": -1.0472708597055786,
-            "se": 0.17842735997926987,
-            "t": -5.869452195152432,
-            "df": 10,
-            "p": 0.000157412620759946
-          }
-        }
-      },
-      "y": {
-        "n_obs": 12,
-        "df_model": 1,
-        "df_resid": 10,
-        "k_reg": 2,
-        "k_total_with_sigma2": 3,
-        "rss": 0.8504828814142352,
-        "r2": 0.8877763640477689,
-        "adj_r2": 0.8765540004525458,
-        "aic_sm": 6.2922330591964375,
-        "aicc": 11.292233059196437,
-        "aicc_concentrated": -22.762291737715707,
-        "aicc_sm": 7.6255663925297705,
-        "terms": {
-          "const": {
-            "coef": 1.1767061017510563,
-            "se": 0.1916550021941296,
-            "t": 6.1397098342320175,
-            "df": 10,
-            "p": 0.00010979680474620792
-          },
-          "y": {
-            "coef": -0.35751825367171713,
-            "se": 0.040196533238944274,
-            "t": -8.894255918700392,
-            "df": 10,
-            "p": 4.60141910622446e-06
-          }
-        }
-      },
-      "z": {
-        "n_obs": 12,
-        "df_model": 1,
-        "df_resid": 10,
-        "k_reg": 2,
-        "k_total_with_sigma2": 3,
-        "rss": 3.6541701827446786,
-        "r2": 0.5178218477320518,
-        "adj_r2": 0.46960403250525684,
-        "aic_sm": 23.78607337434045,
-        "aicc": 28.78607337434045,
-        "aicc_concentrated": -5.268451422571694,
-        "aicc_sm": 25.119406707673782,
-        "terms": {
-          "const": {
-            "coef": 1.0423010968842763,
-            "se": 0.46061859253741116,
-            "t": 2.2628289734084523,
-            "df": 10,
-            "p": 0.047141437354557836
-          },
-          "z": {
-            "coef": -0.3186992049491426,
-            "se": 0.0972511082663877,
-            "t": -3.2770753015602665,
-            "df": 10,
-            "p": 0.008330033697351897
-          }
-        }
-      },
-      "xz": {
-        "n_obs": 12,
-        "df_model": 2,
-        "df_resid": 9,
-        "k_reg": 3,
-        "k_total_with_sigma2": 4,
-        "rss": 3.408792835446146,
-        "r2": 0.5502000868429486,
-        "adj_r2": 0.450244550585826,
-        "aic_sm": 24.951943656490627,
-        "aicc": 32.66622937077634,
-        "aicc_concentrated": -1.3882954261358016,
-        "aicc_sm": 27.951943656490627,
-        "terms": {
-          "const": {
-            "coef": -1.7386342079658164,
-            "se": 3.4867168367906145,
-            "t": -0.4986450834264364,
-            "df": 9,
-            "p": 0.6299885253719355
-          },
-          "x": {
-            "coef": 0.2858392539310867,
-            "se": 0.35512699425187194,
-            "t": 0.8048930623628029,
-            "df": 9,
-            "p": 0.4416250192155847
-          },
-          "z": {
-            "coef": -0.19997147757003653,
-            "se": 0.17765538784993695,
-            "t": -1.1256144831303945,
-            "df": 9,
-            "p": 0.28944862707820235
-          }
-        }
-      }
-    },
-    "single_index_f_test": {
-      "F": 9.160832189840404,
-      "df_num": 2,
-      "df_denom": 8,
-      "p": 0.008533094572408584,
-      "f_test_linear_check_F": 9.160832189840406,
-      "f_test_linear_check_p": 0.008533094572408566
-    },
-    "vifs_xyz": {
-      "x": 3.281066270017537,
-      "y": 4.015917363336362,
-      "z": 5.545917296158735
-    },
-    "vifs_xz": {
-      "x": 3.219573309210421,
-      "z": 3.2195733092104235
-    },
-    "correlation_matrix": {
-      "q": {
-        "q": 1.0,
-        "x": 0.6977663337891018,
-        "y": -0.9422188514606196,
-        "z": -0.7195983933640011,
-        "R": -0.8803581632148655,
-        "observed_adoption": 0.9843451104914246
-      },
-      "x": {
-        "q": 0.6977663337891018,
-        "x": 1.0,
-        "y": -0.7556892003725318,
-        "z": -0.8303010510245377,
-        "R": -0.8685879904501945,
-        "observed_adoption": 0.6347556503415362
-      },
-      "y": {
-        "q": -0.9422188514606196,
-        "x": -0.7556892003725318,
-        "y": 1.0,
-        "z": 0.8638488796881817,
-        "R": 0.9688082236733685,
-        "observed_adoption": -0.8920364995208319
-      },
-      "z": {
-        "q": -0.7195983933640011,
-        "x": -0.8303010510245377,
-        "y": 0.8638488796881817,
-        "z": 1.0,
-        "R": 0.9503338624268239,
-        "observed_adoption": -0.6199440786202477
-      },
-      "R": {
-        "q": -0.8803581632148655,
-        "x": -0.8685879904501945,
-        "y": 0.9688082236733685,
-        "z": 0.9503338624268239,
-        "R": 1.0,
-        "observed_adoption": -0.8092531747118357
-      },
-      "observed_adoption": {
-        "q": 0.9843451104914246,
-        "x": 0.6347556503415362,
-        "y": -0.8920364995208319,
-        "z": -0.6199440786202477,
-        "R": -0.8092531747118357,
-        "observed_adoption": 1.0
-      }
-    },
-    "loo_skill_coef": {
-      "xyz": {
-        "min": 0.15174046849420203,
-        "max": 0.2868194917061192,
-        "n_positive": 12,
-        "n_total": 12,
-        "values": [
-          0.17429636213741542,
-          0.21657715469767427,
-          0.1672732999730494,
-          0.21027215253980186,
-          0.2681455005848837,
-          0.15174046849420203,
-          0.21881222335293135,
-          0.2868194917061192,
-          0.21944224533596668,
-          0.24334303044267763,
-          0.20619448811222488,
-          0.2527893045054251
-        ]
-      },
-      "xz": {
-        "min": -0.33663606138751206,
-        "max": -0.02901313429414562,
-        "n_positive": 0,
-        "n_total": 12,
-        "values": [
-          -0.02901313429414562,
-          -0.2011472518199171,
-          -0.2611242063845079,
-          -0.20714390301692148,
-          -0.20514765350839587,
-          -0.2871140476022526,
-          -0.19451657131887715,
-          -0.33663606138751206,
-          -0.19970678141523263,
-          -0.2132194069892862,
-          -0.06565613551816907,
-          -0.18838263649728013
-        ]
-      },
-      "z": {
-        "min": -0.36765255128918967,
-        "max": -0.27511837878618334,
-        "n_positive": 0,
-        "n_total": 12,
-        "values": [
-          -0.3192319901816514,
-          -0.3193514106577498,
-          -0.31190620355232473,
-          -0.30341166811720527,
-          -0.3182227761212646,
-          -0.36346428316648444,
-          -0.31836660330151,
-          -0.36765255128918967,
-          -0.31859995142039216,
-          -0.30682313680110335,
-          -0.28357105540281746,
-          -0.27511837878618334
-        ]
-      }
-    },
-    "implied_sigma_from_R": 0.9548628138866883,
-    "implied_psi_from_R": -0.16909439438477541,
-    "loo_rmse_prob": {
-      "R": 0.15881460703981087,
-      "xyz": 0.1189084606410916,
-      "y": 0.11257029130256467,
-      "mean_q": 0.2718927416079393,
-      "mean_prob": 0.2643610728899096
-    }
+  {
+   "task_id": 5,
+   "name": "CNC Fabric Cutting",
+   "stage": "Cutting",
+   "x": 8.4,
+   "y": 3.2,
+   "z": 4.3,
+   "R": -0.1,
+   "m_star": 10.464,
+   "m_star_r4": 11.654,
+   "m_star_2023": 14.231,
+   "m_star_no_premium": 8.0,
+   "p5": 7.261,
+   "p50": 11.269,
+   "p95": 17.91
   },
-  "D": {
-    "n_permutations": 100000,
-    "R_vs_adoption": {
-      "test": "R vs observed_adoption",
-      "spearman_rho": -0.7762237762237763,
-      "spearman_rho_inverse_adoption": 0.7762237762237763,
-      "n_tasks": 12,
-      "asymptotic_p_two_sided": 0.002992863680185982,
-      "perm_draws": 100000,
-      "perm_p_two_sided": 0.004189958100418996,
-      "perm_p_raw": 0.00418
-    },
-    "R_vs_historical_rank": {
-      "test": "R vs historical_rank",
-      "spearman_rho": 0.8531468531468532,
-      "spearman_rho_inverse_adoption": null,
-      "n_tasks": 12,
-      "asymptotic_p_two_sided": 0.0004181179404149967,
-      "perm_draws": 100000,
-      "perm_p_two_sided": 0.0007499925000749992,
-      "perm_p_raw": 0.00074
-    }
+  {
+   "task_id": 1,
+   "name": "CAD Marker Making",
+   "stage": "Cutting",
+   "x": 7.2,
+   "y": 2.2,
+   "z": 4.4,
+   "R": -0.098,
+   "m_star": 10.488,
+   "m_star_r4": 11.681,
+   "m_star_2023": 14.264,
+   "m_star_no_premium": 8.019,
+   "p5": 7.489,
+   "p50": 11.263,
+   "p95": 17.484
   },
-  "E": {
-    "blf_decline_per_line": {
-      "Cutting": 48.35,
-      "Knitting": 44.24,
-      "Finishing": 34.85,
-      "Sewing": 26.57
-    },
-    "blf_management_interviews": {
-      "Knitting": 36.0,
-      "Cutting": 33.0,
-      "Finishing": 24.0,
-      "Sewing": 16.0
-    },
-    "variants": {
-      "{8}": {
-        "stage_R": {
-          "Cutting": -0.2303482608695654,
-          "Knitting": -0.18714000000000025,
-          "Finishing": -0.07944000000000007,
-          "Sewing": 0.5869899999999999
-        },
-        "finishing_task_ids": [
-          8
-        ],
-        "blf_decline_per_line": {
-          "spearman_rho": -1.0,
-          "exact_p_one_sided_negative": 0.041666666666666664,
-          "exact_p_two_sided": 0.08333333333333333,
-          "n_orderings": 24
-        },
-        "blf_management_interviews": {
-          "spearman_rho": -0.7999999999999999,
-          "exact_p_one_sided_negative": 0.16666666666666666,
-          "exact_p_two_sided": 0.3333333333333333,
-          "n_orderings": 24
-        }
-      },
-      "{8,9}": {
-        "stage_R": {
-          "Cutting": -0.2303482608695654,
-          "Knitting": -0.18714000000000025,
-          "Finishing": 0.04110666666666662,
-          "Sewing": 0.5869899999999999
-        },
-        "finishing_task_ids": [
-          8,
-          9
-        ],
-        "blf_decline_per_line": {
-          "spearman_rho": -1.0,
-          "exact_p_one_sided_negative": 0.041666666666666664,
-          "exact_p_two_sided": 0.08333333333333333,
-          "n_orderings": 24
-        },
-        "blf_management_interviews": {
-          "spearman_rho": -0.7999999999999999,
-          "exact_p_one_sided_negative": 0.16666666666666666,
-          "exact_p_two_sided": 0.3333333333333333,
-          "n_orderings": 24
-        }
-      },
-      "{8,6}": {
-        "stage_R": {
-          "Cutting": -0.2303482608695654,
-          "Knitting": -0.18714000000000025,
-          "Finishing": -0.2254553333333335,
-          "Sewing": 0.5869899999999999
-        },
-        "finishing_task_ids": [
-          8,
-          6
-        ],
-        "blf_decline_per_line": {
-          "spearman_rho": -0.7999999999999999,
-          "exact_p_one_sided_negative": 0.16666666666666666,
-          "exact_p_two_sided": 0.3333333333333333,
-          "n_orderings": 24
-        },
-        "blf_management_interviews": {
-          "spearman_rho": -0.39999999999999997,
-          "exact_p_one_sided_negative": 0.375,
-          "exact_p_two_sided": 0.75,
-          "n_orderings": 24
-        }
-      },
-      "{8,6,9}": {
-        "stage_R": {
-          "Cutting": -0.2303482608695654,
-          "Knitting": -0.18714000000000025,
-          "Finishing": -0.1185805263157896,
-          "Sewing": 0.5869899999999999
-        },
-        "finishing_task_ids": [
-          8,
-          6,
-          9
-        ],
-        "blf_decline_per_line": {
-          "spearman_rho": -1.0,
-          "exact_p_one_sided_negative": 0.041666666666666664,
-          "exact_p_two_sided": 0.08333333333333333,
-          "n_orderings": 24
-        },
-        "blf_management_interviews": {
-          "spearman_rho": -0.7999999999999999,
-          "exact_p_one_sided_negative": 0.16666666666666666,
-          "exact_p_two_sided": 0.3333333333333333,
-          "n_orderings": 24
-        }
-      }
-    }
+  {
+   "task_id": 8,
+   "name": "Trimming & Pressing",
+   "stage": "Finishing",
+   "x": 8.0,
+   "y": 4.2,
+   "z": 2.5,
+   "R": -0.079,
+   "m_star": 10.685,
+   "m_star_r4": 11.9,
+   "m_star_2023": 14.532,
+   "m_star_no_premium": 8.169,
+   "p5": 7.516,
+   "p50": 11.508,
+   "p95": 18.064
   },
-  "F": {
-    "r2": 0.9151186249977619,
-    "adj_r2": 0.8832881093719226,
-    "df_resid": 8,
-    "terms": {
-      "const": {
-        "ols_coef": 9.222324827528627,
-        "se": 0.14522771940471255,
-        "t_vs_zero": 63.50251085213536,
-        "p_vs_zero": 4.205253676370592e-12,
-        "b_structural": null,
-        "diff_ols_minus_b": null,
-        "t_vs_b": null,
-        "p_vs_b": null
-      },
-      "x": {
-        "ols_coef": 0.05279862909269628,
-        "se": 0.01480706657555179,
-        "t_vs_zero": 3.565772384644575,
-        "p_vs_zero": 0.00733872663156598,
-        "b_structural": 0.0628,
-        "diff_ols_minus_b": -0.010001370907303714,
-        "t_vs_b": -0.6754457985498056,
-        "p_vs_b": 0.5184356616242739
-      },
-      "y": {
-        "ols_coef": -0.018294776558458903,
-        "se": 0.007021085236845172,
-        "t_vs_zero": -2.6056907075350377,
-        "p_vs_zero": 0.03133943802561257,
-        "b_structural": 0.0305,
-        "diff_ols_minus_b": -0.0487947765584589,
-        "t_vs_b": -6.949748495060882,
-        "p_vs_b": 0.00011844830313941357
-      },
-      "z": {
-        "ols_coef": 0.07303562337302782,
-        "se": 0.00963036882087545,
-        "t_vs_zero": 7.583886425482562,
-        "p_vs_zero": 6.400968657827853e-05,
-        "b_structural": 0.0612,
-        "diff_ols_minus_b": 0.011835623373027827,
-        "t_vs_b": 1.2289896257526625,
-        "p_vs_b": 0.2539969068558589
-      }
-    },
-    "joint_test_slopes_equal_b": {
-      "F": 38.10816463813633,
-      "df_num": 3,
-      "df_denom": 8,
-      "p": 4.3825901403524246e-05
-    }
+  {
+   "task_id": 7,
+   "name": "Pocket Welting/Hemming",
+   "stage": "Sewing",
+   "x": 8.5,
+   "y": 3.9,
+   "z": 4.0,
+   "R": -0.026,
+   "m_star": 11.273,
+   "m_star_r4": 12.555,
+   "m_star_2023": 15.332,
+   "m_star_no_premium": 8.619,
+   "p5": 7.72,
+   "p50": 12.134,
+   "p95": 19.545
   },
-  "G": {
-    "ru_grid": [
-      {
-        "grid": "finance_utilisation",
-        "r": 0.0,
-        "u": 0.75,
-        "m": 10.5,
-        "crf": 0.14285714285714285,
-        "psi": -0.302285722918701,
-        "tasks_below": 3,
-        "task_ids_below": [
-          2,
-          4,
-          6
-        ],
-        "workforce_share_exposed": 0.20500000000000002,
-        "workers_420_m": 0.8610000000000001,
-        "women_420_m": 0.49119,
-        "women_etigiz_420_m": 0.44468340000000006,
-        "workers_300_m": 0.615,
-        "women_300_m": 0.35085,
-        "women_etigiz_300_m": 0.31763100000000005,
-        "female_share_within_exposed_pct": 57.048780487804876,
-        "female_share_within_exposed_etigiz_pct": 51.64731707317073,
-        "pct_of_female_workforce_base": 21.80479164724527,
-        "pct_of_female_workforce_etigiz": 21.73369516130357
-      },
-      {
-        "grid": "finance_utilisation",
-        "r": 0.0,
-        "u": 1.0,
-        "m": 10.5,
-        "crf": 0.14285714285714285,
-        "psi": -0.09689999999999978,
-        "tasks_below": 6,
-        "task_ids_below": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "workforce_share_exposed": 0.37,
-        "workers_420_m": 1.554,
-        "women_420_m": 0.62097,
-        "women_etigiz_420_m": 0.5888022,
-        "workers_300_m": 1.1099999999999999,
-        "women_300_m": 0.44355,
-        "women_etigiz_300_m": 0.42057300000000003,
-        "female_share_within_exposed_pct": 39.95945945945946,
-        "female_share_within_exposed_etigiz_pct": 37.88945945945947,
-        "pct_of_female_workforce_base": 27.565955066654237,
-        "pct_of_female_workforce_etigiz": 28.777434743696066
-      },
-      {
-        "grid": "finance_utilisation",
-        "r": 0.0,
-        "u": 1.25,
-        "m": 10.5,
-        "crf": 0.14285714285714285,
-        "psi": 0.050207920304653056,
-        "tasks_below": 8,
-        "task_ids_below": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "workforce_share_exposed": 0.5800000000000001,
-        "workers_420_m": 2.4360000000000004,
-        "women_420_m": 1.2333299999999998,
-        "women_etigiz_420_m": 1.0959144000000003,
-        "workers_300_m": 1.7400000000000002,
-        "women_300_m": 0.8809499999999999,
-        "women_etigiz_300_m": 0.7827960000000002,
-        "female_share_within_exposed_pct": 50.62931034482757,
-        "female_share_within_exposed_etigiz_pct": 44.988275862068974,
-        "pct_of_female_workforce_base": 54.74969702619557,
-        "pct_of_female_workforce_etigiz": 53.56230858287695
-      },
-      {
-        "grid": "finance_utilisation",
-        "r": 0.0,
-        "u": 1.5,
-        "m": 10.5,
-        "crf": 0.14285714285714285,
-        "psi": 0.16186896839243092,
-        "tasks_below": 8,
-        "task_ids_below": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "workforce_share_exposed": 0.5800000000000001,
-        "workers_420_m": 2.4360000000000004,
-        "women_420_m": 1.2333299999999998,
-        "women_etigiz_420_m": 1.0959144000000003,
-        "workers_300_m": 1.7400000000000002,
-        "women_300_m": 0.8809499999999999,
-        "women_etigiz_300_m": 0.7827960000000002,
-        "female_share_within_exposed_pct": 50.62931034482757,
-        "female_share_within_exposed_etigiz_pct": 44.988275862068974,
-        "pct_of_female_workforce_base": 54.74969702619557,
-        "pct_of_female_workforce_etigiz": 53.56230858287695
-      },
-      {
-        "grid": "finance_utilisation",
-        "r": 0.04,
-        "u": 0.75,
-        "m": 10.5,
-        "crf": 0.16660961203950408,
-        "psi": -0.418717884309134,
-        "tasks_below": 2,
-        "task_ids_below": [
-          2,
-          4
-        ],
-        "workforce_share_exposed": 0.1,
-        "workers_420_m": 0.42000000000000004,
-        "women_420_m": 0.19131,
-        "women_etigiz_420_m": 0.21452550000000006,
-        "workers_300_m": 0.30000000000000004,
-        "women_300_m": 0.13665,
-        "women_etigiz_300_m": 0.15323250000000005,
-        "female_share_within_exposed_pct": 45.55,
-        "female_share_within_exposed_etigiz_pct": 51.07750000000001,
-        "pct_of_female_workforce_base": 8.492588794630372,
-        "pct_of_female_workforce_etigiz": 10.484834426754471
-      },
-      {
-        "grid": "finance_utilisation",
-        "r": 0.04,
-        "u": 1.0,
-        "m": 10.5,
-        "crf": 0.16660961203950408,
-        "psi": -0.20461128048927457,
-        "tasks_below": 3,
-        "task_ids_below": [
-          2,
-          4,
-          6
-        ],
-        "workforce_share_exposed": 0.20500000000000002,
-        "workers_420_m": 0.8610000000000001,
-        "women_420_m": 0.49119,
-        "women_etigiz_420_m": 0.44468340000000006,
-        "workers_300_m": 0.615,
-        "women_300_m": 0.35085,
-        "women_etigiz_300_m": 0.31763100000000005,
-        "female_share_within_exposed_pct": 57.048780487804876,
-        "female_share_within_exposed_etigiz_pct": 51.64731707317073,
-        "pct_of_female_workforce_base": 21.80479164724527,
-        "pct_of_female_workforce_etigiz": 21.73369516130357
-      },
-      {
-        "grid": "finance_utilisation",
-        "r": 0.04,
-        "u": 1.25,
-        "m": 10.5,
-        "crf": 0.16660961203950408,
-        "psi": -0.04999886812991427,
-        "tasks_below": 7,
-        "task_ids_below": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          8
-        ],
-        "workforce_share_exposed": 0.49,
-        "workers_420_m": 2.058,
-        "women_420_m": 0.9838500000000001,
-        "women_etigiz_420_m": 0.8518398000000001,
-        "workers_300_m": 1.47,
-        "women_300_m": 0.70275,
-        "women_etigiz_300_m": 0.608457,
-        "female_share_within_exposed_pct": 47.80612244897959,
-        "female_share_within_exposed_etigiz_pct": 41.39163265306123,
-        "pct_of_female_workforce_base": 43.67483919082689,
-        "pct_of_female_workforce_etigiz": 41.633275583180755
-      },
-      {
-        "grid": "finance_utilisation",
-        "r": 0.04,
-        "u": 1.5,
-        "m": 10.5,
-        "crf": 0.16660961203950408,
-        "psi": 0.06818835845422168,
-        "tasks_below": 8,
-        "task_ids_below": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "workforce_share_exposed": 0.5800000000000001,
-        "workers_420_m": 2.4360000000000004,
-        "women_420_m": 1.2333299999999998,
-        "women_etigiz_420_m": 1.0959144000000003,
-        "workers_300_m": 1.7400000000000002,
-        "women_300_m": 0.8809499999999999,
-        "women_etigiz_300_m": 0.7827960000000002,
-        "female_share_within_exposed_pct": 50.62931034482757,
-        "female_share_within_exposed_etigiz_pct": 44.988275862068974,
-        "pct_of_female_workforce_base": 54.74969702619557,
-        "pct_of_female_workforce_etigiz": 53.56230858287695
-      },
-      {
-        "grid": "finance_utilisation",
-        "r": 0.08,
-        "u": 0.75,
-        "m": 10.5,
-        "crf": 0.19207240142841042,
-        "psi": -0.5301015249923055,
-        "tasks_below": 0,
-        "task_ids_below": [],
-        "workforce_share_exposed": 0.0,
-        "workers_420_m": 0.0,
-        "women_420_m": 0.0,
-        "women_etigiz_420_m": 0.0,
-        "workers_300_m": 0.0,
-        "women_300_m": 0.0,
-        "women_etigiz_300_m": 0.0,
-        "female_share_within_exposed_pct": 0.0,
-        "female_share_within_exposed_etigiz_pct": 0.0,
-        "pct_of_female_workforce_base": 0.0,
-        "pct_of_female_workforce_etigiz": 0.0
-      },
-      {
-        "grid": "finance_utilisation",
-        "r": 0.08,
-        "u": 1.0,
-        "m": 10.5,
-        "crf": 0.19207240142841042,
-        "psi": -0.3084900687843,
-        "tasks_below": 3,
-        "task_ids_below": [
-          2,
-          4,
-          6
-        ],
-        "workforce_share_exposed": 0.20500000000000002,
-        "workers_420_m": 0.8610000000000001,
-        "women_420_m": 0.49119,
-        "women_etigiz_420_m": 0.44468340000000006,
-        "workers_300_m": 0.615,
-        "women_300_m": 0.35085,
-        "women_etigiz_300_m": 0.31763100000000005,
-        "female_share_within_exposed_pct": 57.048780487804876,
-        "female_share_within_exposed_etigiz_pct": 51.64731707317073,
-        "pct_of_female_workforce_base": 21.80479164724527,
-        "pct_of_female_workforce_etigiz": 21.73369516130357
-      },
-      {
-        "grid": "finance_utilisation",
-        "r": 0.08,
-        "u": 1.25,
-        "m": 10.5,
-        "crf": 0.19207240142841042,
-        "psi": -0.14732104133010776,
-        "tasks_below": 4,
-        "task_ids_below": [
-          2,
-          3,
-          4,
-          6
-        ],
-        "workforce_share_exposed": 0.29,
-        "workers_420_m": 1.218,
-        "women_420_m": 0.56973,
-        "women_etigiz_420_m": 0.501375,
-        "workers_300_m": 0.8699999999999999,
-        "women_300_m": 0.40695,
-        "women_etigiz_300_m": 0.358125,
-        "female_share_within_exposed_pct": 46.775862068965516,
-        "female_share_within_exposed_etigiz_pct": 41.16379310344828,
-        "pct_of_female_workforce_base": 25.291320965787264,
-        "pct_of_female_workforce_etigiz": 24.50447084712084
-      },
-      {
-        "grid": "finance_utilisation",
-        "r": 0.08,
-        "u": 1.5,
-        "m": 10.5,
-        "crf": 0.19207240142841042,
-        "psi": -0.023356283435272032,
-        "tasks_below": 8,
-        "task_ids_below": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "workforce_share_exposed": 0.5800000000000001,
-        "workers_420_m": 2.4360000000000004,
-        "women_420_m": 1.2333299999999998,
-        "women_etigiz_420_m": 1.0959144000000003,
-        "workers_300_m": 1.7400000000000002,
-        "women_300_m": 0.8809499999999999,
-        "women_etigiz_300_m": 0.7827960000000002,
-        "female_share_within_exposed_pct": 50.62931034482757,
-        "female_share_within_exposed_etigiz_pct": 44.988275862068974,
-        "pct_of_female_workforce_base": 54.74969702619557,
-        "pct_of_female_workforce_etigiz": 53.56230858287695
-      },
-      {
-        "grid": "finance_utilisation",
-        "r": 0.12,
-        "u": 0.75,
-        "m": 10.5,
-        "crf": 0.2191177359013907,
-        "psi": -0.6362217438714004,
-        "tasks_below": 0,
-        "task_ids_below": [],
-        "workforce_share_exposed": 0.0,
-        "workers_420_m": 0.0,
-        "women_420_m": 0.0,
-        "women_etigiz_420_m": 0.0,
-        "workers_300_m": 0.0,
-        "women_300_m": 0.0,
-        "women_etigiz_300_m": 0.0,
-        "female_share_within_exposed_pct": 0.0,
-        "female_share_within_exposed_etigiz_pct": 0.0,
-        "pct_of_female_workforce_base": 0.0,
-        "pct_of_female_workforce_etigiz": 0.0
-      },
-      {
-        "grid": "finance_utilisation",
-        "r": 0.12,
-        "u": 1.0,
-        "m": 10.5,
-        "crf": 0.2191177359013907,
-        "psi": -0.40815225743603273,
-        "tasks_below": 2,
-        "task_ids_below": [
-          2,
-          4
-        ],
-        "workforce_share_exposed": 0.1,
-        "workers_420_m": 0.42000000000000004,
-        "women_420_m": 0.19131,
-        "women_etigiz_420_m": 0.21452550000000006,
-        "workers_300_m": 0.30000000000000004,
-        "women_300_m": 0.13665,
-        "women_etigiz_300_m": 0.15323250000000005,
-        "female_share_within_exposed_pct": 45.55,
-        "female_share_within_exposed_etigiz_pct": 51.07750000000001,
-        "pct_of_female_workforce_base": 8.492588794630372,
-        "pct_of_female_workforce_etigiz": 10.484834426754471
-      },
-      {
-        "grid": "finance_utilisation",
-        "r": 0.12,
-        "u": 1.25,
-        "m": 10.5,
-        "crf": 0.2191177359013907,
-        "psi": -0.24126667194139317,
-        "tasks_below": 3,
-        "task_ids_below": [
-          2,
-          4,
-          6
-        ],
-        "workforce_share_exposed": 0.20500000000000002,
-        "workers_420_m": 0.8610000000000001,
-        "women_420_m": 0.49119,
-        "women_etigiz_420_m": 0.44468340000000006,
-        "workers_300_m": 0.615,
-        "women_300_m": 0.35085,
-        "women_etigiz_300_m": 0.31763100000000005,
-        "female_share_within_exposed_pct": 57.048780487804876,
-        "female_share_within_exposed_etigiz_pct": 51.64731707317073,
-        "pct_of_female_workforce_base": 21.80479164724527,
-        "pct_of_female_workforce_etigiz": 21.73369516130357
-      },
-      {
-        "grid": "finance_utilisation",
-        "r": 0.12,
-        "u": 1.5,
-        "m": 10.5,
-        "crf": 0.2191177359013907,
-        "psi": -0.11220598454699335,
-        "tasks_below": 4,
-        "task_ids_below": [
-          2,
-          3,
-          4,
-          6
-        ],
-        "workforce_share_exposed": 0.29,
-        "workers_420_m": 1.218,
-        "women_420_m": 0.56973,
-        "women_etigiz_420_m": 0.501375,
-        "workers_300_m": 0.8699999999999999,
-        "women_300_m": 0.40695,
-        "women_etigiz_300_m": 0.358125,
-        "female_share_within_exposed_pct": 46.775862068965516,
-        "female_share_within_exposed_etigiz_pct": 41.16379310344828,
-        "pct_of_female_workforce_base": 25.291320965787264,
-        "pct_of_female_workforce_etigiz": 24.50447084712084
-      }
-    ],
-    "m_grid": [
-      {
-        "grid": "station_size",
-        "r": 0.0,
-        "u": 1.0,
-        "m": 7.0,
-        "crf": 0.14285714285714285,
-        "psi": -0.5023651081081645,
-        "tasks_below": 1,
-        "task_ids_below": [
-          2
-        ],
-        "workforce_share_exposed": 0.035,
-        "workers_420_m": 0.14700000000000002,
-        "women_420_m": 0.022050000000000004,
-        "women_etigiz_420_m": 0.0382494,
-        "workers_300_m": 0.10500000000000001,
-        "women_300_m": 0.01575,
-        "women_etigiz_300_m": 0.027321,
-        "female_share_within_exposed_pct": 15.0,
-        "female_share_within_exposed_etigiz_pct": 26.02,
-        "pct_of_female_workforce_base": 0.9788384450452131,
-        "pct_of_female_workforce_etigiz": 1.8694217047516606
-      },
-      {
-        "grid": "station_size",
-        "r": 0.0,
-        "u": 1.0,
-        "m": 8.0,
-        "crf": 0.14285714285714285,
-        "psi": -0.3688337154836418,
-        "tasks_below": 3,
-        "task_ids_below": [
-          2,
-          4,
-          6
-        ],
-        "workforce_share_exposed": 0.20500000000000002,
-        "workers_420_m": 0.8610000000000001,
-        "women_420_m": 0.49119,
-        "women_etigiz_420_m": 0.44468340000000006,
-        "workers_300_m": 0.615,
-        "women_300_m": 0.35085,
-        "women_etigiz_300_m": 0.31763100000000005,
-        "female_share_within_exposed_pct": 57.048780487804876,
-        "female_share_within_exposed_etigiz_pct": 51.64731707317073,
-        "pct_of_female_workforce_base": 21.80479164724527,
-        "pct_of_female_workforce_etigiz": 21.73369516130357
-      },
-      {
-        "grid": "station_size",
-        "r": 0.0,
-        "u": 1.0,
-        "m": 9.0,
-        "crf": 0.14285714285714285,
-        "psi": -0.25105067982725837,
-        "tasks_below": 3,
-        "task_ids_below": [
-          2,
-          4,
-          6
-        ],
-        "workforce_share_exposed": 0.20500000000000002,
-        "workers_420_m": 0.8610000000000001,
-        "women_420_m": 0.49119,
-        "women_etigiz_420_m": 0.44468340000000006,
-        "workers_300_m": 0.615,
-        "women_300_m": 0.35085,
-        "women_etigiz_300_m": 0.31763100000000005,
-        "female_share_within_exposed_pct": 57.048780487804876,
-        "female_share_within_exposed_etigiz_pct": 51.64731707317073,
-        "pct_of_female_workforce_base": 21.80479164724527,
-        "pct_of_female_workforce_etigiz": 21.73369516130357
-      },
-      {
-        "grid": "station_size",
-        "r": 0.0,
-        "u": 1.0,
-        "m": 10.5,
-        "crf": 0.14285714285714285,
-        "psi": -0.0969,
-        "tasks_below": 6,
-        "task_ids_below": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "workforce_share_exposed": 0.37,
-        "workers_420_m": 1.554,
-        "women_420_m": 0.62097,
-        "women_etigiz_420_m": 0.5888022,
-        "workers_300_m": 1.1099999999999999,
-        "women_300_m": 0.44355,
-        "women_etigiz_300_m": 0.42057300000000003,
-        "female_share_within_exposed_pct": 39.95945945945946,
-        "female_share_within_exposed_etigiz_pct": 37.88945945945947,
-        "pct_of_female_workforce_base": 27.565955066654237,
-        "pct_of_female_workforce_etigiz": 28.777434743696066
-      },
-      {
-        "grid": "station_size",
-        "r": 0.0,
-        "u": 1.0,
-        "m": 12.0,
-        "crf": 0.14285714285714285,
-        "psi": 0.03663139262452257,
-        "tasks_below": 8,
-        "task_ids_below": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "workforce_share_exposed": 0.5800000000000001,
-        "workers_420_m": 2.4360000000000004,
-        "women_420_m": 1.2333299999999998,
-        "women_etigiz_420_m": 1.0959144000000003,
-        "workers_300_m": 1.7400000000000002,
-        "women_300_m": 0.8809499999999999,
-        "women_etigiz_300_m": 0.7827960000000002,
-        "female_share_within_exposed_pct": 50.62931034482757,
-        "female_share_within_exposed_etigiz_pct": 44.988275862068974,
-        "pct_of_female_workforce_base": 54.74969702619557,
-        "pct_of_female_workforce_etigiz": 53.56230858287695
-      }
-    ],
-    "breakeven_r_u1": [
-      {
-        "task_id": 1,
-        "name": "CAD Marker Making",
-        "R_i": -0.09799999999999998,
-        "psi_2026": -0.0969,
-        "breakeven_r_u1": 0.0004021087295986736,
-        "breakeven_r_pct": 0.04021087295986736,
-        "status": "viable_at_r0"
-      },
-      {
-        "task_id": 2,
-        "name": "Auto Fabric Spreading",
-        "R_i": -0.5291500000000002,
-        "psi_2026": -0.0969,
-        "breakeven_r_u1": 0.17114228154901007,
-        "breakeven_r_pct": 17.114228154901006,
-        "status": "viable_at_r0"
-      },
-      {
-        "task_id": 3,
-        "name": "Computerized Knitting",
-        "R_i": -0.18714000000000025,
-        "psi_2026": -0.0969,
-        "breakeven_r_u1": 0.033419035046526345,
-        "breakeven_r_pct": 3.3419035046526346,
-        "status": "viable_at_r0"
-      },
-      {
-        "task_id": 4,
-        "name": "Buttonholing/Bartacking",
-        "R_i": -0.4981700000000001,
-        "psi_2026": -0.0969,
-        "breakeven_r_u1": 0.1577504507947977,
-        "breakeven_r_pct": 15.775045079479769,
-        "status": "viable_at_r0"
-      },
-      {
-        "task_id": 5,
-        "name": "CNC Fabric Cutting",
-        "R_i": -0.10036000000000023,
-        "psi_2026": -0.0969,
-        "breakeven_r_u1": 0.0012652179900190356,
-        "breakeven_r_pct": 0.12652179900190355,
-        "status": "viable_at_r0"
-      },
-      {
-        "task_id": 6,
-        "name": "RFID Tagging & Packing",
-        "R_i": -0.3923300000000003,
-        "psi_2026": -0.0969,
-        "breakeven_r_u1": 0.11353098012128038,
-        "breakeven_r_pct": 11.353098012128038,
-        "status": "viable_at_r0"
-      },
-      {
-        "task_id": 7,
-        "name": "Pocket Welting/Hemming",
-        "R_i": -0.02583000000000013,
-        "psi_2026": -0.0969,
-        "breakeven_r_u1": null,
-        "breakeven_r_pct": null,
-        "status": "not_viable_at_r0"
-      },
-      {
-        "task_id": 8,
-        "name": "Trimming & Pressing",
-        "R_i": -0.07944000000000007,
-        "psi_2026": -0.0969,
-        "breakeven_r_u1": null,
-        "breakeven_r_pct": null,
-        "status": "not_viable_at_r0"
-      },
-      {
-        "task_id": 9,
-        "name": "Laser Denim Washing",
-        "R_i": 0.2822,
-        "psi_2026": -0.0969,
-        "breakeven_r_u1": null,
-        "breakeven_r_pct": null,
-        "status": "not_viable_at_r0"
-      },
-      {
-        "task_id": 10,
-        "name": "AI Vision Quality Check",
-        "R_i": 0.79006,
-        "psi_2026": -0.0969,
-        "breakeven_r_u1": null,
-        "breakeven_r_pct": null,
-        "status": "not_viable_at_r0"
-      },
-      {
-        "task_id": 11,
-        "name": "Multi-Panel 3D Sewing",
-        "R_i": 1.1855099999999998,
-        "psi_2026": -0.0969,
-        "breakeven_r_u1": null,
-        "breakeven_r_pct": null,
-        "status": "not_viable_at_r0"
-      },
-      {
-        "task_id": 12,
-        "name": "Custom Draping & Repair",
-        "R_i": 1.68738,
-        "psi_2026": -0.0969,
-        "breakeven_r_u1": null,
-        "breakeven_r_pct": null,
-        "status": "not_viable_at_r0"
-      }
-    ]
+  {
+   "task_id": 9,
+   "name": "Laser Denim Washing",
+   "stage": "Washing",
+   "x": 7.6,
+   "y": 4.4,
+   "z": 4.8,
+   "R": 0.282,
+   "m_star": 15.34,
+   "m_star_r4": 17.085,
+   "m_star_2023": 20.863,
+   "m_star_no_premium": 11.728,
+   "p5": 10.35,
+   "p50": 16.522,
+   "p95": 27.15
   },
-  "H": {
-    "n_draws": 20000,
-    "seed": 20261223,
-    "sensitivity_range_2026": {
-      "tasks": {
-        "p5": 1.0,
-        "p50": 4.0,
-        "p95": 8.0,
-        "mean": 4.53935,
-        "sd": 2.138031837112541
-      },
-      "workers_420_m": {
-        "p5": 0.21125020805111666,
-        "p50": 1.267334144385719,
-        "p95": 2.518629439909911,
-        "mean": 1.3283273706060292,
-        "sd": 0.7081185698625908
-      },
-      "women_420_m": {
-        "p5": 0.08390535256573652,
-        "p50": 0.6114351314951127,
-        "p95": 1.2950626281042166,
-        "mean": 0.6693079072167687,
-        "sd": 0.36682089216213554
-      },
-      "women_etigiz_420_m": {
-        "p5": 0.09383438334975573,
-        "p50": 0.5578367686687504,
-        "p95": 1.1415713578544548,
-        "mean": 0.6002405356555579,
-        "sd": 0.31344792169977237
-      },
-      "workers_300_m": {
-        "p5": 0.1508930057507976,
-        "p50": 0.9052386745612279,
-        "p95": 1.7990210285070791,
-        "mean": 0.9488052647185923,
-        "sd": 0.5057989784732791
-      },
-      "women_300_m": {
-        "p5": 0.05993239468981179,
-        "p50": 0.43673937963936627,
-        "p95": 0.9250447343601547,
-        "mean": 0.47807707658340626,
-        "sd": 0.262014922972954
-      },
-      "women_etigiz_300_m": {
-        "p5": 0.0670245595355398,
-        "p50": 0.3984548347633932,
-        "p95": 0.8154081127531819,
-        "mean": 0.42874323975396994,
-        "sd": 0.22389137264269454
-      }
-    },
-    "sensitivity_range_2031": {
-      "tasks": {
-        "p5": 5.0,
-        "p50": 8.0,
-        "p95": 9.0,
-        "mean": 7.7594,
-        "sd": 1.4560280357472668
-      },
-      "workers_420_m": {
-        "p5": 1.2652891987299564,
-        "p50": 2.4486627318119005,
-        "p95": 2.925137192363372,
-        "mean": 2.332741594812634,
-        "sd": 0.4967635935758337
-      },
-      "women_420_m": {
-        "p5": 0.5714206001791866,
-        "p50": 1.212968718423872,
-        "p95": 1.4684912993006722,
-        "mean": 1.152923596696771,
-        "sd": 0.2598051451252694
-      },
-      "women_etigiz_420_m": {
-        "p5": 0.5278623465161234,
-        "p50": 1.0727110647101514,
-        "p95": 1.2874291864350522,
-        "mean": 1.0197133657206336,
-        "sd": 0.2214913942324441
-      },
-      "workers_300_m": {
-        "p5": 0.9037779990928259,
-        "p50": 1.7490448084370716,
-        "p95": 2.0893837088309803,
-        "mean": 1.6662439962947384,
-        "sd": 0.35483113826845264
-      },
-      "women_300_m": {
-        "p5": 0.40815757155656185,
-        "p50": 0.8664062274456228,
-        "p95": 1.0489223566433372,
-        "mean": 0.8235168547834079,
-        "sd": 0.18557510366090674
-      },
-      "women_etigiz_300_m": {
-        "p5": 0.3770445332258024,
-        "p50": 0.7662221890786797,
-        "p95": 0.9195922760250373,
-        "mean": 0.7283666898004524,
-        "sd": 0.15820813873746006
-      }
-    },
-    "psi_draw_2026_sensitivity_range": {
-      "p5": -0.47736299418703826,
-      "p50": -0.17615141144460128,
-      "p95": 0.10285533656194656,
-      "mean": -0.1799431841731498,
-      "sd": 0.1755342462877556
-    },
-    "psi_draw_2031_sensitivity_range": {
-      "p5": -0.14183764602566656,
-      "p50": 0.1957374639127668,
-      "p95": 0.5264765708737855,
-      "mean": 0.1949965885257795,
-      "sd": 0.20272302917952081
-    },
-    "spearman_drawn_R_vs_baseline_R_sensitivity_range": {
-      "p5": 0.8601398601398601,
-      "p50": 0.9440559440559441,
-      "p95": 0.986013986013986,
-      "mean": 0.9347643356643355,
-      "sd": 0.03902725319303572
-    },
-    "per_task_sensitivity": [
-      {
-        "task_id": 1,
-        "name": "CAD Marker Making",
-        "R_base": -0.09799999999999998,
-        "R_eff_p5": -0.32625099574399385,
-        "R_eff_p50": -0.09499323345049952,
-        "R_eff_p95": 0.1272990206241994,
-        "prob_below_2026": 0.3643,
-        "prob_below_2031": 0.8806
-      },
-      {
-        "task_id": 2,
-        "name": "Auto Fabric Spreading",
-        "R_base": -0.5291500000000002,
-        "R_eff_p5": -0.7584107350031768,
-        "R_eff_p50": -0.5259864194166293,
-        "R_eff_p95": -0.313650897665403,
-        "prob_below_2026": 0.94175,
-        "prob_below_2031": 0.9987
-      },
-      {
-        "task_id": 3,
-        "name": "Computerized Knitting",
-        "R_base": -0.18714000000000025,
-        "R_eff_p5": -0.4066785862342204,
-        "R_eff_p50": -0.187281246614462,
-        "R_eff_p95": 0.028734179454079314,
-        "prob_below_2026": 0.5153,
-        "prob_below_2031": 0.942
-      },
-      {
-        "task_id": 4,
-        "name": "Buttonholing/Bartacking",
-        "R_base": -0.4981700000000001,
-        "R_eff_p5": -0.7203407929921197,
-        "R_eff_p50": -0.4937230934978511,
-        "R_eff_p95": -0.2813695800848428,
-        "prob_below_2026": 0.9224,
-        "prob_below_2031": 0.9982
-      },
-      {
-        "task_id": 5,
-        "name": "CNC Fabric Cutting",
-        "R_base": -0.10036000000000023,
-        "R_eff_p5": -0.3155505065807564,
-        "R_eff_p50": -0.10211754814156435,
-        "R_eff_p95": 0.11441549092353352,
-        "prob_below_2026": 0.36715,
-        "prob_below_2031": 0.88505
-      },
-      {
-        "task_id": 6,
-        "name": "RFID Tagging & Packing",
-        "R_base": -0.3923300000000003,
-        "R_eff_p5": -0.6183930186906333,
-        "R_eff_p50": -0.388450039951879,
-        "R_eff_p95": -0.17733392084655736,
-        "prob_below_2026": 0.82895,
-        "prob_below_2031": 0.99255
-      },
-      {
-        "task_id": 7,
-        "name": "Pocket Welting/Hemming",
-        "R_base": -0.02583000000000013,
-        "R_eff_p5": -0.2375081037410201,
-        "R_eff_p50": -0.0286935982732143,
-        "R_eff_p95": 0.192179204496295,
-        "prob_below_2026": 0.25145,
-        "prob_below_2031": 0.82075
-      },
-      {
-        "task_id": 8,
-        "name": "Trimming & Pressing",
-        "R_base": -0.07944000000000007,
-        "R_eff_p5": -0.3020806450395358,
-        "R_eff_p50": -0.08140359698734066,
-        "R_eff_p95": 0.14127941779401376,
-        "prob_below_2026": 0.3337,
-        "prob_below_2031": 0.86705
-      },
-      {
-        "task_id": 9,
-        "name": "Laser Denim Washing",
-        "R_base": 0.2822,
-        "R_eff_p5": 0.0630043111850538,
-        "R_eff_p50": 0.27864932487105537,
-        "R_eff_p95": 0.5148328302914965,
-        "prob_below_2026": 0.01435,
-        "prob_below_2031": 0.36485
-      },
-      {
-        "task_id": 10,
-        "name": "AI Vision Quality Check",
-        "R_base": 0.79006,
-        "R_eff_p5": 0.5187254280912984,
-        "R_eff_p50": 0.7805343605787035,
-        "R_eff_p95": 1.078625133226786,
-        "prob_below_2026": 0.0,
-        "prob_below_2031": 0.0095
-      },
-      {
-        "task_id": 11,
-        "name": "Multi-Panel 3D Sewing",
-        "R_base": 1.1855099999999998,
-        "R_eff_p5": 0.8376122286613953,
-        "R_eff_p50": 1.1804954770876344,
-        "R_eff_p95": 1.5560437783953507,
-        "prob_below_2026": 0.0,
-        "prob_below_2031": 0.00015
-      },
-      {
-        "task_id": 12,
-        "name": "Custom Draping & Repair",
-        "R_base": 1.68738,
-        "R_eff_p5": 1.2838374039981164,
-        "R_eff_p50": 1.679288720394539,
-        "R_eff_p95": 2.111082999351147,
-        "prob_below_2026": 0.0,
-        "prob_below_2031": 0.0
-      }
-    ],
-    "variance_share_workers_2026": {
-      "rank_corr_sq_normalised_9_scalars": {
-        "r": 0.17356930211280364,
-        "u": 0.4219073267909407,
-        "m": 0.4032061150073068,
-        "a_x": 0.000829765621458605,
-        "a_y": 1.1278780712001579e-05,
-        "a_z": 0.0003487535088550144,
-        "b_x": 9.905576230853453e-05,
-        "b_y": 8.378488192106578e-06,
-        "b_z": 2.0023927422671813e-05
-      },
-      "rank_corr_sq_raw_9_scalars": {
-        "r": 0.12745088149562725,
-        "u": 0.3098039806256872,
-        "m": 0.29607179470428785,
-        "a_x": 0.0006092918425225668,
-        "a_y": 8.281939988479338e-06,
-        "a_z": 0.00025608757762577756,
-        "b_x": 7.273604300856821e-05,
-        "b_y": 6.152272854048171e-06,
-        "b_z": 1.470344795973993e-05
-      },
-      "rank_corr_sq_normalised_grouped_all57": {
-        "r": 0.1527630347999337,
-        "u": 0.37133204351437604,
-        "m": 0.3548726014832759,
-        "slopes_6": 0.0011593526925962484,
-        "coordinates_36": 0.07117239730252205,
-        "workforce_shares_12": 0.04870057020729607
-      },
-      "oat_variance_share_grouped": {
-        "r": 0.029907829092244556,
-        "u": 0.3664031739893263,
-        "m": 0.4096505872276654,
-        "slopes_6": 0.027794350792557567,
-        "coordinates_36": 0.12704105542633154,
-        "workforce_shares_12": 0.03920300347187473
-      },
-      "oat_variance_raw": {
-        "r": 0.031090209253110016,
-        "u": 0.38088860663196017,
-        "m": 0.42584576895519766,
-        "slopes_6": 0.028893176416440014,
-        "coordinates_36": 0.13206351369597755,
-        "workforce_shares_12": 0.040752860313991834
-      }
-    }
+  {
+   "task_id": 10,
+   "name": "AI Vision Quality Check",
+   "stage": "QC",
+   "x": 7.0,
+   "y": 6.4,
+   "z": 5.4,
+   "R": 0.79,
+   "m_star": 25.491,
+   "m_star_r4": 28.39,
+   "m_star_2023": 34.668,
+   "m_star_no_premium": 19.489,
+   "p5": 16.096,
+   "p50": 27.394,
+   "p95": 47.798
   },
-  "I": {
-    "y2026": {
-      "regime": "2026_medium",
-      "sum_cA": 242.62581107129247,
-      "sum_cL": 128.02349312929354,
-      "full_automation_minus_labour": 114.60231794199893,
-      "full_automation_pct_above_labour": 89.5166310032329,
-      "deterministic_opt_cost": 118.16065310325519,
-      "optimum_saving_vs_labour": 9.862840026038356,
-      "optimum_saving_pct_of_labour": 7.703929790509365,
-      "sigma_bar_S_equals_zero": 0.78465346305118,
-      "sigma_implied_by_C": 0.9548628138866883,
-      "S_at_sigma_C": -3.8659886236766665,
-      "S_at_sigma_C_pct_of_labour": -3.019749367229283,
-      "S_limit_sigma_infinity": -57.30115897099947
-    },
-    "y2031_psi31_drift": {
-      "regime": "2031_medium_drift_split",
-      "sum_cA": 209.87673546074296,
-      "sum_cL": 160.32672865204742,
-      "full_automation_minus_labour": 49.55000680869554,
-      "full_automation_pct_above_labour": 30.90564326066462,
-      "deterministic_opt_cost": 122.03408553797107,
-      "optimum_saving_vs_labour": 38.292643114076355,
-      "optimum_saving_pct_of_labour": 23.88412926280171,
-      "sigma_bar_S_equals_zero": 1.8740913611211565,
-      "sigma_implied_by_C": 0.9548628138866883,
-      "S_at_sigma_C": 16.645894504861488,
-      "S_at_sigma_C_pct_of_labour": 10.382482474888889,
-      "S_limit_sigma_infinity": -24.77500340434777
-    },
-    "y2031_psi31_exact": {
-      "regime": "2031_medium_exact_psi31",
-      "sum_cA": 209.87673546074296,
-      "sum_cL": 160.2946665126378,
-      "full_automation_minus_labour": 49.58206894810516,
-      "full_automation_pct_above_labour": 30.931827007604184,
-      "deterministic_opt_cost": 122.02179662458497,
-      "optimum_saving_vs_labour": 38.27286988805284,
-      "optimum_saving_pct_of_labour": 23.876571018060268,
-      "sigma_bar_S_equals_zero": 1.8728149674471366,
-      "sigma_implied_by_C": 0.9548628138866883,
-      "S_at_sigma_C": 16.629965922240462,
-      "S_at_sigma_C_pct_of_labour": 10.374622115658065,
-      "S_limit_sigma_infinity": -24.79103447405258
-    }
+  {
+   "task_id": 11,
+   "name": "Multi-Panel 3D Sewing",
+   "stage": "Sewing",
+   "x": 7.5,
+   "y": 8.1,
+   "z": 6.8,
+   "R": 1.186,
+   "m_star": 37.856,
+   "m_star_r4": 42.161,
+   "m_star_2023": 51.484,
+   "m_star_no_premium": 28.942,
+   "p5": 21.859,
+   "p50": 40.628,
+   "p95": 77.823
   },
-  "J": {
-    "kappa": [
-      -0.08,
-      0.1,
-      0.12,
-      0.15
-    ],
-    "any_decision_differs_from_uncoupled": false,
-    "summary": "No coupled Bellman DP decision differs from the uncoupled rule in small, medium, or large strata at 2026 (0 switches across both 5-stage and 12-task chains).",
-    "by_stratum": {
-      "small": {
-        "spec_5stage_simple_mean": {
-          "stages": [
-            "Cutting",
-            "Sewing",
-            "QC",
-            "Finishing",
-            "Packing"
-          ],
-          "c_a_stage": [
-            10.187767739797948,
-            25.875869171523785,
-            32.212030474715014,
-            11.25778624591231,
-            7.94124449196198
-          ],
-          "c_l_stage": [
-            9.104704239639398,
-            10.437908057811429,
-            10.498999847420087,
-            8.753905993323526,
-            8.44352605169907
-          ],
-          "independent_decisions": [
-            0,
-            0,
-            0,
-            0,
-            1
-          ],
-          "dp_decisions": [
-            0,
-            0,
-            0,
-            0,
-            1
-          ],
-          "switched_indices": [],
-          "differs_from_uncoupled": false,
-          "dp_total_cost": 46.73676263015642,
-          "independent_cost_uncoupled": 46.73676263015642,
-          "independent_cost_evaluated_coupled": 46.73676263015642
-        },
-        "spec_5stage_workforce_weighted": {
-          "stages": [
-            "Cutting",
-            "Sewing",
-            "QC",
-            "Finishing",
-            "Packing"
-          ],
-          "c_a_stage": [
-            10.465227395323712,
-            37.236848964616726,
-            32.212030474715014,
-            11.25778624591231,
-            7.94124449196198
-          ],
-          "c_l_stage": [
-            9.238529767959886,
-            11.186858385155762,
-            10.498999847420087,
-            8.753905993323526,
-            8.44352605169907
-          ],
-          "independent_decisions": [
-            0,
-            0,
-            0,
-            0,
-            1
-          ],
-          "dp_decisions": [
-            0,
-            0,
-            0,
-            0,
-            1
-          ],
-          "switched_indices": [],
-          "differs_from_uncoupled": false,
-          "dp_total_cost": 47.61953848582124,
-          "independent_cost_uncoupled": 47.619538485821245,
-          "independent_cost_evaluated_coupled": 47.619538485821245
-        },
-        "scs_all12_5stage": {
-          "stages": [
-            "Cutting",
-            "Sewing",
-            "QC",
-            "Finishing",
-            "Packing"
-          ],
-          "independent_decisions": [
-            0,
-            0,
-            0,
-            0,
-            1
-          ],
-          "dp_decisions": [
-            0,
-            0,
-            0,
-            0,
-            1
-          ],
-          "switched_indices": [],
-          "differs_from_uncoupled": false,
-          "dp_total_cost": 49.1535,
-          "independent_cost_evaluated_coupled": 49.15350000000001
-        },
-        "scs_12task_chain": {
-          "task_ids": [
-            1,
-            2,
-            5,
-            3,
-            4,
-            7,
-            11,
-            10,
-            12,
-            9,
-            8,
-            6
-          ],
-          "independent_decisions": [
-            0,
-            1,
-            0,
-            0,
-            1,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            1
-          ],
-          "dp_decisions": [
-            0,
-            1,
-            0,
-            0,
-            1,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            1
-          ],
-          "switched_indices": [],
-          "differs_from_uncoupled": false,
-          "dp_total_cost": 114.9848933193459,
-          "independent_cost_evaluated_coupled": 114.9848933193459
-        }
-      },
-      "medium": {
-        "spec_5stage_simple_mean": {
-          "stages": [
-            "Cutting",
-            "Sewing",
-            "QC",
-            "Finishing",
-            "Packing"
-          ],
-          "c_a_stage": [
-            8.711010144767183,
-            22.12505866003208,
-            27.542768093607638,
-            9.625925197790927,
-            6.790129407968744
-          ],
-          "c_l_stage": [
-            9.839365520501318,
-            11.280145949503167,
-            11.346167253703705,
-            9.460261259824156,
-            9.12483666881121
-          ],
-          "independent_decisions": [
-            1,
-            0,
-            0,
-            0,
-            1
-          ],
-          "dp_decisions": [
-            1,
-            0,
-            0,
-            0,
-            1
-          ],
-          "switched_indices": [],
-          "differs_from_uncoupled": false,
-          "dp_total_cost": 46.6853023398067,
-          "independent_cost_uncoupled": 47.587714015766956,
-          "independent_cost_evaluated_coupled": 46.685302339806704
-        },
-        "spec_5stage_workforce_weighted": {
-          "stages": [
-            "Cutting",
-            "Sewing",
-            "QC",
-            "Finishing",
-            "Packing"
-          ],
-          "c_a_stage": [
-            8.948250915834906,
-            31.839219088476472,
-            27.542768093607638,
-            9.625925197790927,
-            6.790129407968744
-          ],
-          "c_l_stage": [
-            9.983989470325703,
-            12.089529300513794,
-            11.346167253703705,
-            9.460261259824156,
-            9.12483666881121
-          ],
-          "independent_decisions": [
-            1,
-            0,
-            0,
-            0,
-            1
-          ],
-          "dp_decisions": [
-            1,
-            0,
-            0,
-            0,
-            1
-          ],
-          "switched_indices": [],
-          "differs_from_uncoupled": false,
-          "dp_total_cost": 47.6671757938042,
-          "independent_cost_uncoupled": 48.634338137845305,
-          "independent_cost_evaluated_coupled": 47.6671757938042
-        },
-        "scs_all12_5stage": {
-          "stages": [
-            "Cutting",
-            "Sewing",
-            "QC",
-            "Finishing",
-            "Packing"
-          ],
-          "independent_decisions": [
-            1,
-            0,
-            0,
-            0,
-            1
-          ],
-          "dp_decisions": [
-            1,
-            0,
-            0,
-            0,
-            1
-          ],
-          "switched_indices": [],
-          "differs_from_uncoupled": false,
-          "dp_total_cost": 49.38154,
-          "independent_cost_evaluated_coupled": 49.38154
-        },
-        "scs_12task_chain": {
-          "task_ids": [
-            1,
-            2,
-            5,
-            3,
-            4,
-            7,
-            11,
-            10,
-            12,
-            9,
-            8,
-            6
-          ],
-          "independent_decisions": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            1
-          ],
-          "dp_decisions": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            1
-          ],
-          "switched_indices": [],
-          "differs_from_uncoupled": false,
-          "dp_total_cost": 118.16065310325519,
-          "independent_cost_evaluated_coupled": 118.16065310325519
-        }
-      },
-      "large": {
-        "spec_5stage_simple_mean": {
-          "stages": [
-            "Cutting",
-            "Sewing",
-            "QC",
-            "Finishing",
-            "Packing"
-          ],
-          "c_a_stage": [
-            7.442358188391137,
-            18.902814799961973,
-            23.531501197430586,
-            8.2240270675904,
-            5.8012302086444505
-          ],
-          "c_l_stage": [
-            10.323173571121366,
-            11.834798117995907,
-            11.90406573298936,
-            9.925428505510409,
-            9.573510867545414
-          ],
-          "independent_decisions": [
-            1,
-            0,
-            0,
-            1,
-            1
-          ],
-          "dp_decisions": [
-            1,
-            0,
-            0,
-            1,
-            1
-          ],
-          "switched_indices": [],
-          "differs_from_uncoupled": false,
-          "dp_total_cost": 44.259695466171586,
-          "independent_cost_uncoupled": 45.206479315611254,
-          "independent_cost_evaluated_coupled": 44.25969546617158
-        },
-        "spec_5stage_workforce_weighted": {
-          "stages": [
-            "Cutting",
-            "Sewing",
-            "QC",
-            "Finishing",
-            "Packing"
-          ],
-          "c_a_stage": [
-            7.645047746299268,
-            27.202226717351092,
-            23.531501197430586,
-            8.2240270675904,
-            5.8012302086444505
-          ],
-          "c_l_stage": [
-            10.474908775334228,
-            12.683979378784443,
-            11.90406573298936,
-            9.925428505510409,
-            9.573510867545414
-          ],
-          "independent_decisions": [
-            1,
-            0,
-            0,
-            1,
-            1
-          ],
-          "dp_decisions": [
-            1,
-            0,
-            0,
-            1,
-            1
-          ],
-          "switched_indices": [],
-          "differs_from_uncoupled": false,
-          "dp_total_cost": 45.243631784005174,
-          "independent_cost_uncoupled": 46.25835013430792,
-          "independent_cost_evaluated_coupled": 45.24363178400516
-        },
-        "scs_all12_5stage": {
-          "stages": [
-            "Cutting",
-            "Sewing",
-            "QC",
-            "Finishing",
-            "Packing"
-          ],
-          "independent_decisions": [
-            1,
-            0,
-            0,
-            1,
-            1
-          ],
-          "dp_decisions": [
-            1,
-            0,
-            0,
-            1,
-            1
-          ],
-          "switched_indices": [],
-          "differs_from_uncoupled": false,
-          "dp_total_cost": 48.268679999999996,
-          "independent_cost_evaluated_coupled": 48.26868
-        },
-        "scs_12task_chain": {
-          "task_ids": [
-            1,
-            2,
-            5,
-            3,
-            4,
-            7,
-            11,
-            10,
-            12,
-            9,
-            8,
-            6
-          ],
-          "independent_decisions": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            0,
-            0,
-            0,
-            0,
-            1,
-            1
-          ],
-          "dp_decisions": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            0,
-            0,
-            0,
-            0,
-            1,
-            1
-          ],
-          "switched_indices": [],
-          "differs_from_uncoupled": false,
-          "dp_total_cost": 111.31894248307371,
-          "independent_cost_evaluated_coupled": 111.31894248307371
-        }
-      }
-    }
+  {
+   "task_id": 12,
+   "name": "Custom Draping & Repair",
+   "stage": "Finish/QC",
+   "x": 5.8,
+   "y": 8.4,
+   "z": 8.6,
+   "R": 1.687,
+   "m_star": 62.531,
+   "m_star_r4": 69.642,
+   "m_star_2023": 85.042,
+   "m_star_no_premium": 47.806,
+   "p5": 34.526,
+   "p50": 67.054,
+   "p95": 134.446
   }
+ ],
+ "crew": [
+  {
+   "task_id": 1,
+   "basis": "headcount",
+   "low": 8.0,
+   "high": 11.0,
+   "source": "Behtarin et al. (2020)",
+   "kind": "Field survey, about 200 respondents",
+   "calculation": "10-12 workers before, 1-2 after",
+   "m_star": 10.488,
+   "m_star_r4": 11.681,
+   "r0": "straddles",
+   "r4": "short of parity",
+   "share_of_draws_low": 0.085,
+   "share_of_draws_high": 0.462
+  },
+  {
+   "task_id": 2,
+   "basis": "headcount",
+   "low": 6.0,
+   "high": 6.0,
+   "source": "BRAC University & BLF (2025)",
+   "kind": "One factory case",
+   "calculation": "7 before, 1 after",
+   "m_star": 6.815,
+   "m_star_r4": 7.59,
+   "r0": "short of parity",
+   "r4": "short of parity",
+   "share_of_draws_low": 0.207,
+   "share_of_draws_high": 0.207
+  },
+  {
+   "task_id": 2,
+   "basis": "headcount",
+   "low": 7.0,
+   "high": 10.0,
+   "source": "Behtarin et al. (2020)",
+   "kind": "Field survey, about 200 respondents",
+   "calculation": "10-12 before, 2-3 after",
+   "m_star": 6.815,
+   "m_star_r4": 7.59,
+   "r0": "at or past parity",
+   "r4": "straddles",
+   "share_of_draws_low": 0.422,
+   "share_of_draws_high": 0.888
+  },
+  {
+   "task_id": 3,
+   "basis": "headcount",
+   "low": 4.0,
+   "high": 8.0,
+   "source": "Islam (2018)",
+   "kind": "Two interviews",
+   "calculation": "4 (factory owner) or 8 (labour organiser) per jacquard machine",
+   "m_star": 9.594,
+   "m_star_r4": 10.685,
+   "r0": "short of parity",
+   "r4": "short of parity",
+   "share_of_draws_low": 0.0,
+   "share_of_draws_high": 0.169
+  },
+  {
+   "task_id": 5,
+   "basis": "headcount",
+   "low": 7.0,
+   "high": 10.0,
+   "source": "BIDS study in Apparel Resources (2025)",
+   "kind": "51 firms",
+   "calculation": "10-12 before, 2-3 now",
+   "m_star": 10.464,
+   "m_star_r4": 11.654,
+   "r0": "short of parity",
+   "r4": "short of parity",
+   "share_of_draws_low": 0.037,
+   "share_of_draws_high": 0.333
+  },
+  {
+   "task_id": 5,
+   "basis": "equal output",
+   "low": 13.0,
+   "high": 28.0,
+   "source": "BIDS study in Apparel Resources (2025)",
+   "kind": "51 firms",
+   "calculation": "4,000-5,000 pieces a day before, 8,000-10,000 now",
+   "m_star": 10.464,
+   "m_star_r4": 11.654,
+   "r0": "at or past parity",
+   "r4": "at or past parity",
+   "share_of_draws_low": 0.697,
+   "share_of_draws_high": 0.999
+  },
+  {
+   "task_id": 7,
+   "basis": "headcount",
+   "low": 4.0,
+   "high": 4.0,
+   "source": "BRAC University & BLF (2025)",
+   "kind": "One factory case",
+   "calculation": "7 before, 3 after",
+   "m_star": 11.273,
+   "m_star_r4": 12.555,
+   "r0": "short of parity",
+   "r4": "short of parity",
+   "share_of_draws_low": 0.0,
+   "share_of_draws_high": 0.0
+  },
+  {
+   "task_id": 7,
+   "basis": "equal output",
+   "low": 16.5,
+   "high": 16.5,
+   "source": "Mirdha (2022)",
+   "kind": "Vendor claim",
+   "calculation": "350 pockets against under 100 by five workers; one operator assumed",
+   "m_star": 11.273,
+   "m_star_r4": 12.555,
+   "r0": "at or past parity",
+   "r4": "at or past parity",
+   "share_of_draws_low": 0.858,
+   "share_of_draws_high": 0.858
+  },
+  {
+   "task_id": 9,
+   "basis": "headcount",
+   "low": 12.0,
+   "high": 15.0,
+   "source": "Mirdha (2022)",
+   "kind": "Vendor claim",
+   "calculation": "One laser machine does the work of 12-15",
+   "m_star": 15.34,
+   "m_star_r4": 17.085,
+   "r0": "short of parity",
+   "r4": "short of parity",
+   "share_of_draws_low": 0.133,
+   "share_of_draws_high": 0.371
+  }
+ ],
+ "grid": [
+  {
+   "r": 0.0,
+   "u": 0.75,
+   "factor": 1.228
+  },
+  {
+   "r": 0.0,
+   "u": 1.0,
+   "factor": 1.0
+  },
+  {
+   "r": 0.0,
+   "u": 1.25,
+   "factor": 0.863
+  },
+  {
+   "r": 0.0,
+   "u": 1.5,
+   "factor": 0.772
+  },
+  {
+   "r": 0.04,
+   "u": 0.75,
+   "factor": 1.38
+  },
+  {
+   "r": 0.04,
+   "u": 1.0,
+   "factor": 1.114
+  },
+  {
+   "r": 0.04,
+   "u": 1.25,
+   "factor": 0.954
+  },
+  {
+   "r": 0.04,
+   "u": 1.5,
+   "factor": 0.848
+  },
+  {
+   "r": 0.08,
+   "u": 0.75,
+   "factor": 1.542
+  },
+  {
+   "r": 0.08,
+   "u": 1.0,
+   "factor": 1.236
+  },
+  {
+   "r": 0.08,
+   "u": 1.25,
+   "factor": 1.052
+  },
+  {
+   "r": 0.08,
+   "u": 1.5,
+   "factor": 0.929
+  },
+  {
+   "r": 0.12,
+   "u": 0.75,
+   "factor": 1.715
+  },
+  {
+   "r": 0.12,
+   "u": 1.0,
+   "factor": 1.365
+  },
+  {
+   "r": 0.12,
+   "u": 1.25,
+   "factor": 1.155
+  },
+  {
+   "r": 0.12,
+   "u": 1.5,
+   "factor": 1.015
+  }
+ ],
+ "policy": {
+  "wage 12,500": {
+   "dpsi": -0.30748469974796033,
+   "crew_change_pct": 35.999999999999964
+  },
+  "duty and TTI exemption": {
+   "dpsi": 0.10751483362918382,
+   "crew_change_pct": -10.193679918450583
+  },
+  "no diesel": {
+   "dpsi": 0.024769068112408976,
+   "crew_change_pct": -2.4464831804281495
+  },
+  "10% purchase surcharge": {
+   "dpsi": -0.059268542956059475,
+   "crew_change_pct": 6.106014271151872
+  },
+  "real cost of capital 4%": {
+   "dpsi": -0.10771128048927457,
+   "crew_change_pct": 11.372614449495488
+  },
+  "utilisation +25%": {
+   "dpsi": 0.14710792030465306,
+   "crew_change_pct": -13.679918450560658
+  },
+  "no premium": {
+   "dpsi": 0.268499253035007,
+   "crew_change_pct": -23.547400611620795
+  }
+ },
+ "sections": [
+  {
+   "section": "Sewing",
+   "share": 77.39,
+   "workers_m": 2.322,
+   "female": 64.57,
+   "women_m": 1.499
+  },
+  {
+   "section": "Cutting",
+   "share": 11.66,
+   "workers_m": 0.35,
+   "female": 26.02,
+   "women_m": 0.091
+  },
+  {
+   "section": "Knitting",
+   "share": 6.06,
+   "workers_m": 0.182,
+   "female": 15.88,
+   "women_m": 0.029
+  },
+  {
+   "section": "Finishing",
+   "share": 4.9,
+   "workers_m": 0.147,
+   "female": 52.19,
+   "women_m": 0.077
+  }
+ ],
+ "decline": {
+  "trimming, washing": {
+   "index": {
+    "Cutting": -0.2425033333333335,
+    "Knitting": -0.18714000000000025,
+    "Sewing": 0.2205033333333332,
+    "Finishing": 0.10137999999999997
+   },
+   "rho_workers": -1.0,
+   "rho_managers": -0.7999999999999999
+  },
+  "trimming, washing, packing": {
+   "index": {
+    "Cutting": -0.2425033333333335,
+    "Knitting": -0.18714000000000025,
+    "Sewing": 0.2205033333333332,
+    "Finishing": -0.06319000000000012
+   },
+   "rho_workers": -1.0,
+   "rho_managers": -0.7999999999999999
+  },
+  "trimming, packing": {
+   "index": {
+    "Cutting": -0.2425033333333335,
+    "Knitting": -0.18714000000000025,
+    "Sewing": 0.2205033333333332,
+    "Finishing": -0.23588500000000018
+   },
+   "rho_workers": -0.7999999999999999,
+   "rho_managers": -0.39999999999999997
+  },
+  "trimming": {
+   "index": {
+    "Cutting": -0.2425033333333335,
+    "Knitting": -0.18714000000000025,
+    "Sewing": 0.2205033333333332,
+    "Finishing": -0.07944000000000007
+   },
+   "rho_workers": -1.0,
+   "rho_managers": -0.7999999999999999
+  }
+ },
+ "design_cutting_finishing_index": {
+  "Design": -0.09799999999999998,
+  "Cutting": -0.31475500000000023,
+  "Finishing": 0.10137999999999997,
+  "Sewing": 0.2205033333333332
+ },
+ "noise": {
+  "lowest": {
+   "below": 0,
+   "auto_all": 62.66744203978362,
+   "manual_all": 39.90871085616317,
+   "saving_exact": 0.0,
+   "case": "iii",
+   "sigma_bound": null
+  },
+  "highest headcount": {
+   "below": 2,
+   "auto_all": 62.66744203978362,
+   "manual_all": 56.27947446143459,
+   "saving_exact": 3.347892186179169,
+   "case": "ii",
+   "sigma_bound": 0.9748075345965734
+  },
+  "lowest with output": {
+   "below": 2,
+   "auto_all": 62.66744203978362,
+   "manual_all": 58.534523473507,
+   "saving_exact": 7.817680185434588,
+   "case": "ii",
+   "sigma_bound": 1.6859492860614285
+  },
+  "highest with output": {
+   "below": 4,
+   "auto_all": 62.66744203978362,
+   "manual_all": 86.91134552166588,
+   "saving_exact": 26.173145425223098,
+   "case": "i",
+   "sigma_bound": null
+  }
+ },
+ "supporting": {
+  "wage_slopes": [
+   0.052798629092700125,
+   -0.018294776558459017,
+   0.07303562337302814
+  ],
+  "wage_se": [
+   0.014807066575551444,
+   0.00702108523684514,
+   0.009630368820875434
+  ],
+  "automation_cost": [
+   20.218817589274373,
+   22.652647297839707,
+   6.168403176718402,
+   81.0073588057839
+  ]
+ },
+ "labour_per_worker_hour": 0.9317081420330341
 }
