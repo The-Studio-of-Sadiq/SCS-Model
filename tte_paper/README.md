@@ -1,40 +1,39 @@
 # TTE model: replication files
 
-This folder holds the code, data and manuscript files for *The Task-Technology Equilibrium (TTE) Model* (working paper, v3, December 2026). It builds on the SCS replication package in this repository (`src/scs/`), which supplies the inputs.
+This folder holds the code and manuscript of *The Task-Technology Equilibrium (TTE) Model* (working paper, version 4, December 2026). It adds dynamics to the revised SCS paper in `../scs_paper/`.
+
+**Do not cite the empirical results of versions 2 and 3.** They were fitted to the SCS authors' own estimates of adoption, employment and female shares, which have been withdrawn. Version 4 keeps the theory and uses published adoption figures only. Those figures are too few to identify the model, and the paper says so.
 
 ## Contents
 
 | File | Purpose |
 |---|---|
-| `MODEL_SPEC.md` | Model specification and simulation plan |
-| `tte_sim.py` | Calibration, adoption projections, scenarios, step response, 2-D spillover PDE (Tables 4–5, 7–9; Figs 1, 4–9) |
-| `tte_robustness.py` | Bootstrap, model comparison with leave-one-task-out, stage residuals, task-selection and workforce-weight sensitivity, free-energy vs LQ check (Tables 5–6, Section 5.3; Figs 2–3) |
-| `out/` | Machine-readable outputs: `results.json`, `results_robustness.json`, `table_*.csv`, `fig_*.png` |
-| `TTE_paper_v3.md` | Manuscript source (pandoc Markdown with LaTeX maths) |
-| `build_docx_v3.py` | Builds `TTE_Model_Paper_v3.docx` from the source with pandoc |
-| `TTE_paper.md`, `build_docx.py` | Version 2 (kept for the record) |
+| `TTE_Model_Paper_v4.docx`, `TTE_paper_v4.md` | Current manuscript and its source |
+| `tte_published.py` | Every number, table and figure in Sections 5 and 6; writes `out_v4/` |
+| `test_published.py` | Tests |
+| `build_docx_v4.py` | Builds the Word file (uses the styling in `build_docx_v3.py`) |
+| `tte_sim.py` | Solvers and plots used by `tte_published.py`; its own `main()` reproduces version 3 |
+| `TTE_paper_v3.md`, `TTE_Model_Paper_v3.docx`, `tte_robustness.py`, `build_docx_v3.py`, `out/` | Version 3, kept for the record |
+| `TTE_paper.md`, `TTE_Model_Paper_v2.docx`, `build_docx.py`, `MODEL_SPEC.md` | Version 2, kept for the record |
 
 ## Inputs
 
-- `../src/scs/data/tasks.csv`: the 12 SCS tasks (coordinates, observed adoption, workforce and female shares).
-- `../src/scs/data/calibration.json`: SCS cost parameters, frontier offsets and policy shifts.
+- `../scs_paper/published_data.py`: published adoption figures with their sources.
+- `../src/scs/data/tasks.csv`: task names, stages and scores (x, y, z) only. The scores are assumptions. The other columns are not used.
 
 ## Reproduce
 
-Requires Python 3.10+ with numpy, scipy, pandas and matplotlib.
+Requires Python 3.10+ with numpy, scipy, pandas and matplotlib. It runs in a few seconds.
 
 ```
-pip install numpy scipy pandas matplotlib
-python tte_sim.py
-python tte_robustness.py
+python tte_published.py
+python -m pytest test_published.py
 ```
-
-Seeds are fixed (bootstrap 202606, weights 202607). `tte_sim.py` runs in a few minutes, mostly in the PDE simulation. `tte_robustness.py` runs in under a minute.
 
 To rebuild the Word file you also need `pypandoc_binary` and `python-docx`:
 
 ```
-python build_docx_v3.py
+python build_docx_v4.py
 ```
 
 ## Citation

@@ -1265,7 +1265,7 @@ def plot_fig4_step(out_path: Path, step_df: pd.DataFrame, curves: dict[str, np.n
         arrowprops={"arrowstyle": "->", "color": OKABE_ITO[1], "lw": 1.0},
     )
 
-    ax.set_xlabel("Time since Dec-2026 step (yr)")
+    ax.set_xlabel("Time since the wage step (yr)")
     ax.set_ylabel("Task automation share $A(t)$ (fraction)")
     ax.set_xlim(0.0, float(t_rel[-1]))
     ymax = max(0.68, float(step_df["A_peak"].max()) + 0.025)
