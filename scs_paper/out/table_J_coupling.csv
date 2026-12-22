@@ -1,0 +1,13 @@
+stratum,chain,n_nodes,independent_decisions,dp_decisions,n_switched,differs_from_uncoupled,dp_total_cost,independent_cost_coupled
+small,spec_5stage_simple_mean,5,"[0, 0, 0, 0, 1]","[0, 0, 0, 0, 1]",0,False,46.73676263015642,46.73676263015642
+small,spec_5stage_workforce_weighted,5,"[0, 0, 0, 0, 1]","[0, 0, 0, 0, 1]",0,False,47.61953848582124,47.619538485821245
+small,scs_all12_5stage,5,"[0, 0, 0, 0, 1]","[0, 0, 0, 0, 1]",0,False,49.1535,49.15350000000001
+small,scs_12task_chain,12,"[0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1]","[0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1]",0,False,114.9848933193459,114.9848933193459
+medium,spec_5stage_simple_mean,5,"[1, 0, 0, 0, 1]","[1, 0, 0, 0, 1]",0,False,46.6853023398067,46.685302339806704
+medium,spec_5stage_workforce_weighted,5,"[1, 0, 0, 0, 1]","[1, 0, 0, 0, 1]",0,False,47.6671757938042,47.6671757938042
+medium,scs_all12_5stage,5,"[1, 0, 0, 0, 1]","[1, 0, 0, 0, 1]",0,False,49.38154,49.38154
+medium,scs_12task_chain,12,"[1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1]","[1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1]",0,False,118.16065310325519,118.16065310325519
+large,spec_5stage_simple_mean,5,"[1, 0, 0, 1, 1]","[1, 0, 0, 1, 1]",0,False,44.259695466171586,44.25969546617158
+large,spec_5stage_workforce_weighted,5,"[1, 0, 0, 1, 1]","[1, 0, 0, 1, 1]",0,False,45.243631784005174,45.24363178400516
+large,scs_all12_5stage,5,"[1, 0, 0, 1, 1]","[1, 0, 0, 1, 1]",0,False,48.268679999999996,48.26868
+large,scs_12task_chain,12,"[1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1]","[1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1]",0,False,111.31894248307371,111.31894248307371

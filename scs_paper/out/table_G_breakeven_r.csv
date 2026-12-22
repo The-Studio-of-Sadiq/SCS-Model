@@ -1,0 +1,13 @@
+task_id,name,R_i,psi_2026,breakeven_r_u1,breakeven_r_pct,status
+2,Auto Fabric Spreading,-0.5291500000000002,-0.0969,0.17114228154901007,17.114228154901006,viable_at_r0
+4,Buttonholing/Bartacking,-0.4981700000000001,-0.0969,0.1577504507947977,15.775045079479769,viable_at_r0
+6,RFID Tagging & Packing,-0.3923300000000003,-0.0969,0.11353098012128038,11.353098012128038,viable_at_r0
+3,Computerized Knitting,-0.18714000000000025,-0.0969,0.033419035046526345,3.3419035046526346,viable_at_r0
+5,CNC Fabric Cutting,-0.10036000000000023,-0.0969,0.0012652179900190356,0.12652179900190355,viable_at_r0
+1,CAD Marker Making,-0.09799999999999998,-0.0969,0.0004021087295986736,0.04021087295986736,viable_at_r0
+8,Trimming & Pressing,-0.07944000000000007,-0.0969,,,not_viable_at_r0
+7,Pocket Welting/Hemming,-0.02583000000000013,-0.0969,,,not_viable_at_r0
+9,Laser Denim Washing,0.2822,-0.0969,,,not_viable_at_r0
+10,AI Vision Quality Check,0.79006,-0.0969,,,not_viable_at_r0
+11,Multi-Panel 3D Sewing,1.1855099999999998,-0.0969,,,not_viable_at_r0
+12,Custom Draping & Repair,1.68738,-0.0969,,,not_viable_at_r0
