@@ -11,7 +11,7 @@ This folder holds the code and manuscript of *The Task-Technology Equilibrium (T
 | `TTE_Model_Paper_v4.docx`, `TTE_paper_v4.md` | Current manuscript and its source |
 | `tte_published.py` | Every number, table and figure in Sections 5 and 6; writes `out_v4/` |
 | `test_published.py` | Tests |
-| `build_docx_v4.py` | Builds the Word file (uses the styling in `build_docx_v3.py`) |
+| `build_docx_v4.py` | Builds the Word file in journal-article layout |
 | `tte_sim.py` | Solvers and plots used by `tte_published.py`; its own `main()` reproduces version 3 |
 | `TTE_paper_v3.md`, `TTE_Model_Paper_v3.docx`, `tte_robustness.py`, `build_docx_v3.py`, `out/` | Version 3, kept for the record |
 | `TTE_paper.md`, `TTE_Model_Paper_v2.docx`, `build_docx.py`, `MODEL_SPEC.md` | Version 2, kept for the record |
