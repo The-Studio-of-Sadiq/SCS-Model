@@ -1,4 +1,8 @@
-"""Rank-order empirical validation of the automation frontier index R_i."""
+"""Rank-order comparison of the automation frontier index R_i with the authors' estimates.
+
+The adoption and rank columns are the authors' own estimates, so these correlations are
+a consistency check and not empirical validation.
+"""
 
 from __future__ import annotations
 
@@ -18,8 +22,10 @@ def spearman_validation(
 ) -> dict[str, Any]:
     """Compute Spearman rank correlations of R_i against:
 
-    1. Historical adoption order (``historical_rank``, target rho = 0.8531, p = 0.0004)
-    2. Inverse observed adoption (``-observed_adoption``, target rho = 0.7762, p = 0.0030)
+    1. Adoption order estimated by the authors (``historical_rank``,
+       target rho = 0.8531, p = 0.0004)
+    2. Inverse of the authors' adoption estimates (``-observed_adoption``,
+       target rho = 0.7762, p = 0.0030)
     """
     p = params or CostParams()
     df = load_tasks() if tasks_df is None else tasks_df.copy()
@@ -52,14 +58,14 @@ def validation_table(
     return pd.DataFrame(
         [
             {
-                "test": "Spearman(R_i, historical adoption rank)",
+                "test": "Spearman(R_i, authors' estimated adoption rank)",
                 "rho": round(res["spearman_historical_rho"], 4),
                 "p_value": round(res["spearman_historical_p"], 4),
                 "paper_target_rho": 0.8531,
                 "paper_target_p": 0.0004,
             },
             {
-                "test": "Spearman(R_i, inverse observed adoption)",
+                "test": "Spearman(R_i, inverse of authors' adoption estimates)",
                 "rho": round(res["spearman_inverse_adoption_rho"], 4),
                 "p_value": round(res["spearman_inverse_adoption_p"], 4),
                 "paper_target_rho": 0.7762,

@@ -5,6 +5,8 @@
 - **Joint RBTC Wald chi2 (reconstructed 36 cells)**: `1417.81` (p = `1.34e-308`)
 - **Benchmark medium c_bar_A**: `$9.81/h` vs DC `$7.50/h` (premium `$2.31/h`, `+30.8%`)
 
+**Data status.** Task-level adoption, female share, workforce share and rank are the authors' estimates with no published source. They have been withdrawn from the revised paper. Results that use them are not empirical evidence: the matching columns of Tables 1 and 7, Tables 6, 7b and 8, Appendix A, and the colours and bubble sizes in Figures 1, 3 and 4, and the worker totals in Figure 5. Task scores and cost slopes are assumptions.
+
 ## Generated Tables
 
 - `table1_task_inventory`: `tables/table1_task_inventory.csv`, `tables/table1_task_inventory.md`

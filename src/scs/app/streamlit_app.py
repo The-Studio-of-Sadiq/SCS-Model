@@ -114,3 +114,7 @@ display_cols = [
     "female_share",
 ]
 st.dataframe(classified.sort_values("R_i")[display_cols], use_container_width=True)
+st.caption(
+    "Workforce and female shares are the authors' estimates with no published source, "
+    "so exposure totals are illustrative. Task scores are assumptions."
+)

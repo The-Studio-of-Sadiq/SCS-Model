@@ -74,3 +74,10 @@ def test_task_validation_and_loaders() -> None:
     women_m = float((df["workforce_share"] * df["female_share"]).sum()) * WORKFORCE_TOTAL_M
     assert math.isclose(women_m, WORKFORCE_FEMALE_M, abs_tol=0.002)
     assert len(cal["sources"]) == 10
+
+
+def test_author_estimates_are_not_attributed_to_published_sources() -> None:
+    for text in load_tasks()["source_citation"]:
+        assert "authors' estimates with no published source" in text
+        for source in ("iFactory", "ETI", "MiB", "BRAC"):
+            assert source not in text

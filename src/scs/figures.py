@@ -253,7 +253,7 @@ def plot_fig4_gender_exposure(
         linewidths=0.7,
     )
     cbar = fig.colorbar(scatter, ax=ax)
-    cbar.set_label("Observed Adoption Rate")
+    cbar.set_label("Adoption Rate (authors' estimate)")
 
     for _, row in table.iterrows():
         ax.text(
@@ -270,7 +270,7 @@ def plot_fig4_gender_exposure(
     )
 
     ax.set_xlabel("Automation Index R_i (left of frontier = exposed)")
-    ax.set_ylabel("Female Workforce Share (%)")
+    ax.set_ylabel("Female Workforce Share (%, authors' estimate)")
     ax.set_title("Figure 4: Gender Composition vs. Automation Exposure (Bubble = Workforce Share)")
     ax.set_xlim(-0.70, 1.95)
     ax.set_ylim(5.0, 82.0)

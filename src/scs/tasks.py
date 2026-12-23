@@ -12,7 +12,11 @@ import pandas as pd
 
 @dataclass(frozen=True)
 class Task:
-    """Single RMG production task in the 3D task space Omega = [0, 10]^3."""
+    """Single RMG production task in the 3D task space Omega = [0, 10]^3.
+
+    ``observed_adoption``, ``female_share``, ``workforce_share`` and ``historical_rank``
+    are the authors' estimates, not observed data. The names are kept for compatibility.
+    """
 
     task_id: int
     name: str
@@ -39,7 +43,11 @@ def _data_file(filename: str) -> resources.abc.Traversable:
 
 
 def load_tasks() -> pd.DataFrame:
-    """Load the 12-task Bangladesh RMG benchmark inventory as a DataFrame."""
+    """Load the 12-task Bangladesh RMG benchmark inventory as a DataFrame.
+
+    Adoption, female share, workforce share and rank are the authors' estimates with no
+    published source; see the ``source_citation`` column.
+    """
     with _data_file("tasks.csv").open("r", encoding="utf-8") as fh:
         return pd.read_csv(fh)
 
