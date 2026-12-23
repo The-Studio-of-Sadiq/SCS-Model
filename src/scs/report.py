@@ -269,6 +269,13 @@ def reproduce_all(out_dir: str | Path) -> dict[str, Any]:
         f"`${ReferenceCosts.developed_country().c_bar_A:.2f}/h` "
         f"(premium `${r.premium.total:.2f}/h`, `+{r.premium.pct_of_dc():.1f}%`)",
         "",
+        "**Data status.** Task-level adoption, female share, workforce share and rank are the "
+        "authors' estimates with no published source. They have been withdrawn from the revised "
+        "paper. Results that use them are not empirical evidence: the matching columns of "
+        "Tables 1 and 7, Tables 6, 7b and 8, Appendix A, and the colours and bubble sizes in "
+        "Figures 1, 3 and 4, and the worker totals in Figure 5. Task scores and cost slopes "
+        "are assumptions.",
+        "",
         "## Generated Tables",
         "",
     ]

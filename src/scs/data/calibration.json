@@ -3,7 +3,7 @@
     "total_millions": 4.20,
     "female_millions": 2.253,
     "female_share": 0.5364,
-    "source": "MiB/BRAC CED; ETI/GIZ 2023; BLF 2025"
+    "source": "Total: IFC & ILO 2025 (wider sector). Female total and share: match the authors' task-level estimates; not traced to a published source"
   },
   "factor_prices": {
     "bdt_per_usd": 122.81,
@@ -151,12 +151,12 @@
     },
     {
       "id": "iFactory 2026",
-      "description": "Bangladesh RMG smart-factory / task-level machinery and automation benchmarks",
+      "description": "Vendor page on RMG automation: average adoption of cutting, RFID/barcode tracking and AI inspection only. Not the source of the task-level adoption values in tasks.csv, which are the authors' estimates",
       "url": "https://ifactory.com.bd/"
     },
     {
       "id": "Minimum Wage Board",
-      "description": "Minimum Wages Board of Bangladesh statutory RMG wage gazettes (2013, 2018, 2023, 2026)",
+      "description": "Minimum Wages Board of Bangladesh statutory RMG wage gazettes (2013, 2018, 2023) and the 2026 draft recommendation (not final)",
       "url": "https://mwb.mole.gov.bd/"
     },
     {
@@ -186,7 +186,7 @@
     },
     {
       "id": "ETI/GIZ 2023",
-      "description": "Ethical Trading Initiative & GIZ STITCH Bangladesh RMG female workforce participation study",
+      "description": "Ethical Trading Initiative & GIZ STITCH Bangladesh RMG female workforce participation study: female share by broad process. Not the source of the task-level female shares in tasks.csv, which are the authors' estimates",
       "url": "https://www.ethicaltrade.org/"
     }
   ]

@@ -2,6 +2,11 @@
 
 All notable changes to `scs-model` are documented in this file.
 
+## [Unreleased]
+
+### Fixed
+- `tasks.csv`, `calibration.json`, the README, figures and reports named published sources for task-level adoption, workforce, female-share and rank values that are the authors' estimates. They are now labelled as estimates. No numerical value changed.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added

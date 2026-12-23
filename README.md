@@ -4,6 +4,8 @@ Open-source Python replication package for the research paper:
 **"Mapping the Automation Frontier: A Task-Level Cost-Substitution Framework for Bangladesh's Ready-Made Garment Industry"**  
 *(Golam Kuadir Khan Prince, Sadia Tabassum, Mirza Khursed Jahan, 2026)*
 
+> **Data status.** This package reproduces the first version of the paper. Its task-level adoption rates, workforce shares, female shares and adoption ranks are the authors' own estimates, not published or observed data, and they have been withdrawn. Do not cite the results that use them: exposure totals for workers and women, the Spearman and probit results, and the 36-cell data. The revised paper, in [`scs_paper/`](scs_paper/), uses published figures only.
+
 ## Overview
 
 `scs-model` implements the **Static Cost Substitution (SCS)** task-level framework in a 3D task space $\Omega = [0, 10]^3$, where each production task $\tau_i = (x_i, y_i, z_i)$ is characterized by task intensity ($x$), task complexity ($y$), and skill requirement ($z$).
@@ -89,24 +91,34 @@ Running `scs reproduce --out results/` generates:
 
 ## Note on the 36-Cell Dataset Reconstruction
 
-The published paper reports the 12-task inventory, stratum multipliers, Table 5 OLS parameter estimates ($R^2 = 0.9978$ and $0.9713$), Table 6 probit coefficients, and summary statistics across the 36 task-stratum cells (mean adoption $40.1\%$, SD $26.8\%$, min $2\%$, max $92\%$), **but does not release the raw 36-cell cost and adoption table**.
+The first version of the paper reports the 12-task inventory, stratum multipliers, Table 5 OLS parameter estimates ($R^2 = 0.9978$ and $0.9713$), Table 6 probit coefficients, and summary statistics across the 36 task-stratum cells (mean adoption $40.1\%$, SD $26.8\%$, min $2\%$, max $92\%$), **but does not release the raw 36-cell cost and adoption table**.
 
 Accordingly, `scs/data/reconstruct.py` (fixed seed `20261130`) constructs a deterministic, documented 36-cell dataset (`scs/data/cells_36_reconstructed.csv`) matching the published structural linear predictors, residual $R^2$ dispersion, and stratum ordering. **Re-estimated regression coefficients (Tables 5 and 6) on this reconstructed dataset will be close to, rather than identical to, the paper's published regression tables**, whereas all analytic results computed from published parameters ($R_i$, $\psi$, exposure counts/workers/women, policy $\Delta\psi$, premium decomposition, Spearman validation, and DP solutions) reproduce **exactly**.
 
 ## Data Provenance
 
+The task-level values in `tasks.csv` have this status:
+
+| Column | Status |
+|---|---|
+| `x`, `y`, `z`, `wage_grade` | Authors' assumptions |
+| `monthly_wage_bdt_2026` | Draft 2026 wage schedule, not final |
+| `observed_adoption`, `female_share`, `workforce_share`, `historical_rank` | Authors' estimates with no published source (withdrawn) |
+
+The other calibration inputs draw on these sources. [`scs_paper/`](scs_paper/) gives the status of every input used in the revised paper.
+
 | Source | Coverage in Calibration | URL |
 |---|---|---|
-| **MiB / BRAC CED** | Factory census, firm-size strata, workforce (4.20M) & female shares | <https://mappedinbangladesh.org/> |
+| **MiB / BRAC CED** | Factory census, firm-size strata and female share by firm size | <https://mappedinbangladesh.org/> |
 | **BLF 2025** | RMG labour conditions and subcontracting/workforce benchmarks | <https://www.blfbd.com/> |
-| **iFactory 2026** | Task-level automation adoption rates and machine benchmarks | <https://ifactory.com.bd/> |
-| **Minimum Wage Board** | Statutory monthly entry/grade wages (2013–2026 gazettes) | <https://mwb.mole.gov.bd/> |
+| **iFactory 2026** | Machine benchmarks. Its adoption figures cover three technologies and are not the task-level values used here | <https://ifactory.com.bd/> |
+| **Minimum Wage Board** | Statutory monthly entry wages (2013–2023 gazettes) and the draft 2026 grade wages | <https://mwb.mole.gov.bd/> |
 | **BERC** | Industrial retail grid electricity tariff (12.73 BDT/kWh) | <https://berc.gov.bd/> |
 | **GWTime** | Diesel backup / BESS energy cost benchmark (36.00 BDT/kWh) | <https://www.globalpetrolprices.com/Bangladesh/diesel_prices/> |
 | **World Bank ES 2022** | Power outage frequency (~26/month) and incidence (71.35% of firms) | <https://www.enterprisesurveys.org/en/data/exploreeconomies/2022/bangladesh> |
 | **NBR / Bizmend** | Import duty & Total Tax Incidence (TTI) on machinery and spare parts | <https://nbr.gov.bd/> |
 | **TBS / EIB 2024** | RMG export, competitiveness, and automation adoption indicators | <https://www.tbsnews.net/> |
-| **ETI / GIZ 2023** | Female participation dynamics (53.6% sector share, 2.253M women) | <https://www.ethicaltrade.org/> |
+| **ETI / GIZ 2023** | Female participation by broad process. It is not the source of the task-level shares or of the 53.6% and 2.253M totals used here | <https://www.ethicaltrade.org/> |
 
 ## Limitations
 

@@ -1,11 +1,15 @@
 """Deterministic reconstruction of the 36-cell (12 tasks x 3 strata) dataset.
 
 Note on provenance:
-The paper publishes task-level coordinates, observed task adoption, stratum
+The first version of the paper gave task-level coordinates, task adoption, stratum
 multipliers, Table 5 OLS parameters, and summary statistics of the 36-cell
-adoption matrix (mean 40.1%, sd 26.8%, min 2%, max 92%), but does not publish
+adoption matrix (mean 40.1%, sd 26.8%, min 2%, max 92%), but not
 the raw 36-cell table. This module reconstructs a deterministic 36-cell dataset
-from those published moments for code verification and educational replication.
+from those moments for code verification and educational replication.
+
+The task adoption, workforce and female shares are the authors' own estimates, not
+observed data, and have been withdrawn from the revised paper. Nothing fitted to
+these cells is empirical evidence.
 """
 
 from __future__ import annotations
